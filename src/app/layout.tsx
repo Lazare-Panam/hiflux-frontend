@@ -94,18 +94,6 @@ export default function RootLayout({
           type="text/javascript"
           src="https://cdn.seoplatform.io/injector.js?websiteId=28611"
         /> */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "y5wirsyo68");
-      `,
-          }}
-        /> 
         {/* Site-wide entity graph: one Organization + WebSite node with stable
             @ids. Every other page references this Organization by @id (as
             brand seller / article publisher), so search engines consolidate the
@@ -125,6 +113,11 @@ export default function RootLayout({
               src="https://www.googletagmanager.com/gtag/js?id=G-VES6DYGCYH"
               strategy="afterInteractive"
             />
+            {/* Microsoft Clarity. Loaded with next/script: a raw <script> in a React
+                component triggers a console error and never runs on client navigation. */}
+            <Script id="ms-clarity" strategy="afterInteractive">
+              {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y5wirsyo68");`}
+            </Script>
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VES6DYGCYH');`}
             </Script>

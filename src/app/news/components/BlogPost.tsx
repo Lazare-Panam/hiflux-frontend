@@ -12,9 +12,18 @@ import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import CtaBanner from "@/app/Common/CtaBanner";
 import { BLUE_BG } from "@/theme/brand";
 
+interface BlogImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 interface BlogSection {
   heading: string | null;
   body: string;
+  /** Optional figure shown after the section text. */
+  image?: BlogImage;
 }
 
 interface BlogFaq {
@@ -150,6 +159,19 @@ export default function BlogPost({ blog }: { blog: BlogData }) {
                   </Typography>
                 )}
                 {renderBody(section.body)}
+                {section.image && (
+                  <Box component="figure" sx={{ m: 0, mt: 3, borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(15,40,70,0.08)', lineHeight: 0 }}>
+                    <Box
+                      component="img"
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      width={section.image.width}
+                      height={section.image.height}
+                      loading="lazy"
+                      sx={{ width: '100%', height: 'auto', display: 'block', bgcolor: '#fff' }}
+                    />
+                  </Box>
+                )}
               </Box>
             ))}
 

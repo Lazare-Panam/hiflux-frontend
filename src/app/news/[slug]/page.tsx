@@ -5,6 +5,9 @@ import type { Metadata } from "next";
 import JsonLd from "@/app/seo/JsonLd";
 import { SITE_URL, articleLd } from "@/app/seo/schema";
 
+// Post images may be site-relative ("/news/..."); schema and social tags need absolute URLs.
+const absUrl = (src: string) => (src.startsWith("/") ? `${SITE_URL}${src}` : src);
+
 export async function generateMetadata({
   params,
 }: {
@@ -16,7 +19,7 @@ export async function generateMetadata({
   const title = blog.seoTitle ?? blog.title.split(":")[0].trim();
   const description = blog.metaDescription ?? blog.excerpt;
   const url = `https://www.hiflux.uk.com/news/${blog.slug}`;
-  const images = blog.heroImage ? [blog.heroImage] : undefined;
+  const images = blog.heroImage ? [absUrl(blog.heroImage)] : undefined;
   return {
     title,
     description,
@@ -46,14 +49,28 @@ export default async function BlogPage({
   const articleSchema = articleLd({
     headline: blog.title,
     description: blog.excerpt,
-    image: blog.heroImage,
+    image: absUrl(blog.heroImage),
     url: `${SITE_URL}/news/${blog.slug}`,
     datePublished,
   });
 
+  // FAQPage markup, kept identical to the visible FAQ accordion.
+  const faqSchema = blog.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: blog.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
   return (
     <>
       <JsonLd data={articleSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
       <BlogPost blog={blog} />
     </>
   );

@@ -1,113 +1,215 @@
 import type { BlogData } from "../../components/BlogPost";
 
+// Rewritten 30 Nov 2026 from "HiFlux_Chemical_Process_Filter_Specification_Guide.docx"
+// (problem-led version). Same URL as the 3 Nov original. The doc's product examples
+// (Micro-line 1050 SS, TP/TWP bag filters) belong to HiFlux Filtration A/S, a separate
+// Danish company whose filters this site does not sell, so those examples and the
+// "where HiFlux filters come from" section were left out. The five problems are
+// illustrative scenarios, not customer case studies.
+const IMG = "/news/chemical-process-filter";
+const W = 1600;
+const H = 900;
+
 export const post: BlogData = {
   slug: "how-to-specify-chemical-process-filtration",
   title:
-    "How to Specify Chemical Process Filtration: A Practical Guide for Engineers",
-  seoTitle:
-    "How to Specify Chemical Process Filtration: Engineer's Guide | Hiflux",
+    "How to Specify Filters for Chemical Process Duty: Materials, Seals, Safety and Documentation",
+  seoTitle: "Chemical Process Filters: Specification, Materials, Safety | Hiflux",
   metaDescription:
-    "Specify chemical process filtration with confidence: material and elastomer compatibility, ATEX and SIL, pressure and temperature envelopes, particulates, sealing, testing and traceability.",
-  date: "November 3, 2026",
+    "How to specify chemical process filters: five common problems with materials, seals, differential pressure, ferrous fines and ATEX paperwork, and how to solve them.",
+  date: "November 30, 2026",
   category: "Filtration",
-  // Stand-in: reuses the generic editorial blog hero (no chemical-process-filtration
-  // image exists in the asset library yet). Swap for a commissioned image — a filter
-  // housing cutaway or a material-compatibility chart — before publishing.
-  heroImage: "https://pblol2.blob.core.windows.net/hiflux/blog-1.jpeg",
+  heroImage: `${IMG}/bag-filter-cutaway.jpg`,
   excerpt:
-    "Chemical process filtration is about more than selecting a filter with the correct connection size. The equipment must withstand the process medium, operate within the required pressure and temperature limits, retain the correct particulate sizes and meet the safety and documentation requirements of the installation. This guide walks through material compatibility, elastomer selection, ATEX and SIL requirements, operating envelopes, particulate characteristics, sealing strategies and documentation — so the specification is right from the start.",
+    "Specifying a chemical process filter is a risk decision, not a connection-size decision. A filter that is compatible on paper can still fail in service if one seal, bag or instrument was never checked against the real chemistry, the real transients or the real hazardous-area rules.",
   tags: [
-    "Chemical Process Filtration",
-    "Material Compatibility",
+    "Chemical Process Filter",
+    "Filter Specification",
+    "Bag Filter Differential Pressure",
+    "Magnetic Filter",
     "ATEX",
     "SIL",
-    "Elastomers",
-    "Traceability",
-    "HIFLUX",
+    "Elastomer Compatibility",
   ],
   sections: [
     {
       heading: null,
-      body: `Chemical process filtration is about more than selecting a filter with the correct connection size. The equipment must withstand the process medium, operate within the required pressure and temperature limits, retain the correct particulate sizes and meet the safety and documentation requirements of the installation. An incorrect specification can lead to premature corrosion, seal failure, inadequate filtration, unplanned maintenance or costly delays during project approval. For engineers, contractors and procurement teams, getting the specification right from the beginning is essential.\nThis guide explores the key considerations when specifying chemical process filtration, including material compatibility, elastomer selection, ATEX and SIL requirements, operating envelopes, particulate characteristics, sealing strategies and documentation. It also explains how HiFlux chemical process filtration and complete instrumentation systems can help reduce project risk.`,
+      body: `This guide works through five problems that process, mechanical and E&I engineers meet when specifying filters. For each it explains why the problem happens and what to specify. It ends with a sealing guide, a filter-type guide, an evidence-pack checklist and a FAQ.`,
     },
     {
-      heading: "1. Start With Chemical Compatibility",
-      body: `Material compatibility should be one of the first considerations when selecting filtration equipment for chemical processing applications. The filter body, internal components, connections and sealing materials must all be suitable for the process fluid. Chemical concentration, operating temperature, pressure and exposure duration can influence how materials perform.\nCommon material options include:\n• 316 Stainless Steel — widely used in industrial process applications because of its corrosion resistance, mechanical strength and availability. It is suitable for many general chemical duties, particularly where the process medium is compatible with stainless steel. However, it should not be assumed to be suitable for every chemical environment. Chloride concentration, temperature and chemical composition can significantly affect corrosion performance.\n• 904L Stainless Steel — offers enhanced resistance to certain corrosive environments compared with standard 316 stainless steel. Its higher alloy content makes it worth considering for applications involving aggressive process chemicals, particularly where improved resistance to specific acids is required. Compatibility must still be assessed against the actual process conditions.\n• Hastelloy — nickel-based alloys developed for demanding corrosive environments. Depending on the specific grade, they can offer excellent resistance to aggressive chemicals, including certain acidic and chloride-containing media. They are often considered where conventional stainless steel options may not provide sufficient corrosion resistance. The correct alloy should always be selected against the chemical composition, concentration, temperature and pressure of the application.\nEngineering consideration: material selection should never be based on the chemical name alone. Request compatibility information for the complete wetted assembly, including the filter housing, internal components and seals.`,
+      heading: "Key takeaways",
+      body: `• Compatibility is a whole-assembly question. Check the housing, element, bag, seals and instruments, each against the fluid and the temperature, not just the housing alloy.
+• Bag filters tolerate only low differential pressure, often in the region of 1 bar. Use the maker's stated limit and set service points well below it.
+• Specify for transients, not only steady state: pump trips, valve closures, thermal shocks and cleaning cycles.
+• A magnetic stage captures only magnetic particles. It supplements the filter, and it can take a lot of the load off the main element when ferrous fines are present.
+• State the ATEX zone, gas or dust group and temperature class at specification, and gather SIL evidence early if instruments sit in a safety function.
+• Ask for the evidence pack at purchase order, not at handover.`,
     },
     {
-      heading: "2. Select the Correct Elastomers and Sealing Materials",
-      body: `Sealing materials are just as important as the metallic components of a filtration system. An otherwise correctly specified filter can experience leakage or premature failure if its elastomers are unsuitable for the process medium or operating conditions.\nCommon elastomer options include:\n• NBR (Nitrile) — commonly used for general industrial sealing applications, particularly where oils and hydrocarbons are present.\n• EPDM — often suitable for water-based services, steam and selected chemical applications, but generally unsuitable for many hydrocarbon-based fluids.\n• FKM — offers good resistance to many oils, fuels and chemicals, with temperature capabilities dependent on the compound.\n• PTFE — provides broad chemical resistance and is frequently used for demanding chemical sealing applications, although its mechanical sealing behaviour differs from conventional elastomers.\nThe final selection should consider chemical compatibility, temperature cycling, pressure fluctuations, compression characteristics and the possibility of swelling, hardening or degradation. Where aggressive chemicals are involved, engineers should confirm the exact compound rather than relying on a generic material description.`,
+      heading: "What makes chemical process filtration a risk decision?",
+      body: `In chemical duty the filter is part of the pressure boundary and the wetted path. If a seal swells, a bag softens, an element collapses, or a certificate doesn't match the installed equipment, the consequences range from nuisance trips and leaks to corrosion failures and compliance problems.
+Getting the specification right means answering five questions in order: what touches the fluid, what the pressure and temperature really do, what must be removed, what safety rules apply, and what evidence you will need.`,
     },
     {
-      heading: "3. Consider ATEX and SIL Requirements",
-      body: `Chemical processing environments can involve flammable gases, vapours, combustible dust and other hazardous operating conditions. Safety requirements should therefore be reviewed during the specification stage, rather than after equipment selection.\nATEX considerations — where equipment is intended for use in potentially explosive atmospheres, the applicable ATEX requirements must be assessed. Consider:\n• The hazardous area classification and equipment zone.\n• Gas or dust group and temperature class, where applicable.\n• Potential ignition sources associated with the complete installation.\n• Electrical and non-electrical equipment requirements.\n• Applicable equipment certification and installation documentation.\nA filtration housing should not automatically be described as ATEX-certified simply because it is installed in a hazardous area. The certification scope must match the actual equipment and intended application.\nSIL considerations — Safety Integrity Level (SIL) requirements relate to the performance of safety instrumented functions under IEC 61508 and IEC 61511. Where filtration equipment forms part of, or interfaces with, a safety instrumented system, engineers should establish whether it affects the required safety function. Consider:\n• Whether the equipment is included within a safety instrumented function.\n• Whether pressure or differential-pressure monitoring is required.\n• The suitability of associated instruments and control components.\n• Required reliability and failure data.\n• Verification and documentation requirements.\nSIL suitability should be established for the relevant safety function and equipment scope. It should not be assumed from a general product specification.`,
+      heading: "Problem 1: the housing is compatible, but a bag or seal fails within weeks",
+      body: `The scenario (illustrative). A filter housing in stainless steel passes the compatibility check against a process fluid. Weeks later a bag has softened, or a seal has swollen, and the filter leaks or bypasses.
+Why it happens. Chemical compatibility is a property of the whole assembly. The headline alloy is only one wetted part. Each bag medium, seal and element has its own chemical resistance and its own temperature limit, and excursions, cleaning-in-place chemicals and additives can attack parts that the normal duty doesn't.
+What to specify. Ask for the wetted-parts list, and check every part against the fluid, its concentration and the full temperature range, including start-up and cleaning. For the metals and seals, the list below gives general starting points. Confirm every choice against chemical resistance data for your own conditions.
+• 316 stainless steel — the default for many duties. Check chloride content, acid concentration and temperature.
+• 904L stainless steel — improves resistance in chloride-rich and acid environments. Check concentration, temperature and pressure.
+• Hastelloy nickel alloys — typically chosen for aggressive, mixed or oxidising chemistries where pitting and crevice corrosion risk is high. Check concentration, temperature and pressure.
+• NBR — suits general oils and hydrocarbons. Check temperature and additives.
+• EPDM — suits water-based services, steam and selected chemicals, but generally not hydrocarbons. Check for any oils or solvents in the stream.
+• FKM — broad chemical resistance, with temperature performance that depends on the compound. Check the exact compound against the chemistry.
+• PTFE and PTFE-based seals — wide chemical compatibility and low swell. Check cold flow and compression.
+A good datasheet lists a material and a temperature limit for every wetted part, not just the housing. That is what a whole-assembly check needs, so ask for it for any filter you specify.`,
+      image: {
+        src: `${IMG}/whole-assembly-compatibility.jpg`,
+        alt: "Wetted parts of a process filter, each checked against fluid and temperature",
+        width: W,
+        height: H,
+      },
     },
     {
-      heading: "4. Define the Operating Pressure and Temperature Envelope",
-      body: `Filtration equipment must be capable of operating safely across the full range of expected process conditions. Selecting equipment based only on normal operating pressure and temperature can leave insufficient allowance for start-up, shutdown, cleaning, pressure surges or abnormal operating conditions.\nA complete specification should identify:\n• Operating pressure — the normal pressure at which the filtration system will operate.\n• Maximum allowable pressure — the maximum pressure permitted for the equipment under its applicable design conditions.\n• Differential pressure — the pressure difference across the filter, including the expected clean and loaded conditions.\n• Operating temperature — the normal process temperature and any anticipated fluctuations.\n• Temperature limits — the minimum and maximum design temperatures for the housing, seals and internal components.\n• Transient conditions — potential pressure spikes, thermal cycling and process interruptions.\nEngineers should also consider whether the filter requires differential-pressure monitoring to identify increasing particulate loading and determine when maintenance or element replacement is necessary. The key is to specify the complete operating envelope, not just a single pressure or temperature value.`,
+      heading: "Problem 2: a bag filter bypasses or collapses after a pump trip",
+      body: `The scenario (illustrative). A bag filter runs well for months. After a pump trip and restart, the differential pressure spikes, and the bag bypasses or collapses.
+Why it happens. Bags have a low differential pressure limit. Transients such as pump trips, valve slams and thermal shocks change both the pressure across the element and the compression on the seals, so a design that suits steady state can fail on an event. The same applies to housings, closures and instruments.
+What to specify. Define the pressure and temperature envelope early:
+• Pressures: normal operating, maximum allowable working pressure, differential pressure across the element clean and loaded, and transient spikes.
+• Temperatures: normal operating, start-up, cleaning cycles, and the rate of thermal cycling.
+• Instruments: fit differential pressure instrumentation with a clean reference and an alarm set well below the element's limit, so changeout is planned.
+• Evidence: ask for the test standard, method, pressure, duration, acceptance criteria and scope of parts tested, and ask to see the records.
+In most bag filters a stainless support basket carries the bag and gives it its mechanical strength against differential pressure. The bag's stated limit is a design input: set the service point and the alarm well below it, and check that the limit still holds at your highest process and cleaning temperatures.`,
+      image: {
+        src: `${IMG}/pump-trip-differential-pressure.jpg`,
+        alt: "Differential pressure spike during a pump trip compared with a bag filter limit",
+        width: W,
+        height: H,
+      },
     },
     {
-      heading: "5. Understand the Particulate Profile",
-      body: `Choosing the correct filtration arrangement requires an understanding of what needs to be removed from the process fluid. Particulate characteristics influence filtration performance, maintenance intervals and the potential for blockage.\nImportant factors include:\n• Particle size — the size distribution of the contaminants that need to be captured.\n• Particle concentration — the quantity of solids present in the process stream.\n• Particle shape — whether particles are spherical, fibrous, irregular or abrasive.\n• Particle composition — whether contaminants are metallic, mineral, organic or other materials.\n• Particle behaviour — whether solids settle, agglomerate or remain suspended.\n• Ferrous content — whether magnetic particles are present in the process stream.\nThe required filtration rating should be selected according to the downstream equipment's protection requirements and the actual particulate profile. For example, a system protecting sensitive instrumentation may require a different filtration arrangement from one designed to remove larger process contaminants.\nIt is also important to distinguish between nominal and absolute filtration ratings. These terms do not necessarily represent the same level of particle retention, so the manufacturer's stated performance and test methodology should be reviewed. For a deeper look at how media choice and pressure drop interact, see our guide to [high-viscosity filtration](/news/industrial-filtration-high-viscosity-fluids).\nMagnetic capture for ferrous fines — where the process stream contains ferrous contamination, magnetic capture can provide an additional method of removing iron-based particles. Magnetic filtration uses magnetic elements to attract and retain ferrous fines as the fluid passes through the filtration assembly. This can be particularly useful in applications where metallic wear debris or iron particles could affect downstream equipment. However, magnetic capture is not a replacement for conventional particulate filtration. Its effectiveness depends on the magnetic properties, size and concentration of the contaminants. Engineers should assess whether magnetic separation is required alongside the primary filtration stage.`,
+      heading: "Problem 3: particles pass through, or the element blinds quickly",
+      body: `The scenario (illustrative). A filter is specified to a micron rating, but fines pass through, or the element blinds in days.
+Why it happens. A nominal label doesn't describe what the element actually removes, and loading depends on more than size.
+• Size and distribution: define the D90 and the tail. Absolute and nominal ratings are not interchangeable, so ask for the test method and the efficiency at the target size.
+• Shape and hardness: flakes, fibres and angular shards load and blind elements differently from rounded beads.
+• Concentration and loading: start-up slugs, batch carry-over or a steady stream of fines decide the element area and dirt-holding capacity you need.
+• Ferrous content: if fines are magnetic, add a magnetic stage upstream (see problem 4).
+What to specify. Stage the filtration, with a coarse stage first and a finer stage second, rather than one tight stage. A strainer element in the 25 to 1000 micron range ahead of a fine bag or cartridge stage is a common arrangement. Size for the particulate load, not just the flow. Our guide to [filtration for high-viscosity fluids](/news/industrial-filtration-high-viscosity-fluids) explains staging in more detail.`,
     },
     {
-      heading: "6. Specify the Correct Sealing Strategy",
-      body: `Sealing arrangements should be considered as part of the complete filtration design. The correct strategy depends on the process medium, operating pressure, temperature, maintenance requirements and connection configuration.\nCommon considerations include:\n• Static sealing — used where components are joined without relative movement, such as housing joints and fixed connections.\n• Gasket sealing — suitable for many flanged connections, provided the gasket material is compatible with the process medium and operating conditions.\n• O-ring sealing — provides compact sealing arrangements where the groove design, material and pressure conditions are appropriate.\n• Metal-to-metal sealing — can be considered for demanding pressure and temperature applications where the connection design supports it.\n• PTFE-based sealing — useful in selected chemically aggressive applications where broad chemical resistance is required.\nFor chemical process filtration, engineers should also consider the consequences of seal degradation, leakage detection, maintenance access and replacement requirements. A sealing strategy should be verified against the complete operating envelope rather than selected independently from the rest of the equipment.`,
+      heading: "Problem 4: ferrous fines load the filter and wear pumps and valves",
+      body: `The scenario (illustrative). A process stream carries wear debris and iron fines. The main element loads quickly, differential pressure climbs, and downstream pumps and valves wear.
+Why it happens. Ferrous particles from pipework, pumps and equipment wear arrive continuously, and they are often fine enough to blind an element. A magnetic stage captures them before they reach it.
+What to specify. Use magnetic capture to supplement the filter, never to replace it. It captures only magnetic particles. Place it upstream of the primary element, size it for the line and the flow, and plan access for cleaning before it saturates. Magnets have a maximum operating temperature, so check it against your process temperature.
+Magnetic capture is available both as a separate stage and as a magnetic insert inside a strainer or bag filter housing. Either way, measure differential pressure across each stage so you can see which one is loading.`,
+      image: {
+        src: `${IMG}/staged-filtration-magnetic-stage.jpg`,
+        alt: "Magnetic stage ahead of a strainer and bag filter",
+        width: W,
+        height: H,
+      },
     },
     {
-      heading: "7. Documentation, Testing and Traceability",
-      body: `Technical documentation is an essential part of specifying industrial filtration equipment, particularly in regulated, safety-critical or high-integrity process environments. Even when the equipment meets the required technical specification, incomplete documentation can create problems during procurement approval, inspection, commissioning and future maintenance.\nDepending on the project requirements, the documentation package may include:\n• Product datasheets and technical specifications.\n• Material certificates and material traceability records.\n• Pressure testing documentation.\n• Applicable product conformity and certification documents.\n• Elastomer and seal material information.\n• Inspection and test records.\n• Installation, operation and maintenance instructions.\n• Relevant ATEX documentation, where applicable.\n• Supporting information for safety and instrumentation requirements.\nWhy tested-at-rating products matter — pressure testing should be considered against the equipment's specified design and rating requirements. Engineers and procurement teams should confirm:\n• The applicable test standard and procedure.\n• The test pressure and duration.\n• The components included within the test scope.\n• The acceptance criteria.\n• Whether supporting test records or certificates are available.\nA general statement that equipment has been tested is not a substitute for confirming what was tested, how it was tested and whether the test corresponds to the required rating. Clear traceability also makes it easier to identify equipment, verify materials and maintain accurate records throughout the project lifecycle.`,
+      heading: "Problem 5: ATEX, SIL and documentation requirements arrive too late",
+      body: `The scenario (illustrative). A filter is installed in a hazardous area, and at factory acceptance the certificates don't match the installed configuration, or the safety-system evidence for the pressure transmitters is missing.
+Why it happens. Hazardous-area and functional-safety requirements are easy to treat as paperwork to collect at handover. They have to be designed in.
+• ATEX: define the zone, the gas or dust group and the temperature class at specification. Evaluate ignition sources, including static charging and hot surfaces. Make sure the certification matches the actual equipment and the location category.
+• SIL: SIL, under IEC 61508 and IEC 61511, applies to safety instrumented functions. If pressure or differential pressure transmitters on the filter provide trips or interlocks, gather their reliability data, proof test intervals and verification evidence early.
+• Documentation: build the evidence pack into the purchase order.
+The evidence pack to request:
+• Datasheets with rated pressure and temperature — confirms the design envelope.
+• Material certificates for all wetted parts — supports compatibility and audit.
+• Seal compound identification and compatibility notes — shows the seals were checked against the chemistry.
+• Pressure test records, with method and acceptance criteria — shows tested at rating, not assumed.
+• ATEX certificates and installation conditions, where applicable — matches certification to the installed equipment.
+• SIL data and verification support, if instruments are in a safety function — supports the claimed safety performance.
+• Inspection and test records, and installation, operation and maintenance instructions — supports commissioning and maintenance.
+• Serialised traceability — supports future audits.
+Where your duty needs ATEX equipment, ask for the marking and the certificate for the exact filter and configuration, and check them against your zone, gas or dust group and temperature class. A general statement that a product range is CE or ATEX marked "where relevant" is not enough on its own.`,
+      image: {
+        src: `${IMG}/evidence-pack-checklist.jpg`,
+        alt: "Documents to request for a chemical process filter",
+        width: W,
+        height: H,
+      },
     },
     {
-      heading: "8. How HiFlux Chemical Process Filtration Supports Project Confidence",
-      body: `Selecting filtration equipment is only one part of developing a reliable chemical process installation. Engineers must also consider the wider instrumentation arrangement, including the connections, valves, pressure monitoring and associated components required to integrate the filtration equipment into the process.\nHiFlux chemical process filtration and complete instrumentation systems provide an option for projects requiring coordinated filtration and instrumentation solutions, supporting the specification of filtration equipment and associated instrumentation for demanding industrial applications.\nFor project teams, the focus should be on selecting equipment that aligns with the process conditions and provides the technical information needed for engineering review and procurement approval. Key areas to establish during selection include:\n• Compatibility with the process medium and wetted materials.\n• Suitable pressure and temperature ratings.\n• Appropriate filtration performance for the particulate profile.\n• Compatible sealing arrangements.\n• Relevant testing and certification documentation.\n• Traceability and supporting technical records.\nWhere products are tested at their specified ratings and supplied with the applicable certification and documentation packs, project teams have a clearer basis for assessing equipment suitability and demonstrating compliance with project requirements. Our team can help you identify the relevant HiFlux filtration and instrumentation solutions, review application requirements and establish which technical documents are needed before an order is placed.`,
+      heading: "Which sealing approach suits your duty?",
+      body: `• Static seals and gaskets — suit flanged covers where access is infrequent. Check compression, surface finish and closure torque.
+• O-ring sealing — suits repeatable assembly and fast element changes. Check the compound against the chemistry and temperature.
+• PTFE-based sealing — suits services that need broad compatibility and low swell. Check compression and creep.
+• Metal-to-metal sealing — suits high-temperature or solvent-heavy services where elastomers struggle. Check surface finish and the leak-tightness class you need.
+Correct compression, surface finish and closure torque matter as much as the material.`,
     },
     {
-      heading: "9. Chemical Process Filtration Specification Checklist",
-      body: `Before finalising a filtration specification, use the following checklist to review the main engineering requirements:\n• Process medium — chemical name, concentration and composition.\n• Wetted materials — 316, 904L, Hastelloy or another suitable alloy.\n• Elastomers — compatibility with the chemical and operating conditions.\n• ATEX — hazardous area classification and applicable certification.\n• SIL — whether the equipment affects a safety instrumented function.\n• Pressure — normal, maximum and differential pressure.\n• Temperature — minimum, normal and maximum operating conditions.\n• Particulates — size, concentration, composition and behaviour.\n• Magnetic capture — whether ferrous fines require additional separation.\n• Sealing — gaskets, O-rings, PTFE or metal-to-metal arrangements.\n• Testing — applicable pressure test requirements and records.\n• Traceability — material certificates, inspection records and documentation.\n• Maintenance — element replacement, cleaning and inspection access.\nCompleting these checks early helps reduce the likelihood of material incompatibility, incorrect equipment selection and documentation gaps later in the project.`,
+      heading: "Which filter types suit which jobs?",
+      body: `• Cartridge and bag filters — fine particulate control with predictable micron ratings and planned changeout.
+• Basket filters and inline basket strainers — high-viscosity and polymer lines, where dirt-holding capacity and stable differential pressure matter.
+• Y and cone strainers — coarse protection and start-up debris capture.
+• Automatic self-cleaning and backwashing filters — continuous service with little operator input.
+• Coalescing filters — removing aerosols and fine mists from control air and gas streams.
+• Magnetic filters — capturing ferrous fines ahead of the primary element.`,
     },
     {
-      heading: "Conclusion: Specify With Confidence From the Start",
-      body: `Reliable chemical process filtration begins with a clear understanding of the application. Material compatibility, elastomer selection, hazardous-area requirements, operating pressure and temperature, particulate characteristics and sealing arrangements all influence the suitability of the final equipment. Just as importantly, testing, certification and traceability provide the supporting evidence required to move a project through engineering review, procurement and commissioning.\nBy considering the complete filtration and instrumentation arrangement, rather than individual components in isolation, engineers can make more informed equipment selections and reduce avoidable project risks.\nLooking for chemical process filtration or complete instrumentation solutions? Explore HiFlux products at [valvenok.com](https://www.valvenok.com), or contact our team to discuss your application, technical requirements and documentation needs.`,
+      heading: "Getting a filter specification reviewed",
+      body: `To check a filter against your own duty, gather the fluid and concentration, temperature range, pressure and flow, viscosity, solids size and load, hazardous-area details, cleaning chemicals and the documents you need. With those, the materials, bag media, elements and magnetic options can be matched to the duty.
+The Hiflux team can help with the high-pressure valves, fittings and tubing around your filtration system. [Contact us](/contact) with your duty details.`,
     },
   ],
   faq: [
     {
-      q: "What is chemical process filtration?",
-      a: "Chemical process filtration is the removal of particulate contamination from process fluids in chemical and industrial applications, using equipment selected to withstand the process medium, pressure and temperature. Correct specification covers material and seal compatibility, the operating envelope, the particulate profile, sealing strategy and the supporting test and traceability documentation — not just the connection size.",
+      q: "What is filtration in chemical engineering?",
+      a: "Filtration in chemical engineering is the removal of solids from a process fluid using equipment chosen to withstand the medium, pressure and temperature. Specifying it well means checking wetted materials and seals, the operating envelope, the particulate profile, hazardous-area requirements and the documentation you will need.",
     },
     {
-      q: "What materials are used for chemical process filters?",
-      a: "Common wetted materials are 316 stainless steel for general chemical duties, 904L stainless steel for improved resistance to certain aggressive acids and corrosive environments, and Hastelloy nickel-based alloys for the most demanding corrosive media. The correct choice depends on the chemical composition, concentration, temperature and pressure, and compatibility should be confirmed for the complete wetted assembly rather than from the chemical name alone.",
+      q: "What is the difference between surface and depth filtration?",
+      a: "Surface filtration captures particles on the face of the medium, as a mesh or wedge-wire strainer does, and the element can usually be cleaned. Depth filtration captures particles through the thickness of a cartridge or bag, so it holds more fine material, but the element is generally replaced.",
     },
     {
-      q: "Which elastomer should I choose for a chemical filter seal?",
-      a: "NBR (nitrile) suits general industrial service with oils and hydrocarbons; EPDM suits water-based services, steam and selected chemicals but not most hydrocarbons; FKM resists many oils, fuels and chemicals with temperature capability that depends on the compound; and PTFE offers broad chemical resistance for demanding duties. For aggressive chemicals, confirm the exact compound rather than relying on a generic material description.",
+      q: "How do you choose a filter bag material?",
+      a: "Match the bag material to the chemistry and the temperature. Polypropylene bags are commonly used at lower temperatures and polyamide or other media where higher temperatures are needed, but each maker states its own micron range and temperature limit. Temperature limits alone don't confirm chemical compatibility, so check the bag medium against the fluid and any cleaning chemicals.",
     },
     {
-      q: "When do ATEX requirements apply to filtration equipment?",
-      a: "ATEX requirements apply where equipment is used in potentially explosive atmospheres. Assess the hazardous area classification and zone, the gas or dust group and temperature class, potential ignition sources, electrical and non-electrical equipment requirements, and the certification and installation documentation. A housing is not ATEX-certified simply because it sits in a hazardous area — the certification scope must match the actual equipment and application.",
+      q: "What differential pressure can a bag filter take?",
+      a: "Bag filters tolerate only low differential pressure, often in the region of 1 bar, with the support basket giving the bag its strength. Use the maker's stated limit, set your service point well below it and fit differential pressure instrumentation, so the bag is changed before it nears that limit.",
     },
     {
-      q: "How does SIL affect filtration specification?",
-      a: "Safety Integrity Level (SIL) requirements, under IEC 61508 and IEC 61511, apply where filtration equipment forms part of, or interfaces with, a safety instrumented system. Establish whether the equipment is within a safety instrumented function, whether pressure or differential-pressure monitoring is required, the suitability of associated instruments, the required reliability and failure data, and the verification and documentation needed. SIL suitability must be established for the specific safety function, not assumed from a general product specification.",
+      q: "What is the difference between absolute and nominal micron ratings?",
+      a: "An absolute rating states a defined, high removal efficiency at the stated particle size under a defined test. A nominal rating is looser, and different makers define it differently. Ask for the test method and the efficiency at your target size before comparing filters.",
     },
     {
-      q: "What is the difference between nominal and absolute filtration ratings?",
-      a: "Nominal and absolute ratings do not necessarily represent the same level of particle retention. An absolute rating states a defined, high removal efficiency at a given particle size, while a nominal rating is looser. Because the terms are not interchangeable, review the manufacturer's stated performance and test methodology when selecting a filtration rating for the particulate profile.",
+      q: "Do magnetic filters replace particulate filters?",
+      a: "No. A magnetic filter captures only magnetic, usually ferrous, particles, so it supplements a strainer or filter and doesn't replace it. Placed upstream, it removes ferrous fines before they load the primary element and wear pumps and valves.",
     },
     {
-      q: "Does magnetic separation replace particulate filtration?",
-      a: "No. Magnetic capture removes ferrous fines, such as iron particles and metallic wear debris, before they reach the filter, which can extend run times and protect downstream equipment. But it only captures magnetic particles, and its effectiveness depends on their magnetic properties, size and concentration, so it supplements the primary particulate filtration stage rather than replacing it.",
+      q: "How do you choose an elastomer seal for chemical service?",
+      a: "Check every candidate against the actual fluid, concentration, temperature and any cleaning chemicals or additives. As general guidance, NBR suits oils and hydrocarbons, EPDM suits water-based services and steam but generally not hydrocarbons, FKM has broad resistance, and PTFE-based seals have wide compatibility and low swell.",
     },
     {
-      q: "Why does tested-at-rating equipment and traceability matter?",
-      a: "A general statement that equipment has been tested is not a substitute for confirming what was tested, how it was tested and whether the test corresponds to the required rating. Confirm the test standard and procedure, the test pressure and duration, the components in scope, the acceptance criteria, and whether test records or certificates are available. Clear traceability — material certificates, inspection records and documentation — supports procurement approval, inspection, commissioning and future maintenance.",
+      q: "What does ATEX mean for a process filter?",
+      a: "ATEX covers equipment used in potentially explosive atmospheres. For a filter, state the zone, the gas or dust group and the temperature class at specification, and assess ignition sources such as static charging and hot surfaces. The certification must match the actual equipment and location category.",
+    },
+    {
+      q: "Is a filter a SIL-rated device?",
+      a: "SIL, under IEC 61508 and IEC 61511, applies to safety instrumented functions rather than to a filter body. If differential pressure or pressure transmitters on the filter provide trips or interlocks, you need their reliability data, proof test intervals and verification evidence.",
+    },
+    {
+      q: "What documents should you request for a chemical process filter?",
+      a: "Ask for datasheets with rated pressure and temperature, material certificates for wetted parts, seal compound identification, pressure test records with method and acceptance criteria, ATEX certificates where applicable, SIL data if instruments are in a safety function, and serialised traceability.",
+    },
+    {
+      q: "Why specify for transients, not just normal pressure?",
+      a: "Pump trips, valve closures and thermal shocks create pressure and temperature transients, and cleaning cycles can exceed normal temperature. Housings, closures, seals and instruments must be specified for those events, not only steady state, and the test evidence should cover the rating you need.",
+    },
+    {
+      q: "What should I send to get a filter specification reviewed?",
+      a: "Send the fluid and concentration, temperature range, pressure and flow, viscosity, solids size and load, hazardous-area details, cleaning chemicals, and the documents you require. With those, the filter, seal and material choices can be checked against your actual duty.",
     },
   ],
   cta: {
-    heading: "Specifying chemical process filtration?",
-    body: "Send us the process medium, pressure and temperature envelope, particulate profile and documentation requirements. We'll help identify the right HiFlux filtration and instrumentation solution.",
+    heading: "Specifying a filtration system for chemical duty?",
+    body: "Send us the fluid, pressure and temperature envelope and hazardous-area details. We'll help with the high-pressure valves, fittings and tubing around it.",
     email: "sales@hiflux.uk.com",
     phone: "+44 7369 243459",
   },

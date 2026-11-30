@@ -33,6 +33,7 @@ import {
 import { useCartStore } from "@/store/useCartStore";
 import { categorySlug } from "@/api/catalogSlug";
 import { PRODUCT_STAGE } from "@/theme/brand";
+import { seriesHeading } from "./seriesSeo";
 
 const BRAND = "#0072BC";
 const MAXW = 1280;
@@ -209,7 +210,17 @@ export default function SeriesConfiguratorPage({
   );
 
   if (!bridge) return centered(<Typography sx={{ color: "text.secondary" }}>Series not found.</Typography>);
-  if (catLoading || cfgLoading) return centered(<CircularProgress sx={{ color: BRAND }} />);
+  // The data loads in the browser, so this branch is what the server sends to crawlers:
+  // keep the page's H1 in it, otherwise the initial HTML has no heading at all.
+  if (catLoading || cfgLoading)
+    return (
+      <Box sx={{ maxWidth: MAXW, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 4, md: 6 } }}>
+        <Typography component="h1" sx={{ fontSize: { xs: "2.3rem", md: "3.2rem" }, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em" }}>
+          {seriesHeading(seriesId)}
+        </Typography>
+        {centered(<CircularProgress sx={{ color: BRAND }} />)}
+      </Box>
+    );
   if (!category) return centered(<Typography sx={{ color: "text.secondary" }}>This series isn’t available yet.</Typography>);
   if (isError || !config) return centered(<Typography sx={{ color: "text.secondary" }}>Failed to load this series.</Typography>);
 
@@ -323,7 +334,7 @@ export default function SeriesConfiguratorPage({
               Hiflux High-Pressure Valves
             </Typography>
             <Typography component="h1" sx={{ fontSize: { xs: "2.3rem", md: "3.2rem" }, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em" }}>
-              {name}
+              {seriesHeading(seriesId) ?? name}
             </Typography>
             {category?.design && (
               <Typography sx={{ color: "text.secondary", fontSize: "1.05rem", mt: 1.25, lineHeight: 1.55 }}>{category.design}</Typography>

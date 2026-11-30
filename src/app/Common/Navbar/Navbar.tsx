@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -36,11 +36,16 @@ const Navbar: React.FC = () => {
   const ACCENT = theme.palette.primary.main;
   const LINE = theme.palette.divider;
 
-  // NOTE: totalItems() reads from localStorage via zustand persist, which is
-  // only available client-side. On first server render this will show 0
-  // before hydration catches up — a brief flash, not a bug, but worth knowing
-  // if the badge looks "wrong" for a split second on page load.
-  const totalItems = useCartStore((state) => state.totalItems());
+  // totalItems() reads the cart from localStorage (zustand persist), which the
+  // server can't see. Show 0 until the browser has hydrated, so the first client
+  // render matches the server HTML (otherwise React reports a hydration error).
+  const storedItems = useCartStore((state) => state.totalItems());
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const totalItems = hydrated ? storedItems : 0;
 
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
