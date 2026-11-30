@@ -6,7 +6,7 @@ import type { BlogData } from "../../components/BlogPost";
 // Danish company whose filters this site does not sell, so those examples and the
 // "where HiFlux filters come from" section were left out. The five problems are
 // illustrative scenarios, not customer case studies.
-const IMG = "/news/chemical-process-filter";
+const IMG = "https://pblol2.blob.core.windows.net/hiflux/Blogs";
 const W = 1600;
 const H = 900;
 
