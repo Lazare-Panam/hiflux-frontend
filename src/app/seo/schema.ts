@@ -153,10 +153,14 @@ export function breadcrumbLd(
 
 /**
  * A product series hub page. Emitted as a ProductGroup (a subclass of Product)
- * so its SKU pages can declare themselves variants of it. When the series has
- * priced models we attach an AggregateOffer (lowPrice) — a Product/ProductGroup
- * with no offers/review/rating is ineligible for merchant rich results and is
- * flagged "Missing field offers" in Search Console.
+ * so its SKU pages can declare themselves variants of it, with an
+ * AggregateOffer (lowPrice/highPrice) built from the priced models.
+ *
+ * Returns null when the series has no priced models (quote-only). Google
+ * requires every Product/ProductGroup to carry "offers", "review" or
+ * "aggregateRating", and flags it as a critical Search Console error
+ * otherwise; we have no price or reviews to state honestly, so quote-only
+ * pages get no Product markup (breadcrumbs etc. are unaffected).
  */
 export function seriesProductGroupLd(opts: {
   name: string;
@@ -171,9 +175,10 @@ export function seriesProductGroupLd(opts: {
   minPrice?: number | null;
   maxPrice?: number | null;
   models?: number;
-}): JsonLd {
+}): JsonLd | null {
   const props = specsToProps(opts.specs);
   const hasPrice = typeof opts.minPrice === "number" && opts.minPrice > 0;
+  if (!hasPrice) return null;
   const high =
     typeof opts.maxPrice === "number" && opts.maxPrice > 0
       ? opts.maxPrice
@@ -191,28 +196,29 @@ export function seriesProductGroupLd(opts: {
     brand: BRAND,
     manufacturer: MANUFACTURER,
     additionalProperty: props.length ? props : undefined,
-    offers: hasPrice
-      ? {
-          "@type": "AggregateOffer",
-          priceCurrency: "GBP",
-          lowPrice: round2(opts.minPrice as number),
-          highPrice: round2(high as number),
-          offerCount: opts.models || undefined,
-          availability: "https://schema.org/InStock",
-          itemCondition: "https://schema.org/NewCondition",
-          priceValidUntil: PRICE_VALID_UNTIL,
-          seller: ORG_REF,
-          url: opts.seriesUrl,
-        }
-      : undefined,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "GBP",
+      lowPrice: round2(opts.minPrice as number),
+      highPrice: round2(high as number),
+      offerCount: opts.models || undefined,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      priceValidUntil: PRICE_VALID_UNTIL,
+      seller: ORG_REF,
+      url: opts.seriesUrl,
+    },
   };
 }
 
 /**
  * A single SKU/model page. Declares `isVariantOf` + `inProductGroupWithID` so
  * search engines group it under its parent series (the ProductGroup) instead of
- * ranking it against the series and its siblings. A single Offer is attached
- * when the model has a price.
+ * ranking it against the series and its siblings, with a single Offer.
+ *
+ * Returns null when the model has no price (quote-only), for the same reason
+ * as seriesProductGroupLd: a Product without offers/review/aggregateRating is
+ * a critical Search Console error.
  */
 export function variantProductLd(opts: {
   name: string;
@@ -226,11 +232,12 @@ export function variantProductLd(opts: {
   seriesId: string;
   seriesName: string;
   price?: number | null;
-}): JsonLd {
+}): JsonLd | null {
   const hasPrice =
     typeof opts.price === "number" &&
     Number.isFinite(opts.price) &&
     opts.price > 0;
+  if (!hasPrice) return null;
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -254,18 +261,16 @@ export function variantProductLd(opts: {
       name,
       value,
     })),
-    offers: hasPrice
-      ? {
-          "@type": "Offer",
-          price: round2(opts.price as number),
-          priceCurrency: "GBP",
-          availability: "https://schema.org/InStock",
-          itemCondition: "https://schema.org/NewCondition",
-          priceValidUntil: PRICE_VALID_UNTIL,
-          seller: ORG_REF,
-          url: opts.skuUrl,
-        }
-      : undefined,
+    offers: {
+      "@type": "Offer",
+      price: round2(opts.price as number),
+      priceCurrency: "GBP",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      priceValidUntil: PRICE_VALID_UNTIL,
+      seller: ORG_REF,
+      url: opts.skuUrl,
+    },
   };
 }
 
