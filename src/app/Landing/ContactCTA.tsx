@@ -66,7 +66,7 @@ export default function ContactCTA() {
         {/* Schwer's "Focus in details" row: big two-tone icon panel | blue consulting panel */}
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
           <Box sx={{ position: "relative", minHeight: { xs: 240, md: 380 }, bgcolor: "#E4EAF1", overflow: "hidden" }}>
-            <Image src="https://pblol2.blob.core.windows.net/hiflux/Homepage/consulting-headset.jpg" alt="Hiflux UK customer service team on the phone" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "40% center" }} />
+            <Image src="https://pblol2.blob.core.windows.net/hiflux/Homepage/consulting-headset.jpg" alt="Hiflux UK customer service on the phone" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center" }} />
             {/* Two-tone badge, like Schwer's chat icon on the photo */}
             <Box aria-hidden sx={{ position: "absolute", left: { xs: 16, md: 28 }, top: { xs: 16, md: 28 }, width: 78, height: 70, bgcolor: "rgba(255,255,255,0.92)", borderRadius: "3px", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <SupportAgentIcon sx={{ fontSize: 46, color: "primary.main" }} />

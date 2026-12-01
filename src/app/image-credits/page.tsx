@@ -26,7 +26,7 @@ const CREDITS: { what: string; author: string; licence: string; url: string }[] 
   { what: "Video: CNC milling", author: "NASA Scientific Visualization Studio", licence: "Public domain", url: `${W}Machining_NICER%E2%80%99s_Patches_(SVS14610_-_Machine_Shop_B-roll_Part_2_Slow_Motion).webm` },
   { what: "Video: engineers at work", author: "NASA Scientific Visualization Studio", licence: "Public domain", url: `${W}Roman%27s_Primary_Structure_-_B-Roll_Footage_(SVS14344_-_Building_5_PrimaryStructure).webm` },
   { what: "Video: hydrogen vehicle refuelling", author: "U.S. Department of Energy", licence: "Public domain", url: `${W}D.C._Hydrogen_Fuel_Station_Demonstration_Facility.webm` },
-  { what: "Customer service team", author: "Unsplash", licence: "Unsplash Licence", url: "https://unsplash.com/license" },
+  { what: "Customer service", author: "Unsplash / Pexels", licence: "Free licence, no attribution required", url: "https://www.pexels.com/license/" },
 ];
 
 export default function ImageCreditsPage() {
