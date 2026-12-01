@@ -13,6 +13,22 @@ export interface LegalSection {
  * Pages stay server components (so they can export `metadata` for SEO) and pass
  * their content in as props; this client component only handles presentation.
  */
+// Turns email addresses inside a paragraph into mailto links. Besides being
+// clickable, this keeps them lowercase (the site-wide capitalise rule skips
+// mailto links).
+const EMAIL_RE = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+function withEmailLinks(text: string) {
+  return text.split(EMAIL_RE).map((part, i) =>
+    i % 2 === 1 ? (
+      <a key={i} href={`mailto:${part}`} style={{ color: "inherit" }}>
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default function LegalPageLayout({
   title,
   lastUpdated,
@@ -79,7 +95,7 @@ export default function LegalPageLayout({
                     mb: 1.5,
                   }}
                 >
-                  {paragraph}
+                  {withEmailLinks(paragraph)}
                 </Typography>
               ))}
             </Box>

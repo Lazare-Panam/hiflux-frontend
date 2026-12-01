@@ -1,73 +1,33 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { Box, Typography, Stack, Button, InputBase } from '@mui/material';
-import SearchIcon from '@mui/icons-material/Search';
+import { Box, Typography, Stack, Button } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import SpeedOutlinedIcon from '@mui/icons-material/SpeedOutlined';
 import BoltOutlinedIcon from '@mui/icons-material/BoltOutlined';
 import SellOutlinedIcon from '@mui/icons-material/SellOutlined';
 import { CATEGORIES } from '../products/data/categories';
-import { LEFT_NAV } from '../Common/Navbar/navData';
+import { HEADER_HEIGHT, HEADING_FONT } from '../Common/Navbar/constants';
+
+// Shown behind the film while it loads (matches its dark navy edges).
+const HERO_BG = '#03080e';
+
+const RADIUS = '3px';
+const TAB_LINE = '#2E9BE6';
+const LINE = 'rgba(0,0,0,0.08)';
 
 const TRUST_ITEMS = [
   // Wording from the Oct 2026 marketing plan (banner edit).
   { label: 'Prices Online For Standard Items', Icon: SellOutlinedIcon },
   { label: 'Quotes For Projects', Icon: SpeedOutlinedIcon },
   { label: 'Documentation With Every Order', Icon: VerifiedOutlinedIcon },
-  { label: 'Rated To 150,000 psi', Icon: BoltOutlinedIcon },
+  { label: 'Rated To 150,000 PSI', Icon: BoltOutlinedIcon },
 ];
-
-// Rows shown in the finder before the visitor types anything.
-const FINDER_ROWS: { label: string; href: string; image?: string }[] = [
-  ...CATEGORIES.map((c) => ({ label: c.label, href: c.href, image: c.image })),
-];
-
-type SearchEntry = { label: string; group: string; href: string };
-
-// Search index built from the same data that drives the mega menu, so the
-// finder never links to a page that doesn't exist.
-function buildIndex(): SearchEntry[] {
-  const entries: SearchEntry[] = CATEGORIES.map((c) => ({
-    label: c.label,
-    group: 'Category',
-    href: c.href,
-  }));
-  for (const nav of LEFT_NAV) {
-    for (const col of nav.megaMenu ?? []) {
-      for (const item of col.items) {
-        entries.push({ label: item.label, group: col.heading, href: item.href });
-      }
-    }
-  }
-  entries.push(
-    { label: 'Cone & Thread Fittings Guide', group: 'Guide', href: '/news/high-pressure-cone-and-thread-fittings-guide' },
-  );
-  return entries;
-}
-
-const SEARCH_INDEX = buildIndex();
-
-const PLACEHOLDER_TERMS = ['Needle Valve', 'Cone & Thread Fittings', 'Back Pressure Regulator', 'Magnetic Filter'];
-
-// Cycles the highlighted term in the search placeholder, like a typing hint.
-function useCyclingTerm(terms: string[], intervalMs = 2600) {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % terms.length), intervalMs);
-    return () => clearInterval(id);
-  }, [terms.length, intervalMs]);
-  return terms[i];
-}
 
 function TrustStrip() {
   return (
-    <Box sx={{ bgcolor: '#fff', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
+    <Box sx={{ bgcolor: '#fff', borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}` }}>
       <Box
         sx={{
           maxWidth: '1280px',
@@ -84,18 +44,20 @@ function TrustStrip() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: 1,
-              py: 1.25,
+              py: 1.75,
               px: 1.5,
               color: 'primary.main',
-              fontSize: { xs: '0.72rem', md: '0.82rem' },
+              fontFamily: HEADING_FONT,
+              fontSize: { xs: '0.85rem', md: '0.98rem' },
               fontWeight: 600,
+              letterSpacing: '0.01em',
               textAlign: 'center',
-              borderLeft: { md: i === 0 ? 'none' : '1px solid rgba(0,0,0,0.08)' },
-              borderTop: { xs: i >= 2 ? '1px solid rgba(0,0,0,0.08)' : 'none', md: 'none' },
+              borderLeft: { md: i === 0 ? 'none' : `1px solid ${LINE}` },
+              borderTop: { xs: i >= 2 ? `1px solid ${LINE}` : 'none', md: 'none' },
             }}
           >
+            <Icon sx={{ fontSize: 20, flexShrink: 0 }} />
             {label}
-            <Icon sx={{ fontSize: 18, flexShrink: 0 }} />
           </Box>
         ))}
       </Box>
@@ -103,299 +65,237 @@ function TrustStrip() {
   );
 }
 
-function ProductFinder() {
-  const router = useRouter();
-  const [query, setQuery] = useState('');
-  const term = useCyclingTerm(PLACEHOLDER_TERMS);
-
-  const q = query.trim().toLowerCase();
-  const matches = q
-    ? SEARCH_INDEX
-        .filter((e) => `${e.label} ${e.group}`.toLowerCase().includes(q))
-        .filter((e, i, arr) => arr.findIndex((x) => x.href === e.href) === i)
-        .slice(0, 6)
-    : [];
-
-  const rowSx = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 2,
-    px: 2.5,
-    py: 1.25,
-    minHeight: 56,
-    borderTop: '1px solid rgba(0,0,0,0.08)',
-    textDecoration: 'none',
-    color: 'text.primary',
-    transition: 'background-color 0.15s ease',
-    '&:hover': { bgcolor: 'rgba(0,114,188,0.05)' },
-  } as const;
-
+// Category names as text tabs along the bottom of the film, each with a line
+// underneath; hovering fills the tab with translucent Hiflux blue.
+function CategoryTabs() {
   return (
     <Box
+      component="nav"
+      aria-label="Product categories"
       sx={{
-        bgcolor: '#fff',
-        borderRadius: "8px",
-        boxShadow: '0 20px 50px rgba(0,0,0,0.35)',
-        overflow: 'hidden',
+        position: 'relative',
+        zIndex: 1,
         width: '100%',
-        maxWidth: 400,
+        maxWidth: 1600,
+        mx: 'auto',
+        mt: { xs: 2, md: 5 },
+        px: { xs: 2, md: 3 },
+        display: 'grid',
+        // Phones: tidy 2-column grid; tablets 4; desktop all in one row.
+        gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)', md: `repeat(${CATEGORIES.length}, 1fr)` },
+        columnGap: { xs: 1.5, md: 2 },
+        rowGap: { xs: 0.25, md: 2 },
       }}
     >
-      <Box sx={{ px: 2.5, pt: 2.5, pb: 2, textAlign: 'center' }}>
-        <Typography sx={{ fontSize: '0.95rem', color: 'text.primary' }}>
-          Quickly Find What You Need
-        </Typography>
-        <Typography component="h2" sx={{ fontSize: '1.4rem', fontWeight: 800, color: 'primary.main', lineHeight: 1.3 }}>
-          Use Our Product Finder
-        </Typography>
+      {CATEGORIES.map((c, i) => (
         <Box
-          component="form"
-          role="search"
-          onSubmit={(e: React.FormEvent) => {
-            e.preventDefault();
-            if (matches[0]) router.push(matches[0].href);
-          }}
+          key={c.href}
+          component={Link}
+          href={c.href}
           sx={{
-            mt: 2,
+            // Odd one out on the 2-column phone grid spans the full row.
+            gridColumn: { xs: i === CATEGORIES.length - 1 && CATEGORIES.length % 2 === 1 ? '1 / -1' : 'auto', sm: 'auto' },
             display: 'flex',
             alignItems: 'center',
-            gap: 1,
+            justifyContent: 'center',
+            textAlign: 'center',
+            minHeight: { xs: 40, md: 86 },
             px: 1.5,
-            height: 42,
-            border: '1px solid rgba(0,0,0,0.2)',
-            borderRadius: "8px",
-            position: 'relative',
-            '&:focus-within': { borderColor: 'primary.main' },
+            pt: { xs: 0.5, md: 1.5 },
+            pb: { xs: 0.75, md: 1.75 },
+            textDecoration: 'none',
+            fontFamily: HEADING_FONT,
+            fontWeight: 600,
+            fontSize: { xs: '0.85rem', md: '0.95rem', xl: '1.02rem' },
+            lineHeight: 1.2,
+            letterSpacing: '0.01em',
+            color: 'rgba(255,255,255,0.9)',
+            textShadow: '0 1px 8px rgba(0,0,0,0.45)',
+            // Saturated Hiflux blue so the lines read as blue on the dark film.
+            borderBottom: { xs: `2px solid ${TAB_LINE}`, md: `4px solid ${TAB_LINE}` },
+            borderRadius: '4px 4px 0 0',
+            transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+            '&:hover, &:focus-visible': {
+              outline: 'none',
+              bgcolor: 'rgba(0,114,188,0.72)',
+              borderColor: 'primary.main',
+              color: '#fff',
+            },
           }}
         >
-          <SearchIcon sx={{ fontSize: 20, color: 'text.secondary' }} />
-          <InputBase
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            inputProps={{ 'aria-label': 'Search products' }}
-            sx={{ flex: 1, fontSize: '0.92rem' }}
-          />
-          {!query && (
-            <Box
-              aria-hidden
-              sx={{
-                position: 'absolute',
-                left: 44,
-                pointerEvents: 'none',
-                fontSize: '0.92rem',
-                color: 'text.secondary',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Search for{' '}
-              <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
-                {term}
-              </Box>
-            </Box>
-          )}
+          {c.label}
         </Box>
-      </Box>
-
-      {q ? (
-        matches.length ? (
-          matches.map((m) => (
-            <Box key={m.href} component={Link} href={m.href} sx={rowSx}>
-              <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography sx={{ fontSize: '0.92rem', fontWeight: 600 }} noWrap>
-                  {m.label}
-                </Typography>
-                <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary' }} noWrap>
-                  {m.group}
-                </Typography>
-              </Box>
-              <ChevronRightIcon sx={{ fontSize: 20, color: 'text.secondary' }} />
-            </Box>
-          ))
-        ) : (
-          <Box component={Link} href="/contact" sx={rowSx}>
-            <Typography sx={{ flex: 1, fontSize: '0.9rem' }}>
-              No match. Ask our engineers about{' '}
-              <Box component="span" sx={{ fontWeight: 700 }}>
-                {query.trim()}
-              </Box>
-            </Typography>
-            <ChevronRightIcon sx={{ fontSize: 20, color: 'text.secondary' }} />
-          </Box>
-        )
-      ) : (
-        FINDER_ROWS.map((row) => (
-          <Box key={row.href} component={Link} href={row.href} sx={rowSx}>
-            <Box
-              sx={{
-                position: 'relative',
-                width: 40,
-                height: 32,
-                flexShrink: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              {row.image && <Image src={row.image} alt={row.label} fill sizes="40px" style={{ objectFit: 'contain' }} />}
-            </Box>
-            <Typography sx={{ flex: 1, fontSize: '0.95rem', fontWeight: 600 }}>{row.label}</Typography>
-            <ChevronRightIcon sx={{ fontSize: 20, color: 'text.secondary' }} />
-          </Box>
-        ))
-      )}
+      ))}
     </Box>
   );
 }
 
+const buttonSx = {
+  px: 4,
+  py: 1.2,
+  fontFamily: HEADING_FONT,
+  fontWeight: 600,
+  fontSize: '1rem',
+  letterSpacing: '0.01em',
+  borderRadius: RADIUS,
+} as const;
+
 export default function Hero() {
   return (
     <>
-      <TrustStrip />
+      {/* Film hero: headline + description at the top, the valve film in the
+          middle, calls to action and category tabs at the bottom. */}
       <Box
         component="section"
+        aria-label="Introduction"
         sx={{
           position: 'relative',
-          minHeight: { xs: 'auto', md: 'calc(100vh - 160px)' },
-          display: 'flex',
-          alignItems: 'center',
           overflow: 'hidden',
-          bgcolor: '#04141f',
-          py: { xs: 8, md: 10 },
+          background: HERO_BG,
+          display: 'flex',
+          flexDirection: 'column',
+          // Pulled up behind the clear, sticky header so the film runs under it.
+          mt: `-${HEADER_HEIGHT}px`,
+          pt: `${HEADER_HEIGHT}px`,
+          minHeight: { md: 'max(820px, calc(100vh - 36px))' },
+          pb: { xs: 2.5, md: 5 },
         }}
       >
-        <Box
-          component="video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          src="https://pblol2.blob.core.windows.net/hiflux/landing.mp4"
-          // Shifted right on desktop so the product sits clear of the copy;
-          // the gap on the left is covered by the solid end of the gradient.
-          sx={{
-            position: 'absolute',
-            top: 0,
-            bottom: 0,
-            left: { xs: 0, md: '24%' },
-            width: { xs: '100%', md: '76%' },
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 0,
-          }}
-        />
+        {/* Film: fills the whole hero on every screen size, behind the
+            header, the headline, the buttons and the tabs. */}
+        <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+          <Box
+            component="video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden
+            // Product film without burned-in caption (audio track removed).
+            src="https://pblol2.blob.core.windows.net/hiflux/hiflux-hero.mp4"
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              // Keep the lower part (valve) in view under the headline.
+              objectPosition: 'center 70%',
+            }}
+          />
+          <Box
+            aria-hidden
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              // Light shade only where text sits (top) and behind the tabs (bottom).
+              background: {
+                xs: 'linear-gradient(180deg, rgba(4,20,31,0.5) 0%, rgba(4,20,31,0.3) 40%, rgba(4,20,31,0.1) 60%, rgba(4,20,31,0.6) 100%)',
+                md: [
+                  // Soft dark glow behind the headline block only.
+                  'radial-gradient(ellipse 48% 26% at 50% 24%, rgba(4,20,31,0.55) 0%, rgba(4,20,31,0) 100%)',
+                  'linear-gradient(180deg, rgba(4,20,31,0.55) 0%, rgba(4,20,31,0.2) 32%, rgba(4,20,31,0.08) 55%, rgba(4,20,31,0.5) 100%)',
+                ].join(', '),
+              },
+            }}
+          />
+        </Box>
 
-        {/* dark gradient so text stays legible over footage */}
-        <Box
-          sx={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 1,
-            background:
-              'linear-gradient(90deg, #04141f 0%, #04141f 24%, rgba(4,20,31,0.7) 42%, rgba(4,20,31,0.25) 70%, rgba(4,20,31,0.15) 100%)',
-          }}
-        />
-
-
+        {/* Headline + description (the page's H1) */}
         <Box
           sx={{
             position: 'relative',
-            zIndex: 2,
-            width: '100%',
-            // Anchored to the left edge (not a centred column) so the copy
-            // stays off the product in the video.
-            px: { xs: 2, md: '10vw' },
+            zIndex: 1,
+            maxWidth: 1100,
+            mx: 'auto',
+            px: 2,
+            pt: { xs: 3, md: 5 },
+            textAlign: 'center',
           }}
         >
-          <Stack spacing={3} sx={{ maxWidth: 820 }}>
-            <Typography
-              component="span"
-              sx={{
-                color: 'primary.light',
-                letterSpacing: '0.25em',
-                fontSize: { xs: '0.68rem', md: '0.75rem' },
-                fontWeight: 700,
-                textTransform: 'uppercase',
-              }}
-            >
-              Authorised UK &amp; EU Distributor · HIFLUX Co., Ltd., Korea
-            </Typography>
-
-            <Typography
-              component="h1"
-              sx={{
-                color: '#fff',
-                fontSize: { xs: '2rem', sm: '2.6rem', md: '3.1rem' },
-                fontWeight: 800,
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              HIFLUX High-Pressure Valves &amp; Fittings, Supplied In The UK &amp; EU By An Authorised Distributor
-            </Typography>
-
-            <Typography sx={{ color: 'rgba(255,255,255,0.8)', fontSize: { xs: '1rem', md: '1.1rem' }, maxWidth: 720, textTransform: 'none' }}>
-              Needle, check, ball and air operated valves, cone and thread fittings, tubing and
-              regulators rated to 150,000 psi. Genuine HIFLUX product, manufacturer documentation,
-              and prices you can see online for standard items.
-            </Typography>
-
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-              <Button
-                component={Link}
-                href="/shop"
-                variant="contained"
-                size="large"
-                disableElevation
-                sx={{ px: 4, py: 1.5, fontWeight: 700, textTransform: 'none', fontSize: '1rem', borderRadius: "8px" }}
-              >
-                Shop the Range
-              </Button>
-              <Button
-                component={Link}
-                href="/contact"
-                variant="outlined"
-                size="large"
-                sx={{
-                  px: 4,
-                  py: 1.5,
-                  fontWeight: 700,
-                  textTransform: 'none',
-                  fontSize: '1rem',
-                  borderRadius: "8px",
-                  color: '#fff',
-                  borderColor: 'rgba(255,255,255,0.5)',
-                  '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.06)' },
-                }}
-              >
-                Request a Quote
-              </Button>
-            </Stack>
-
-            <ProductFinder />
-          </Stack>
+          <Typography
+            component="h1"
+            sx={{
+              fontFamily: HEADING_FONT,
+              fontWeight: 800,
+              fontSize: { xs: '1.75rem', sm: '2.3rem', md: '2.9rem' },
+              lineHeight: 1.12,
+              letterSpacing: '-0.01em',
+              color: '#fff',
+              textShadow: '0 2px 4px rgba(0,0,0,0.35), 0 4px 24px rgba(0,0,0,0.55)',
+            }}
+          >
+            HIFLUX High-Pressure Valves &amp; Fittings,{' '}
+            <Box component="span" sx={{ color: '#8FD0FF' }}>
+              Supplied In The UK &amp; EU By An Authorised Distributor
+            </Box>
+          </Typography>
+          <Typography
+            sx={{
+              mt: 2,
+              mx: 'auto',
+              maxWidth: 820,
+              fontFamily: HEADING_FONT,
+              fontWeight: 500,
+              fontSize: { xs: '1rem', md: '1.15rem' },
+              lineHeight: 1.6,
+              color: '#fff',
+              textShadow: '0 1px 3px rgba(0,0,0,0.6), 0 2px 14px rgba(0,0,0,0.6)',
+            }}
+          >
+            Needle, check, ball and air operated valves, cone and thread fittings, tubing and regulators
+            rated to 150,000 psi, with genuine HIFLUX product and manufacturer documentation on every
+            order. Standard items are priced online; projects are quoted on request.
+          </Typography>
         </Box>
 
-        {/* scroll cue */}
-        <Box
-          aria-hidden
-          sx={{
-            display: { xs: 'none', md: 'flex' },
-            position: 'absolute',
-            bottom: 24,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 2,
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 1,
-          }}
+        {/* Spacer: the valve shows between the text and the buttons */}
+        <Box sx={{ flex: 1, minHeight: { xs: 240, md: 280 } }} />
+
+        <Stack
+          direction="row"
+          spacing={{ xs: 1.25, md: 2 }}
+          sx={{ position: 'relative', zIndex: 1, px: 2, justifyContent: 'center' }}
         >
-          <Typography sx={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.68rem', letterSpacing: '0.3em' }}>
-            SCROLL
-          </Typography>
-          <Box sx={{ width: '1px', height: 36, bgcolor: 'primary.main' }} />
+          <Button
+            component={Link}
+            href="/shop"
+            variant="contained"
+            disableElevation
+            endIcon={<ChevronRightIcon />}
+            sx={{ ...buttonSx, px: { xs: 2, md: 5 }, py: { xs: 1.1, md: 1.4 }, fontSize: { xs: '0.95rem', md: '1.05rem' }, flex: { xs: 1, md: 'none' }, boxShadow: '0 8px 24px rgba(0,0,0,0.25)' }}
+          >
+            Shop the range
+          </Button>
+          <Button
+            component={Link}
+            href="/contact"
+            variant="outlined"
+            sx={{
+              ...buttonSx,
+              px: { xs: 2, md: 5 },
+              py: { xs: 1.1, md: 1.4 },
+              fontSize: { xs: '0.95rem', md: '1.05rem' },
+              flex: { xs: 1, md: 'none' },
+              borderWidth: '1.5px',
+              color: '#fff',
+              borderColor: 'rgba(255,255,255,0.85)',
+              // Dark glass so it stays readable over the bright metal.
+              bgcolor: 'rgba(4,20,31,0.55)',
+              backdropFilter: 'blur(4px)',
+              '&:hover': { borderWidth: '1.5px', borderColor: '#fff', bgcolor: 'rgba(4,20,31,0.75)' },
+            }}
+          >
+            Request a quote
+          </Button>
+        </Stack>
+
+        <Box sx={{ position: 'relative', zIndex: 1 }}>
+          <CategoryTabs />
         </Box>
       </Box>
+
+      <TrustStrip />
     </>
   );
 }

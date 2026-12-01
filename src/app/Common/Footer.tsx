@@ -200,7 +200,11 @@ export default function Footer() {
               <EmailOutlinedIcon
                 sx={{ fontSize: 16, color: "primary.light" }}
               />
-              <Typography sx={{ fontSize: "0.85rem", textTransform: "none" }}>
+              <Typography
+                component="a"
+                href="mailto:sales@hiflux.uk.com"
+                sx={{ fontSize: "0.85rem", color: "inherit", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
+              >
                 sales@hiflux.uk.com
               </Typography>
             </Box>
