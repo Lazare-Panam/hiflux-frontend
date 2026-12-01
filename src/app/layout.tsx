@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow, Geist, Geist_Mono, Manrope } from "next/font/google";
+import { Barlow, Geist, Geist_Mono } from "next/font/google";
 import ThemeRegistry from "@/theme/ThemeRegistry";
 import QueryProvider from "@/theme/QueryProvider";
 import Navbar from "./Common/Navbar/Navbar";
@@ -20,18 +20,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const manrope = Manrope({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
-// Barlow: the one font for the redesigned header and hero (headline, text,
-// menu, buttons, tabs). Bold and wide, so white text reads well over video.
+// Barlow: the one font for the whole site (theme default, header, hero).
 const barlow = Barlow({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const SITE_TITLE = "High-Pressure Valves, Fittings & Tubing | Hiflux UK";
@@ -89,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${barlow.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${barlow.variable}`}
     >
       <head>
          {/* Hike (seoplatform) injector disabled: it overwrites titles, descriptions,

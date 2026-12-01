@@ -3,10 +3,6 @@
 import Link from 'next/link';
 import { Box, Typography, Stack, Button } from '@mui/material';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
-import SpeedOutlinedIcon from '@mui/icons-material/SpeedOutlined';
-import BoltOutlinedIcon from '@mui/icons-material/BoltOutlined';
-import SellOutlinedIcon from '@mui/icons-material/SellOutlined';
 import { CATEGORIES } from '../products/data/categories';
 import { HEADER_HEIGHT, HEADING_FONT } from '../Common/Navbar/constants';
 
@@ -15,55 +11,7 @@ const HERO_BG = '#03080e';
 
 const RADIUS = '3px';
 const TAB_LINE = '#2E9BE6';
-const LINE = 'rgba(0,0,0,0.08)';
 
-const TRUST_ITEMS = [
-  // Wording from the Oct 2026 marketing plan (banner edit).
-  { label: 'Prices Online For Standard Items', Icon: SellOutlinedIcon },
-  { label: 'Quotes For Projects', Icon: SpeedOutlinedIcon },
-  { label: 'Documentation With Every Order', Icon: VerifiedOutlinedIcon },
-  { label: 'Rated To 150,000 PSI', Icon: BoltOutlinedIcon },
-];
-
-function TrustStrip() {
-  return (
-    <Box sx={{ bgcolor: '#fff', borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}` }}>
-      <Box
-        sx={{
-          maxWidth: '1280px',
-          mx: 'auto',
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' },
-        }}
-      >
-        {TRUST_ITEMS.map(({ label, Icon }, i) => (
-          <Box
-            key={label}
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 1,
-              py: 1.75,
-              px: 1.5,
-              color: 'primary.main',
-              fontFamily: HEADING_FONT,
-              fontSize: { xs: '0.85rem', md: '0.98rem' },
-              fontWeight: 600,
-              letterSpacing: '0.01em',
-              textAlign: 'center',
-              borderLeft: { md: i === 0 ? 'none' : `1px solid ${LINE}` },
-              borderTop: { xs: i >= 2 ? `1px solid ${LINE}` : 'none', md: 'none' },
-            }}
-          >
-            <Icon sx={{ fontSize: 20, flexShrink: 0 }} />
-            {label}
-          </Box>
-        ))}
-      </Box>
-    </Box>
-  );
-}
 
 // Category names as text tabs along the bottom of the film, each with a line
 // underneath; hovering fills the tab with translucent Hiflux blue.
@@ -181,6 +129,11 @@ export default function Hero() {
               objectFit: 'cover',
               // Keep the lower part (valve) in view under the headline.
               objectPosition: 'center 70%',
+              // Phones: the wide film can't fill a tall screen without heavy
+              // zoom, so here it is a soft, blurred backdrop; the sharp film
+              // is shown at its true shape in the middle (see below).
+              filter: { xs: 'blur(14px) brightness(0.6)', md: 'none' },
+              transform: { xs: 'scale(1.15)', md: 'none' },
             }}
           />
           <Box
@@ -218,7 +171,7 @@ export default function Hero() {
             sx={{
               fontFamily: HEADING_FONT,
               fontWeight: 800,
-              fontSize: { xs: '1.75rem', sm: '2.3rem', md: '2.9rem' },
+              fontSize: { xs: '1.6rem', sm: '2.3rem', md: '2.9rem' },
               lineHeight: 1.12,
               letterSpacing: '-0.01em',
               color: '#fff',
@@ -237,20 +190,24 @@ export default function Hero() {
               maxWidth: 820,
               fontFamily: HEADING_FONT,
               fontWeight: 500,
-              fontSize: { xs: '1rem', md: '1.15rem' },
+              fontSize: { xs: '0.92rem', md: '1.15rem' },
               lineHeight: 1.6,
               color: '#fff',
               textShadow: '0 1px 3px rgba(0,0,0,0.6), 0 2px 14px rgba(0,0,0,0.6)',
             }}
           >
             Needle, check, ball and air operated valves, cone and thread fittings, tubing and regulators
-            rated to 150,000 psi, with genuine HIFLUX product and manufacturer documentation on every
-            order. Standard items are priced online; projects are quoted on request.
+            rated to 150,000 psi. Genuine HIFLUX product, with manufacturer material certificates available on
+            request. Standard items are priced online; projects are quoted on request.
           </Typography>
         </Box>
 
         {/* Spacer: the valve shows between the text and the buttons */}
-        <Box sx={{ flex: 1, minHeight: { xs: 240, md: 280 } }} />
+        <Box sx={{ flex: 1, minHeight: { xs: 0, md: 280 } }} />
+        {/* Phones only: the film at its true 16:9 shape */}
+        <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'relative', zIndex: 1, mx: 2, my: 3, borderRadius: '3px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(0,0,0,0.45)' }}>
+          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/hiflux-hero.mp4" sx={{ display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }} />
+        </Box>
 
         <Stack
           direction="row"
@@ -295,7 +252,6 @@ export default function Hero() {
         </Box>
       </Box>
 
-      <TrustStrip />
     </>
   );
 }

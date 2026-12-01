@@ -52,8 +52,7 @@ test.describe("Homepage CTAs", () => {
   const CTAS = [
     { name: "Request a Quote", url: /\/contact$/ }, // hero (first match)
     { name: "Shop the Range", url: /\/shop$/ },
-    { name: "About Hiflux UK", url: /\/about$/ },
-    { name: "Browse all products", url: /\/products$/ },
+    { name: "Explore all applications", url: /\/applications$/ },
     { name: "Download certificates", url: /\/certifications$/ },
   ];
 
@@ -64,6 +63,15 @@ test.describe("Homepage CTAs", () => {
       await expect(page).toHaveURL(cta.url);
     });
   }
+
+  test("\"Show all products\" reveals the remaining categories", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("section", { has: page.getByRole("heading", { name: /our high-pressure products/i }) });
+    const lok = section.getByRole("link", { name: "LOK Fittings & Valves", exact: true });
+    await expect(lok).toHaveCount(0);
+    await page.getByRole("button", { name: /show all products/i }).click();
+    await expect(lok.first()).toBeVisible();
+  });
 
   test("application tile navigates", async ({ page }) => {
     await page.goto("/");

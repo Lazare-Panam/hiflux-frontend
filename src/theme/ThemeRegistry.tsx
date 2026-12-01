@@ -27,7 +27,8 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: 'var(--font-body), sans-serif',
+    // Barlow everywhere (loaded in app/layout.tsx as --font-heading).
+    fontFamily: 'var(--font-heading), sans-serif',
     h1: { fontWeight: 700 },
     h2: { fontWeight: 700 },
     h3: { fontWeight: 600 },
@@ -50,6 +51,8 @@ const theme = createTheme({
         // Exception: email addresses keep their real (lowercase) spelling.
         // Covers any mailto link and anything marked with the no-caps class;
         // these selectors are more specific than the rule above, so they win.
+        // Native buttons and form fields use the site font (Barlow) too.
+        'button, input, textarea, select': { fontFamily: 'inherit' },
         'a[href^="mailto:"], a[href^="mailto:"] *, .no-caps, .no-caps *': {
           textTransform: 'none !important',
         },

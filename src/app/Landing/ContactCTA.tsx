@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { Box, Typography, InputBase } from "@mui/material";
+import Image from "next/image";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
-import { BLUE_BG } from "@/theme/brand";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, PANEL_BLUE, RADIUS, TitleBand, sectionFont, solidButtonSx, whiteButtonSx } from "./ui";
+import SupportAgentIcon from "@mui/icons-material/SupportAgent";
+import ForumIcon from "@mui/icons-material/Forum";
 
+// Contact (Schwer's "Focus in details" band + consulting panel): blue title
+// band, then a light-blue panel with direct contacts beside the quick enquiry
+// form. Light surfaces only.
 const EMAIL = "sales@hiflux.uk.com";
 const PHONE_DISPLAY = "+44 7369 243459";
 const PHONE_HREF = "+447369243459";
@@ -18,17 +24,17 @@ const fieldSx = {
   width: "100%",
   px: 1.75,
   py: 1.1,
-  borderRadius: "10px",
-  bgcolor: "#f5f8fb",
-  border: "1px solid rgba(15,40,70,0.1)",
-  fontSize: "0.95rem",
-  transition: "border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease",
-  "&.Mui-focused": { bgcolor: "#fff", borderColor: "primary.main", boxShadow: "0 0 0 3px rgba(0,114,188,0.12)" },
+  borderRadius: RADIUS,
+  bgcolor: "#fff",
+  border: `1px solid ${LINE}`,
+  fontSize: "1rem",
+  transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+  "&.Mui-focused": { borderColor: "primary.main", boxShadow: "0 0 0 3px rgba(0,114,188,0.12)" },
 } as const;
 
 function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <Box component="label" htmlFor={htmlFor} sx={{ display: "block", mb: 0.75, fontSize: "0.85rem", fontWeight: 700, color: "text.primary" }}>
+    <Box component="label" htmlFor={htmlFor} sx={{ display: "block", mb: 0.75, fontSize: "0.95rem", fontWeight: 600, color: "text.primary" }}>
       {children}
     </Box>
   );
@@ -49,40 +55,74 @@ export default function ContactCTA() {
   const contacts = [
     { Icon: PhoneOutlinedIcon, label: "Call us", value: PHONE_DISPLAY, href: `tel:${PHONE_HREF}`, aria: `Call ${PHONE_DISPLAY}` },
     { Icon: EmailOutlinedIcon, label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, aria: `Email ${EMAIL}` },
-    { Icon: MenuBookOutlinedIcon, label: "Catalogue", value: "Download the PDF", href: CATALOG_PDF, external: true, aria: "Download the Catalogue" },
+    { Icon: MenuBookOutlinedIcon, label: "Catalogue", value: "Download the PDF", href: CATALOG_PDF, external: true, aria: "Download the catalogue" },
   ];
 
   return (
-    <Box component="section" sx={{ py: { xs: 5, md: 9 }, px: { xs: 2, md: 4 }, bgcolor: "#fff", "& .MuiTypography-root": { textTransform: "none" } }}>
+    <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", pb: { xs: 7, md: 10 } }}>
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 } }}>
+        <TitleBand>Talk to our team</TitleBand>
+
+        {/* Schwer's "Focus in details" row: big two-tone icon panel | blue consulting panel */}
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
+          <Box sx={{ position: "relative", minHeight: { xs: 240, md: 380 }, bgcolor: "#E4EAF1", overflow: "hidden" }}>
+            <Image src="https://pblol2.blob.core.windows.net/hiflux/Homepage/consulting-headset.jpg" alt="Hiflux UK customer service team on the phone" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "40% center" }} />
+            {/* Two-tone badge, like Schwer's chat icon on the photo */}
+            <Box aria-hidden sx={{ position: "absolute", left: { xs: 16, md: 28 }, top: { xs: 16, md: 28 }, width: 78, height: 70, bgcolor: "rgba(255,255,255,0.92)", borderRadius: "3px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <SupportAgentIcon sx={{ fontSize: 46, color: "primary.main" }} />
+              <ForumIcon sx={{ position: "absolute", right: 6, top: 5, fontSize: 22, color: "#9AA4B0" }} />
+            </Box>
+          </Box>
+          <Box sx={{ bgcolor: BLUE, color: "#fff", px: { xs: 3, md: 6 }, py: { xs: 4, md: 5 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.7rem", md: "2.2rem" }, lineHeight: 1.1, color: "inherit" }}>
+              Consulting and service
+            </Typography>
+            <Typography sx={{ mt: 1, fontWeight: 600, fontSize: "1.05rem", color: "rgba(255,255,255,0.92)" }}>
+              Questions about a series, a pressure rating or a project?
+            </Typography>
+            <Box sx={{ mt: 3, display: "flex", flexWrap: "wrap", gap: 1.5 }}>
+              <Box component="a" href={`tel:${PHONE_HREF}`} sx={whiteButtonSx}>
+                <PhoneOutlinedIcon sx={{ fontSize: 18 }} />
+                {PHONE_DISPLAY}
+              </Box>
+              <Box component="a" href={`mailto:${EMAIL}`} sx={{ ...whiteButtonSx, bgcolor: "transparent", color: "#fff", borderColor: "rgba(255,255,255,0.85)", "&:hover": { bgcolor: "rgba(255,255,255,0.12)", color: "#fff", borderColor: "#fff" } }}>
+                <EmailOutlinedIcon sx={{ fontSize: 18 }} />
+                {EMAIL}
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+
+        {/* Divider heading, like Schwer's "We look forward to hearing from you!" */}
+        <Box sx={{ display: "flex", alignItems: "center", gap: 3, my: { xs: 4, md: 5 } }}>
+          <Box sx={{ flex: 1, height: "1px", bgcolor: LINE }} />
+          <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.3rem", md: "1.6rem" }, textAlign: "center" }}>
+            We look forward to hearing from you
+          </Typography>
+          <Box sx={{ flex: 1, height: "1px", bgcolor: LINE }} />
+        </Box>
+      </Box>
+
       <Box
         sx={{
-          maxWidth: "1280px",
+          maxWidth: CONTENT_MAX,
           mx: "auto",
-          borderRadius: { xs: "22px", md: "32px" },
-          background: BLUE_BG,
-          color: "#fff",
-          px: { xs: 3, md: 7 },
-          py: { xs: 5, md: 7 },
+          px: { xs: 2, md: 4 },
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "1.1fr 1fr" },
-          gap: { xs: 4, md: 8 },
-          alignItems: "center",
+          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
         }}
       >
         {/* Copy + direct contacts */}
-        <Box>
-          <Typography sx={{ color: "rgba(255,255,255,0.75)", letterSpacing: "0.2em", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase !important" }}>
-            Get in touch
+        <Box sx={{ bgcolor: PANEL_BLUE, px: { xs: 3, md: 5 }, py: { xs: 4, md: 5.5 } }}>
+          <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.6rem", md: "2rem" }, lineHeight: 1.15 }}>
+            Send us your specification
           </Typography>
-          <Typography component="h2" sx={{ mt: 1.25, fontWeight: 800, fontSize: { xs: "1.9rem", md: "2.5rem" }, lineHeight: 1.12, letterSpacing: "-0.02em" }}>
-            Send us your specification. We&apos;ll come back with a price and the paperwork.
-          </Typography>
-          <Typography sx={{ mt: 2, color: "rgba(255,255,255,0.82)", fontSize: "1rem", lineHeight: 1.75, maxWidth: 520 }}>
+          <Typography sx={{ mt: 1.5, color: "text.secondary", fontSize: "1.05rem", lineHeight: 1.6 }}>
             Whether it&apos;s a single valve or a full system, send your pressure rating, connection type and material
-            requirement. We&apos;ll confirm availability, pricing and the certification that comes with it.
+            requirement. We&apos;ll confirm availability and pricing, and supply certificates on request.
           </Typography>
 
-          <Box sx={{ mt: 4, display: "grid", gap: 1.25, maxWidth: 440 }}>
+          <Box sx={{ mt: 3.5, display: "grid", gap: 1.25 }}>
             {contacts.map(({ Icon, label, value, href, external, aria }) => (
               <Box
                 key={label}
@@ -96,24 +136,24 @@ export default function ContactCTA() {
                   gap: 1.75,
                   p: 1.25,
                   pr: 2,
-                  borderRadius: "14px",
-                  bgcolor: "rgba(255,255,255,0.08)",
-                  border: "1px solid rgba(255,255,255,0.14)",
-                  color: "#fff",
+                  borderRadius: RADIUS,
+                  bgcolor: "#fff",
+                  border: `1px solid ${LINE}`,
+                  color: "text.primary",
                   textDecoration: "none",
-                  transition: "background-color 0.2s ease",
-                  "&:hover": { bgcolor: "rgba(255,255,255,0.16)" },
+                  transition: "border-color 0.2s ease",
+                  "&:hover": { borderColor: "primary.main" },
                   "&:hover .go": { transform: "translateX(3px)" },
                 }}
               >
-                <Box sx={{ width: 40, height: 40, borderRadius: "10px", bgcolor: "#fff", color: "primary.main", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                  <Icon sx={{ fontSize: 21 }} />
+                <Box sx={{ width: 42, height: 42, borderRadius: RADIUS, bgcolor: "primary.main", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Icon sx={{ fontSize: 22 }} />
                 </Box>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography sx={{ fontSize: "0.74rem", color: "rgba(255,255,255,0.7)", fontWeight: 600 }}>{label}</Typography>
-                  <Typography sx={{ fontWeight: 700, fontSize: "0.98rem", wordBreak: "break-word" }}>{value}</Typography>
+                  <Typography sx={{ fontSize: "0.85rem", color: "text.secondary", fontWeight: 500 }}>{label}</Typography>
+                  <Typography sx={{ fontWeight: 700, fontSize: "1.05rem", wordBreak: "break-word" }}>{value}</Typography>
                 </Box>
-                <ArrowForwardIcon className="go" sx={{ fontSize: 18, opacity: 0.8, transition: "transform 0.2s ease" }} />
+                <ArrowForwardIcon className="go" sx={{ fontSize: 18, color: "primary.main", transition: "transform 0.2s ease" }} />
               </Box>
             ))}
           </Box>
@@ -126,10 +166,12 @@ export default function ContactCTA() {
             e.preventDefault();
             window.location.href = mailtoHref;
           }}
-          sx={{ bgcolor: "#fff", color: "text.primary", borderRadius: "22px", p: { xs: 3, md: 4 }, boxShadow: "0 30px 60px rgba(0,20,50,0.3)" }}
+          sx={{ bgcolor: GREY_BG, px: { xs: 3, md: 5 }, py: { xs: 4, md: 5.5 } }}
         >
-          <Typography sx={{ fontWeight: 800, fontSize: "1.3rem" }}>Quick enquiry</Typography>
-          <Typography sx={{ mt: 0.5, mb: 2.5, color: "text.secondary", fontSize: "0.9rem" }}>
+          <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.4rem", md: "1.6rem" } }}>
+            Quick enquiry
+          </Typography>
+          <Typography sx={{ mt: 0.5, mb: 2.5, color: "text.secondary", fontSize: "1rem" }}>
             We usually reply within one working day.
           </Typography>
           <Box sx={{ display: "grid", gap: 2 }}>
@@ -153,31 +195,10 @@ export default function ContactCTA() {
                 sx={{ ...fieldSx, alignItems: "flex-start" }}
               />
             </Box>
-            <Box
-              component="button"
-              type="submit"
-              sx={{
-                mt: 0.5,
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 1,
-                py: 1.4,
-                border: 0,
-                borderRadius: "999px",
-                bgcolor: "primary.main",
-                color: "#fff",
-                fontFamily: "inherit",
-                fontWeight: 700,
-                fontSize: "0.98rem",
-                cursor: "pointer",
-                transition: "background-color 0.2s ease",
-                "&:hover": { bgcolor: "primary.dark" },
-              }}
-            >
+            <Box component="button" type="submit" sx={{ ...solidButtonSx, py: 1.35, fontFamily: "inherit", fontSize: "1.05rem", cursor: "pointer" }}>
               Send enquiry <ArrowForwardIcon sx={{ fontSize: 18 }} />
             </Box>
-            <Typography sx={{ textAlign: "center", fontSize: "0.82rem", color: "text.secondary" }}>
+            <Typography sx={{ textAlign: "center", fontSize: "0.95rem", color: "text.secondary" }}>
               Bigger project?{" "}
               <Link href="/contact" style={{ color: "#0072BC", fontWeight: 700 }}>
                 Use the full enquiry form

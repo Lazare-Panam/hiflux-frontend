@@ -1,224 +1,175 @@
 "use client";
 
-import { Box, Typography } from "@mui/material";
-import { PRODUCT_STAGE } from "@/theme/brand";
-import { keyframes } from "@mui/material/styles";
+import { useEffect, useRef, useState } from "react";
+import { useApiSeries, type SeriesRef } from "./useApiSeries";
+import { Box, IconButton, Typography } from "@mui/material";
 import Image from "next/image";
+import Link from "next/link";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont } from "./ui";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-interface FeaturedValve {
-  code: string;
-  name: string;
-  type: string;
-  pressureLabel: string;
-  connectionType: string;
-  description: string;
-  image: string;
-}
+// Outlined white button for use on the blue panel.
+const ghostButtonSx = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 1,
+  px: 2.5,
+  py: 1.1,
+  border: "1.5px solid rgba(255,255,255,0.85)",
+  borderRadius: "3px",
+  color: "#fff",
+  fontWeight: 600,
+  fontSize: "0.98rem",
+  textDecoration: "none",
+  transition: "background-color 0.2s ease",
+  "&:hover": { bgcolor: "rgba(255,255,255,0.12)" },
+  justifyContent: "center",
+  width: 260,
+  maxWidth: "100%",
+} as const;
 
-const FEATURED_VALVES: FeaturedValve[] = [
-  {
-    code: "ndl-ultra-150k",
-    name: "Ultra High Pressure Needle Valve — 150,000 psi",
-    type: "Needle Valve",
-    pressureLabel: "Up to 150,000 psi",
-    connectionType: "UNF",
-    description:
-      "Extreme duty needle valve for research and test applications.",
-    image:
-      "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/needle%20valve.png",
-  },
-  {
-    code: "fit-ultra-150k",
-    name: "Ultra High Pressure Fitting — 150,000 psi",
-    type: "Fitting",
-    pressureLabel: "Up to 150,000 psi",
-    connectionType: "UNF",
-    description: "Rated for the most extreme high pressure applications.",
-    image: "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/rf.jpeg",
-  },
-  {
-    code: "ndl-ultra-100k",
-    name: "Ultra High Pressure Needle Valve — 100,000 psi",
-    type: "Needle Valve",
-    pressureLabel: "Up to 100,000 psi",
-    connectionType: "UNF",
-    description: "Ultra high pressure needle valve for extreme environments.",
-    image:
-      "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/needle%20valve.png",
-  },
-  {
-    code: "chk-ultra-100k",
-    name: "Ultra High Pressure Check Valve",
-    type: "Check Valve",
-    pressureLabel: "Up to 100,000 psi",
-    connectionType: "UNF",
-    description: "Rated to 100,000 psi for extreme applications.",
-    image:
-      "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/check-valve.png",
-  },
-  {
-    code: "fit-ultra-100k",
-    name: "Ultra High Pressure Fitting — 100,000 psi",
-    type: "Fitting",
-    pressureLabel: "Up to 100,000 psi",
-    connectionType: "UNF",
-    description: "Ultra high pressure fitting for extreme applications.",
-    image: "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/rf.jpeg",
-  },
-  {
-    code: "acc-ultra-150k",
-    name: "Ultra High Pressure Fitting Accessory",
-    type: "Fitting Accessory",
-    pressureLabel: "Up to 150,000 psi",
-    connectionType: "UNF",
-    description: "Accessory rated to 150,000 psi.",
-    image: "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/nb.jpeg",
-  },
-  {
-    code: "ndl-3way-60k",
-    name: "3-Way 2-Stem Needle Valve",
-    type: "Needle Valve",
-    pressureLabel: "60,000 psi",
-    connectionType: "UNF",
-    description: "Multi-port flow control at 60,000 psi.",
-    image:
-      "https://pblol2.blob.core.windows.net/hiflux/updated%20images/images/needle%20valve.png",
-  },
-  {
-    code: "saf-rupt-60k",
-    name: "High Pressure Rupture Disc",
-    type: "Safety Valve",
-    pressureLabel: "Up to 60,000 psi",
-    connectionType: "UNF",
-    description: "Burst protection rated to 60,000 psi.",
-    image:
-      "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/rupture-disc.png",
-  },
+// Featured series strip (Schwer's product carousel): product image, name and
+// series code, scrolled with arrows or swiped. Names and images are read live
+// from the product API (the backend is the source of truth); this list only
+// picks which series to feature, in order.
+// High-pressure ranges only (60,000–150,000 psi). Lower-pressure series sit
+// in "More from the HIFLUX range" so nothing repeats on the page.
+const FEATURED: SeriesRef[] = [
+  { category: "high-pressure-fittings", id: "fit-ultra-150k" },
+  { category: "high-pressure-fittings", id: "acc-ultra-150k" },
+  { category: "high-pressure-valves", id: "ndl-ultra-100k" },
+  { category: "high-pressure-valves", id: "chk-ultra-100k" },
+  { category: "high-pressure-tubing", id: "nip-ultra-100k" },
+  { category: "high-pressure-valves", id: "spc-ctrl-75k" },
+  { category: "high-pressure-valves", id: "aov-nc-60k" },
+  { category: "high-pressure-valves", id: "saf-rel-factory-60k" },
+  { category: "high-pressure-fittings", id: "mfb-high-60k" },
+  { category: "high-pressure-fittings", id: "cap-high-60k" },
+  { category: "union-adapters", id: "unn-ff-60k" },
+  { category: "union-adapters", id: "adp-mm-60k" },
 ];
+export default function FeaturedProducts() {
+  const { series: apiSeries, loading } = useApiSeries(FEATURED);
+  const series = apiSeries.map((s) => ({ name: s.name, code: s.id, href: s.href, image: s.image }));
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+  // Page-by-page, wrapping at the end.
+  const scroll = (dir: 1 | -1) => {
+    const el = rowRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const step = el.clientWidth;
+    let next = el.scrollLeft + dir * step;
+    if (next > max + 5) next = 0;
+    else if (next < -5) next = max;
+    el.scrollTo({ left: Math.min(Math.max(next, 0), max), behavior: "smooth" });
+  };
+  // Slide on its own every 4 s; pause on hover/focus and for reduced motion.
+  useEffect(() => {
+    if (paused || series.length === 0) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => scroll(1), 4000);
+    return () => clearInterval(id);
+  });
 
-const scroll = keyframes`
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-`;
-
-function FeaturedCard({
-  valve,
-  decorative = false,
-}: {
-  valve: FeaturedValve;
-  // The marquee renders the list twice for a seamless loop. The second copy is
-  // a visual duplicate, so it's hidden from assistive tech + crawlers to avoid
-  // duplicate content / repeated alt text.
-  decorative?: boolean;
-}) {
   return (
-    <Box
-      aria-hidden={decorative || undefined}
-      sx={{
-        width: 290,
-        flexShrink: 0,
-        bgcolor: "#fff",
-        borderRadius: "22px",
-        border: "1px solid rgba(15,40,70,0.08)",
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        transition: "transform 0.3s ease, box-shadow 0.3s ease",
-        "&:hover": { transform: "translateY(-6px)", boxShadow: "0 24px 50px rgba(0,83,155,0.14)" },
-        "&:hover .feat-img": { transform: "scale(1.08) rotate(-2deg)" },
-        "& .MuiTypography-root": { textTransform: "none" },
-      }}
-    >
-      <Box sx={{ position: "relative", width: "100%", height: 200, background: PRODUCT_STAGE }}>
-        <Image
-          className="feat-img"
-          src={valve.image}
-          alt={decorative ? "" : valve.name}
-          fill
-          style={{ objectFit: "contain", padding: "34px 40px 24px", mixBlendMode: "multiply", transition: "transform 0.45s ease" }}
-          sizes="290px"
-        />
-        <Box
-          component="span"
-          sx={{ position: "absolute", top: 14, right: 14, px: 1.25, py: 0.45, borderRadius: "999px", bgcolor: "#fff", boxShadow: "0 4px 12px rgba(15,40,70,0.08)", color: "primary.dark", fontSize: "0.74rem", fontWeight: 800 }}
-        >
-          {valve.pressureLabel}
+    <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", pt: { xs: 7, md: 10 } }}>
+      <SectionTitle>Featured series</SectionTitle>
+
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 } }}>
+        {/* Blue panel + film (Schwer's "new products" banner) */}
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 2fr" } }}>
+          <Box sx={{ bgcolor: BLUE, color: "#fff", px: { xs: 3, md: 5 }, py: { xs: 4, md: 6 }, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }}>
+            <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.7rem", md: "2.2rem" }, lineHeight: 1.1, color: "inherit" }}>
+              Precision-machined in 316 stainless
+            </Typography>
+            <Typography sx={{ mt: 1.5, fontWeight: 600, fontSize: "1.05rem", lineHeight: 1.45, color: "rgba(255,255,255,0.92)" }}>
+              Needle, check and ball valves, cone and thread fittings and tubing from 10,000 to 150,000 psi
+            </Typography>
+            <Box sx={{ mt: 3, display: "flex", flexDirection: "column", gap: 1.5, alignItems: "center" }}>
+              <Box component={Link} href="/shop" sx={{ ...ghostButtonSx }}>
+                <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                Shop standard items online
+              </Box>
+              <Box component={Link} href="/products" sx={{ ...ghostButtonSx }}>
+                <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                Browse all series
+              </Box>
+            </Box>
+          </Box>
+          <Box sx={{ position: "relative", minHeight: { xs: 240, md: 400 }, bgcolor: "#0b2740", overflow: "hidden" }}>
+            <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-cnc-lathe.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          </Box>
         </Box>
       </Box>
 
-      <Box sx={{ p: 2.75, flex: 1, display: "flex", flexDirection: "column" }}>
-        <Typography sx={{ fontSize: "0.7rem", fontWeight: 800, color: "primary.main", letterSpacing: "0.14em", textTransform: "uppercase !important" }}>
-          {valve.type}
-        </Typography>
-        <Typography sx={{ mt: 0.75, fontSize: "1.05rem", fontWeight: 800, color: "text.primary", lineHeight: 1.3 }}>{valve.name}</Typography>
-        <Typography sx={{ mt: 0.75, fontSize: "0.88rem", color: "text.secondary", lineHeight: 1.6 }}>{valve.description}</Typography>
-      </Box>
-    </Box>
-  );
-}
-
-export default function FeaturedProducts() {
-  const track = [...FEATURED_VALVES, ...FEATURED_VALVES];
-
-  return (
-    <Box
-      component="section"
-      sx={{ py: { xs: 6, md: 10 }, bgcolor: "#f3f6fa" }}
-    >
-      <Box sx={{ maxWidth: "1280px", mx: "auto", px: { xs: 3, md: 8 }, mb: 5 }}>
-        <Typography
-          component="span"
-          sx={{
-            color: "primary.main",
-            letterSpacing: "0.3em",
-            fontSize: "0.75rem",
-            fontWeight: 600,
-            textTransform: "uppercase",
-          }}
-        >
-          Featured Range
-        </Typography>
-        <Typography
-          component="h2"
-          sx={{
-            fontSize: { xs: "1.75rem", md: "2.5rem" },
-            fontWeight: 800,
-            color: "text.primary",
-            mt: 1,
-            textTransform: "none",
-          }}
-        >
-          Built for every line, every condition.
-        </Typography>
-      </Box>
-
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, position: "relative" }}>
+      <Box sx={{ bgcolor: GREY_BG, p: { xs: 2, md: 3.5 } }}>
       <Box
-        sx={{
-          width: "100%",
-          overflow: "hidden",
-          maskImage:
-            "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
-        }}
+        sx={{ bgcolor: "#fff", p: { xs: 2, md: 3.5 } }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
       >
         <Box
+          ref={rowRef}
           sx={{
-            display: "flex",
-            gap: 3,
-            width: "max-content",
-            px: 3,
-            py: 2,
-            animation: `${scroll} 35s linear infinite`,
-            "&:hover": { animationPlayState: "paused" },
+            display: "grid",
+            gridAutoFlow: "column",
+            gridAutoColumns: { xs: "50%", sm: "33.333%", md: "25%" },
+            overflowX: "auto",
+            scrollSnapType: "x mandatory",
+            scrollbarWidth: "none",
+            "&::-webkit-scrollbar": { display: "none" },
+            pb: 1,
           }}
         >
-          {track.map((valve, i) => (
-            <FeaturedCard
-              key={`${valve.code}-${i}`}
-              valve={valve}
-              decorative={i >= FEATURED_VALVES.length}
-            />
-          ))}
+          {loading && series.length === 0
+            ? Array.from({ length: 4 }).map((_, i) => (
+                <Box key={i} aria-hidden sx={{ height: 270, bgcolor: "#F3F5F8", borderRadius: "3px" }} />
+              ))
+            : series.map((s) => (
+            <Box
+              key={s.code}
+              component={Link}
+              href={s.href}
+              sx={{
+                scrollSnapAlign: "start",
+                px: { xs: 1, md: 1.5 },
+                display: "flex",
+                flexDirection: "column",
+                textDecoration: "none",
+                color: "text.primary",
+                "&:hover img": { transform: "scale(1.04)" },
+                "&:hover .name": { color: "primary.main" },
+              }}
+            >
+              <Box sx={{ position: "relative", height: 200, borderBottom: `1px solid ${LINE}` }}>
+                <Image src={s.image} alt="" loading="eager" fill sizes="(max-width: 600px) 50vw, 25vw" style={{ objectFit: "contain", padding: 16, transition: "transform 0.3s ease" }} />
+              </Box>
+              <Typography className="name" sx={{ mt: 1.75, fontWeight: 700, fontSize: "1.05rem", lineHeight: 1.25, transition: "color 0.2s ease" }}>
+                {s.name}
+              </Typography>
+              <Typography sx={{ mt: 0.5, color: "primary.main", fontWeight: 600, fontSize: "0.85rem", letterSpacing: "0.04em", textTransform: "uppercase !important" }}>
+                {s.code}
+              </Typography>
+            </Box>
+              ))}
         </Box>
+
+        <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1, mt: 2 }}>
+          <IconButton aria-label="Previous products" onClick={() => scroll(-1)} sx={{ border: `1px solid ${LINE}`, borderRadius: "3px" }}>
+            <ChevronLeftIcon />
+          </IconButton>
+          <IconButton aria-label="Next products" onClick={() => scroll(1)} sx={{ border: `1px solid ${LINE}`, borderRadius: "3px" }}>
+            <ChevronRightIcon />
+          </IconButton>
+        </Box>
+      </Box>
+      </Box>
       </Box>
     </Box>
   );

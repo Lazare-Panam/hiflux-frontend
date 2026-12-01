@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { Box, Typography, useTheme } from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Image from "next/image";
 import Link from "next/link";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
@@ -138,10 +140,13 @@ const LEGAL_LINKS = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
   { label: "Cookie Policy", href: "/cookie-policy" },
   { label: "Delivery & Returns", href: "/returns-policy" },
+  { label: "Image Credits", href: "/image-credits" },
 ];
 
 export default function Footer() {
   const theme = useTheme();
+  // Phones: link groups fold away behind their headings to keep the footer short.
+  const [openCol, setOpenCol] = useState<string | null>(null);
 
   return (
     <Box
@@ -165,13 +170,15 @@ export default function Footer() {
             md: "1.6fr repeat(3, 1fr)",
             lg: "1.4fr repeat(7, 1fr)",
           },
-          gap: { xs: 5, md: 4, lg: 3 },
+          rowGap: { xs: 0, sm: 5, md: 4, lg: 3 },
+          columnGap: { xs: 0, sm: 4, lg: 3 },
         }}
       >
         {/* brand + contact */}
         <Box
           sx={{
             gridColumn: { xs: "auto", sm: "1 / -1", md: "1 / -1", lg: "auto" },
+            mb: { xs: 3, sm: 0 },
           }}
         >
           <Box
@@ -236,7 +243,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="HEA"
-            sx={{ display: "inline-flex", alignItems: "center", mt: 3 }}
+            sx={{ display: "inline-flex", alignItems: "center", mt: 3, textDecoration: "none" }}
           >
             <Image
               src="/hea-logo.png"
@@ -245,25 +252,47 @@ export default function Footer() {
               height={38}
               style={{ objectFit: "contain", height: 38, width: "auto" }}
             />
+            <Box component="span" sx={{ ml: 1.25, fontSize: "0.8rem", fontWeight: 600, color: "rgba(255,255,255,0.85)", lineHeight: 1.25 }}>
+              Member, Hydrogen
+              <br />
+              Energy Association
+            </Box>
           </Box>
         </Box>
 
         {/* link columns */}
         {FOOTER_COLUMNS.map((col) => (
-          <Box key={col.heading}>
+          <Box key={col.heading} sx={{ borderBottom: { xs: "1px solid rgba(255,255,255,0.12)", sm: "none" } }}>
             <Typography
+              component="button"
+              type="button"
+              aria-expanded={openCol === col.heading}
+              onClick={() => setOpenCol(openCol === col.heading ? null : col.heading)}
               sx={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                bgcolor: "transparent",
+                border: 0,
+                p: 0,
+                py: { xs: 1.5, sm: 0 },
+                cursor: { xs: "pointer", sm: "default" },
+                pointerEvents: { xs: "auto", sm: "none" },
+                textAlign: "left",
+                fontFamily: "inherit",
                 color: "#fff",
                 fontWeight: 700,
                 fontSize: "0.8rem",
                 letterSpacing: "0.05em",
                 textTransform: "uppercase",
-                mb: 2,
+                mb: { xs: 0, sm: 2 },
               }}
             >
               {col.heading}
+              <ExpandMoreIcon sx={{ display: { xs: "block", sm: "none" }, fontSize: 20, transition: "transform 0.2s ease", transform: openCol === col.heading ? "rotate(180deg)" : "none" }} />
             </Typography>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.1 }}>
+            <Box sx={{ display: { xs: openCol === col.heading ? "flex" : "none", sm: "flex" }, flexDirection: "column", gap: 1.1, pb: { xs: 2, sm: 0 } }}>
               {col.links.map((link) => (
                 <Typography
                   key={link.label}

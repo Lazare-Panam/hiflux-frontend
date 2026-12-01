@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import ContactCTA from "./Landing/ContactCTA";
 import FeaturedProducts from "./Landing/FeaturedProducts";
 import Hero from "./Landing/Hero";
+import WhyHiflux from "./Landing/WhyHiflux";
+import ServiceIcons from "./Landing/ServiceIcons";
 import CategoryGrid from "./Landing/CategoryGrid";
-import HeaMembership from "./Landing/HeaMembership";
-import HifluxSection from "./Landing/HifluxSection";
-import TrustBar from "./Landing/TrustBar";
-import Certification from "./Landing/Certification";
 import IndustriesSection from "./Landing/IndustryApplications";
+import CertificationMembership from "./Landing/CertificationMembership";
+import TechnicalService from "./Landing/TechnicalService";
+import HydrogenBand from "./Landing/HydrogenBand";
+import TubingAccessories from "./Landing/TubingAccessories";
+import HomeFaq from "./Landing/HomeFaq";
+import MoreFromRange from "./Landing/MoreFromRange";
 
 const TITLE = "High-Pressure Valves & Fittings to 150,000 psi | Hiflux UK";
 const DESCRIPTION =
@@ -38,14 +42,18 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <WhyHiflux />
+      <ServiceIcons />
       <CategoryGrid />
-      <TrustBar />
-      <HifluxSection />
       <FeaturedProducts />
       <IndustriesSection />
-      <Certification />
-      <HeaMembership />
+      <TechnicalService />
+      <HydrogenBand />
+      <MoreFromRange />
+      <TubingAccessories />
+      <CertificationMembership />
       <ContactCTA />
+      <HomeFaq />
     </>
   );
 }
