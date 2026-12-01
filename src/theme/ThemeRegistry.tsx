@@ -47,6 +47,12 @@ const theme = createTheme({
         'body, body *:not(input):not(textarea):not(select)': {
           textTransform: 'capitalize !important',
         },
+        // Exception: email addresses keep their real (lowercase) spelling.
+        // Covers any mailto link and anything marked with the no-caps class;
+        // these selectors are more specific than the rule above, so they win.
+        'a[href^="mailto:"], a[href^="mailto:"] *, .no-caps, .no-caps *': {
+          textTransform: 'none !important',
+        },
       },
     },
     MuiTypography: {
