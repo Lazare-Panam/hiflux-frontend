@@ -34,7 +34,7 @@ const ITEMS: { label: string; href: string; parts: Part[] }[] = [
     label: "Genuine HIFLUX products",
     href: "/about",
     parts: [
-      at(<Image src="https://pblol2.blob.core.windows.net/hiflux/hiflux-logo.png" alt="" width={130} height={41} style={{ width: 140, height: "auto" }} />, 0, 64),
+      at(<Image src="https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png" alt="" width={118} height={30} style={{ width: 118, height: "auto" }} />, 0, 64),
       at(<GppGoodIcon sx={{ fontSize: 50, color: GREY }} />, 98, 0),
     ],
   },

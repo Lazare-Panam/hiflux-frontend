@@ -279,12 +279,12 @@ const Navbar: React.FC = () => {
             >
               {/* Hiflux logo: always the blue brand version */}
               <Image
-                src="https://pblol2.blob.core.windows.net/hiflux/hiflux-logo.png"
+                src="https://pblol2.blob.core.windows.net/valvenok-images/brands/hiflux-logo.png"
                 alt="Hiflux"
-                width={156}
-                height={52}
+                width={138}
+                height={35}
                 priority
-                style={{ objectFit: "contain", height: 52, width: "auto" }}
+                style={{ objectFit: "contain", height: 35, width: "auto" }}
               />
             </Box>
 

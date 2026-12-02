@@ -1,10 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Box, Typography } from "@mui/material";
-import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
+import Image from "next/image";
 import { getCatalog } from "@/api/useProductCatalog";
 import { CATEGORIES } from "./data/categories";
-import { BLUE_BG, PRODUCT_STAGE } from "@/theme/brand";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { BLUE, CONTENT_MAX, LINE, PANEL_BLUE, RADIUS, SectionTitle, sectionFont } from "@/app/Landing/ui";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
+import ManageSearchOutlinedIcon from "@mui/icons-material/ManageSearchOutlined";
+import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
+import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
+import ProductsExplorer, { type ExplorerCategory } from "./components/ProductsExplorer";
+import ProductsFaq from "./components/ProductsFaq";
+import InsideHiflux from "./components/InsideHiflux";
+
+const RESOURCES = [
+  { title: "E-catalogue", text: "Specifications, pressure ratings and part numbers for the full HIFLUX range.", cta: "Download PDF", href: "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf", external: true, Icon: MenuBookOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/04-company/hiflux-product-display.webp", fit: "cover" },
+  { title: "Product index", text: "Every HIFLUX model in one searchable list, by part number.", cta: "Search models", href: "/product-index", Icon: ManageSearchOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/01-hiflux-products/needle-valves-group-2.webp", fit: "contain" },
+  { title: "Certifications", text: "ISO 9001, 14001 and 45001, and KS certification for hydrogen refuelling valves.", cta: "View certificates", href: "/certifications", Icon: VerifiedOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/03-certificates/ks-q-iso-9001-certificate.webp", fit: "contain" },
+  { title: "Cone and thread guide", text: "How high-pressure cone and thread connections work, and how to choose the right fitting.", cta: "Read the guide", href: "/news/high-pressure-cone-and-thread-fittings-guide", Icon: SchoolOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams/cone-and-thread-connection-cutaway-1.webp", fit: "contain" },
+];
+
+// "Inside HIFLUX valves": cutaway drawings from the HIFLUX e-catalogue.
+const CUTAWAYS = [
+  { title: "Needle valve", text: "Turning the handle drives the stem and needle into the seat to throttle or shut off flow.", ratio: 1466 / 1862, parts: ["Handle", "Stem", "Packing", "Needle and seat", "Cone and thread ports"], marks: [[86, 12, 1], [47, 26, -1], [49, 38, 1], [49, 84, -1], [90, 80, 1]], cta: "View high pressure valves", img: "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams/needle-valve-exploded-cutaway.webp", href: "/products/high-pressure-valves" },
+  { title: "Relief valve, factory set", text: "The spring holds the poppet on its seat until line pressure reaches the factory set point.", ratio: 764 / 1810, parts: ["Cap", "Spring", "Poppet", "Seat", "Outlet port"], marks: [[45, 7, 1], [45, 40, -1], [45, 55, 1], [45, 64, -1], [78, 70, 1]], cta: "View high pressure valves", img: "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams/relief-valve-factory-set-cutaway.webp", href: "/products/high-pressure-valves" },
+  { title: "Relief valve, adjustable", text: "The cap adjusts the spring load, so the relief pressure can be set on site.", ratio: 831 / 1293, parts: ["Adjusting cap", "Spring stack", "Stem", "Seat"], marks: [[25, 6, 1], [25, 45, -1], [25, 70, -1], [72, 64, 1]], cta: "View high pressure valves", img: "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams/relief-valve-cutaway-pair.webp", href: "/products/high-pressure-valves" },
+  { title: "Cone and thread connection", text: "The gland screws into the fitting body and holds the tube in place, so the coned tube end seals metal to metal.", ratio: 960 / 640, parts: ["Gland thread", "Gland hex", "Tube", "Tube end"], marks: [[25, 17, -1], [72, 9, 1], [86, 47, 1], [16, 49, -1]], cta: "Read the cone and thread guide", img: "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams/cone-and-thread-connection-cutaway-2.webp", href: "/news/high-pressure-cone-and-thread-fittings-guide" },
+];
 import { getSeriesSummaries } from "./[id]/components/seriesSummary";
 
 const TITLE = "High-Pressure Valves, Fittings, Tubing & Regulators | Hiflux UK";
@@ -21,15 +43,22 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-const EYEBROW = { letterSpacing: "0.18em", fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase !important" } as const;
 
-const FAQ = [
-  { q: "Are the prices on the website final?", a: "Standard items are priced online in GBP. Larger quantities, projects and specials are quoted, and lead times are confirmed with your quote." },
-  { q: "Can I order online or do I need a quote?", a: "Both work. Add priced models to the cart and check out, or send a request for quote with part numbers, quantities or a bill of materials." },
-  { q: "Do the parts come with certificates?", a: "Manufacturer material certification traceable to the batch is available with your order. Tell us which documents you need when you order." },
-  { q: "What if I can't find the part number I need?", a: "Use the product index to search every model, or send us the pressure, tube size and connection and we will find the matching HIFLUX part." },
-  { q: "Are other materials available?", a: "316 stainless steel is standard. Hastelloy, Inconel 600/625/825, Nickel 200 and titanium are available on request for many series." },
-];
+
+// Display photos per category, from the HIFLUX e-catalogue (clean, high
+// resolution, one part each). Presentation only: series, models and prices
+// still come from the product API. The first photo also stands in the banner.
+const CAT = "https://pblol2.blob.core.windows.net/hiflux/Products";
+const HP = `${CAT}/01-hiflux-products`;
+const CATALOGUE_SHOTS: Record<string, string[]> = {
+  "high-pressure-valves": [`${HP}/needle-valve-panel-type.webp`, `${HP}/ball-valve-2-way-lever.webp`, `${HP}/air-operated-valve-normally-closed.webp`],
+  "high-pressure-fittings": [`${HP}/manifold-block-4-way.webp`, `${HP}/fitting-gland-closeup.webp`, `${HP}/fitting-accessories-set.webp`],
+  "high-pressure-tubing": [`${HP}/high-pressure-tube.webp`, `${HP}/high-pressure-nipples.webp`, `${HP}/coning-tool-cutter.webp`],
+  "union-adapters": [`${HP}/union-bulkhead.webp`, `${HP}/adapter-male-to-lok-female.webp`, `${HP}/adapter-1.webp`],
+  "high-pressure-regulators": [`${HP}/regulator-4000.webp`, `${HP}/regulator-500.webp`, `${HP}/regulator-blue-handle.webp`],
+  "lok-fittings-valves": [`${CAT}/05-lok-fluxlok-fittings-valves/lok-needle-valve-t-handle.webp`, `${CAT}/05-lok-fluxlok-fittings-valves/lok-ball-valve-1.webp`, `${CAT}/05-lok-fluxlok-fittings-valves/lok-union.webp`],
+  "pressure-temp-flow": [`${HP}/pressure-gauges-a-type-pair.webp`, `${HP}/thermocouple-tip.webp`, `${HP}/pressure-gauges-j-type-pair.webp`],
+};
 
 // Series lists come from the product API; cache the page for an hour (ISR).
 export const revalidate = 3600;
@@ -52,272 +81,82 @@ export default async function ProductsPage() {
     }),
   );
 
-  return (
-    <Box sx={{ bgcolor: "#fff", "& .MuiTypography-root": { textTransform: "none" } }}>
-      {/* Hero (original photo kept) */}
-      <Box
-        component="section"
-        sx={{
-          color: "#fff",
-          pt: { xs: 6, md: 9 },
-          pb: { xs: 12, md: 15 },
-          background: `linear-gradient(180deg, rgba(0,58,110,0.6) 0%, rgba(0,58,110,0.92) 100%), url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=80") center / cover, #00539B`,
-        }}
-      >
-        <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 } }}>
-          <PageBreadcrumbs items={[{ label: "Products" }]} />
-          <Typography sx={{ ...EYEBROW, color: "rgba(255,255,255,0.75)" }}>Our range</Typography>
-          <Typography component="h1" sx={{ mt: 1.25, fontSize: { xs: "2.1rem", md: "3rem" }, fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-            HIFLUX High-Pressure Products
-          </Typography>
-          <Typography sx={{ color: "rgba(255,255,255,0.85)", fontSize: { xs: "1rem", md: "1.08rem" }, lineHeight: 1.75, mt: 2, maxWidth: 760 }}>
-            Valves, fittings, tubing, unions and adapters, regulators, LOK fittings and valves, and pressure,
-            temperature and flow instruments, rated up to 150,000 psi depending on the series. Genuine HIFLUX product,
-            traceable to the manufacturer, with certification copies on request.
-          </Typography>
-          <Box sx={{ mt: 3, display: { xs: "grid", sm: "flex" }, gridTemplateColumns: "1fr 1fr", gap: { xs: 2, md: 4 }, flexWrap: "wrap" }}>
-            {[
-              [String(groups.length), "Categories"],
-              [String(groups.reduce((n, g) => n + g.products.length, 0)), "Series"],
-              ["150,000 psi", "Highest rating"],
-              ["316", "Stainless as standard"],
-            ].map(([v, l]) => (
-              <Box key={l}>
-                <Typography sx={{ fontWeight: 800, fontSize: { xs: "1.3rem", md: "1.6rem" }, lineHeight: 1.1 }}>{v}</Typography>
-                <Typography sx={{ color: "rgba(255,255,255,0.7)", fontSize: "0.8rem" }}>{l}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
+  // Up to three distinct series photos per category, from the API.
+  const shots = (g: (typeof groups)[number]) => {
+    if (CATALOGUE_SHOTS[g.id]) return CATALOGUE_SHOTS[g.id];
+    const imgs = g.products.map((p) => p.thumbnailImage).filter(Boolean);
+    return imgs.length ? imgs : [g.image];
+  };
 
-      {/* Category tiles overlapping the hero */}
-      <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 }, mt: { xs: -9, md: -11 }, position: "relative", zIndex: 1 }}>
-        {/* Phones: compact 2-column tiles, all visible; desktop: 7 across */}
-        <Box sx={{ display: "grid", "& > *:last-child:nth-of-type(odd)": { gridColumn: { xs: "1 / -1", md: "auto" } }, gap: { xs: 1, md: 1.5 }, gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(7, 1fr)" } }}>
-          {groups.map((g) => (
+  const explorer: ExplorerCategory[] = groups.map((g) => ({
+    id: g.id,
+    label: g.label,
+    href: g.href,
+    description: g.description,
+    maxPsi: Number((g.facts?.[1] ?? "").replace(/[^0-9]/g, "")) || 0,
+    tag: g.facts?.[1],
+    image: CATALOGUE_SHOTS[g.id]?.[0] ?? g.image,
+    shots: shots(g),
+    series: g.products.map((p) => ({
+      label: chipLabel(p, g.products),
+      href: `/products/${g.id}/${p.id}`,
+      maxPsi: g.models[p.id]?.maxPsi ?? null,
+      models: g.models[p.id]?.models ?? 0,
+      minPrice: g.models[p.id]?.minPrice ?? null,
+    })),
+  }));
+
+  return (
+    <Box sx={{ ...sectionFont, bgcolor: "#fff", "& .MuiTypography-root": { textTransform: "none" } }}>
+      <ProductsExplorer categories={explorer} />
+
+      <InsideHiflux items={CUTAWAYS} />
+
+      {/* Resources (Swagelok-style): everything an engineer needs besides the parts */}
+      <Box component="section" sx={{ py: { xs: 6, md: 9 } }}>
+        <SectionTitle>Resources for engineers</SectionTitle>
+        <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gap: { xs: 2, md: 2.5 } }}>
+          {RESOURCES.map((r) => (
             <Box
-              key={g.id}
+              key={r.title}
               component="a"
-              href={`#${g.id}`}
+              href={r.href}
+              target={r.external ? "_blank" : undefined}
+              rel={r.external ? "noopener noreferrer" : undefined}
               sx={{
                 display: "flex",
-                flexDirection: { xs: "row", md: "column" },
-                alignItems: "center",
-                textAlign: { xs: "left", md: "center" },
-                gap: { xs: 1.25, md: 0.75 },
-                p: { xs: 1, md: 1.5 },
-                pb: { xs: 1, md: 1.75 },
-                minWidth: 0,
-                bgcolor: "#fff",
-                borderRadius: "16px",
-                border: "1px solid rgba(15,40,70,0.08)",
-                boxShadow: "0 14px 34px rgba(0,30,70,0.12)",
+                flexDirection: "column",
+                overflow: "hidden",
+                border: `1px solid ${LINE}`,
+                borderTop: `3px solid ${BLUE}`,
+                borderRadius: RADIUS,
                 textDecoration: "none",
                 color: "text.primary",
-                transition: "transform 0.25s ease, border-color 0.25s ease",
-                "&:hover": { transform: "translateY(-3px)", borderColor: "rgba(0,114,188,0.35)" },
+                transition: "box-shadow 0.2s ease, background-color 0.2s ease",
+                "&:hover": { bgcolor: PANEL_BLUE, boxShadow: "0 10px 24px rgba(0,83,155,0.1)" },
+                "&:hover .go": { transform: "translateX(4px)" },
               }}
             >
-              <Box sx={{ width: { xs: 48, md: "100%" }, height: { xs: 48, md: 74 }, flexShrink: 0, borderRadius: "10px", background: PRODUCT_STAGE, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Box component="img" src={g.image} alt="" sx={{ maxWidth: "70%", maxHeight: 60, objectFit: "contain", mixBlendMode: "multiply" }} />
+              <Box sx={{ position: "relative", height: 170, bgcolor: "#fff", borderBottom: `1px solid ${LINE}` }}>
+                <Image src={r.img} alt="" fill quality={90} sizes="(max-width: 600px) 100vw, 25vw" style={{ objectFit: r.fit as "cover" | "contain", padding: r.fit === "contain" ? 14 : 0 }} />
               </Box>
-              <Box sx={{ minWidth: 0 }}>
-                <Typography sx={{ fontWeight: 800, fontSize: { xs: "0.8rem", md: "0.84rem" }, lineHeight: 1.25 }}>{g.label}</Typography>
-                {g.facts?.[1] && <Typography sx={{ mt: { md: 0.5 }, color: "primary.main", fontSize: "0.72rem", fontWeight: 700 }}>{g.facts[1]}</Typography>}
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 1, flex: 1, p: { xs: 2.5, md: 3 } }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <r.Icon sx={{ fontSize: 24, color: BLUE }} />
+                  <Typography component="h3" sx={{ fontWeight: 700, fontSize: "1.2rem", lineHeight: 1.2 }}>{r.title}</Typography>
+                </Box>
+                <Typography sx={{ color: "text.secondary", fontSize: "0.95rem", lineHeight: 1.55, flex: 1 }}>{r.text}</Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, color: BLUE, fontWeight: 600, fontSize: "0.95rem" }}>
+                  {r.cta}
+                  <ArrowForwardIcon className="go" sx={{ fontSize: 18, transition: "transform 0.2s ease" }} />
+                </Box>
               </Box>
             </Box>
           ))}
         </Box>
       </Box>
 
-      {/* One section per category, photo alternating sides */}
-      <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 6, md: 9 }, display: "grid", gap: { xs: 8, md: 10 } }}>
-        {groups.map((g, i) => {
-          const flip = i % 2 === 1;
-          const totalModels = g.products.reduce((n, p) => n + (g.models[p.id]?.models ?? 0), 0);
-          const prices = g.products.map((p) => g.models[p.id]?.minPrice).filter((x): x is number => !!x);
-          return (
-            <Box
-              key={g.id}
-              id={g.id}
-              component="section"
-              sx={{ scrollMarginTop: 110, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1.1fr" }, gap: { xs: 3.5, md: 7 }, alignItems: "center" }}
-            >
-              {/* Product visual */}
-              <Box sx={{ order: { md: flip ? 2 : 1 } }}>
-                <Link href={g.href} aria-label={g.label} style={{ display: "block" }}>
-                  <Box
-                    sx={{
-                      position: "relative",
-                      aspectRatio: "4 / 3",
-                      borderRadius: "24px",
-                      background: PRODUCT_STAGE,
-                      border: "1px solid rgba(15,40,70,0.06)",
-                      boxShadow: "0 24px 50px rgba(0,30,70,0.12)",
-                      overflow: "hidden",
-                      "&:hover img": { transform: "scale(1.06) rotate(-2deg)" },
-                    }}
-                  >
-                    <Box component="img" src={g.image} alt={g.label} loading="lazy" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", p: { xs: "36px", md: "56px" }, mixBlendMode: "multiply", transition: "transform 0.45s ease" }} />
-                    <Box sx={{ position: "absolute", left: 16, bottom: 16, display: "flex", gap: 0.75, flexWrap: "wrap" }}>
-                      {[`${g.products.length} series`, g.facts?.[1], totalModels ? `${totalModels.toLocaleString("en-GB")} models` : null]
-                        .filter(Boolean)
-                        .map((f) => (
-                          <Box key={f!} component="span" sx={{ px: 1.25, py: 0.5, borderRadius: "999px", bgcolor: "#fff", color: "primary.dark", fontSize: "0.78rem", fontWeight: 800, boxShadow: "0 4px 14px rgba(0,0,0,0.1)" }}>
-                            {f}
-                          </Box>
-                        ))}
-                    </Box>
-                  </Box>
-                </Link>
-              </Box>
-
-              {/* Copy and series list */}
-              <Box sx={{ order: { md: flip ? 1 : 2 } }}>
-                <Typography sx={{ ...EYEBROW, color: "primary.main" }}>{String(i + 1).padStart(2, "0")} · Category</Typography>
-                <Typography component="h2" sx={{ mt: 0.75, fontWeight: 800, fontSize: { xs: "1.6rem", md: "2.1rem" }, lineHeight: 1.15, letterSpacing: "-0.02em" }}>
-                  <Link href={g.href} style={{ color: "inherit", textDecoration: "none" }}>
-                    {g.label}
-                  </Link>
-                </Typography>
-                <Typography sx={{ mt: 1.5, color: "text.secondary", fontSize: "1rem", lineHeight: 1.75 }}>{g.description}</Typography>
-
-                {g.products.length > 0 && (
-                  <Box sx={{ mt: 2.75 }}>
-                    <Typography sx={{ ...EYEBROW, color: "text.secondary", mb: 1 }}>Series</Typography>
-                    <Box sx={{ borderTop: "1px solid rgba(15,40,70,0.1)" }}>
-                      {g.products.map((p) => {
-                        const sm = g.models[p.id];
-                        return (
-                          <Link key={p.id} href={`/products/${g.id}/${p.id}`} style={{ textDecoration: "none" }}>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                alignItems: "center",
-                                gap: 2,
-                                py: 1.25,
-                                px: 1,
-                                borderBottom: "1px solid rgba(15,40,70,0.1)",
-                                color: "text.primary",
-                                transition: "background-color 0.2s ease",
-                                "&:hover": { bgcolor: "#f3f6fa" },
-                                "&:hover .go": { transform: "translateX(3px)", color: "primary.main" },
-                              }}
-                            >
-                              <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { sm: "center" }, gap: { xs: 0.25, sm: 2 } }}>
-                              <Typography sx={{ flex: 1, fontWeight: 700, fontSize: "0.95rem" }}>{chipLabel(p, g.products)}</Typography>
-                              {sm && sm.models > 0 && (
-                                <Typography sx={{ color: "text.secondary", fontSize: "0.82rem", whiteSpace: "nowrap" }}>
-                                  {sm.models} {sm.models === 1 ? "model" : "models"}{sm.minPrice ? ` · from £${sm.minPrice.toFixed(2)}` : ""}
-                                </Typography>
-                              )}
-                              </Box>
-                              <Box component="span" className="go" aria-hidden sx={{ color: "text.secondary", transition: "all 0.2s ease" }}>
-                                →
-                              </Box>
-                            </Box>
-                          </Link>
-                        );
-                      })}
-                    </Box>
-                  </Box>
-                )}
-
-                <Box sx={{ mt: 2.75, display: "flex", gap: 1.25, flexWrap: "wrap", alignItems: "center" }}>
-                  <Link href={g.href} style={{ textDecoration: "none" }}>
-                    <Box component="span" sx={{ display: "inline-flex", px: 2.75, py: 1.2, borderRadius: "999px", bgcolor: "primary.main", color: "#fff", fontWeight: 700, fontSize: "0.92rem", "&:hover": { bgcolor: "primary.dark" } }}>
-                      View {g.label} →
-                    </Box>
-                  </Link>
-                  {prices.length > 0 && (
-                    <Typography sx={{ color: "text.secondary", fontSize: "0.88rem" }}>Prices online from £{Math.min(...prices).toFixed(2)}</Typography>
-                  )}
-                </Box>
-              </Box>
-            </Box>
-          );
-        })}
-      </Box>
-
-      {/* Help band */}
-      <Box component="section" sx={{ background: BLUE_BG, color: "#fff", py: { xs: 6, md: 8 } }}>
-        <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, md: 3 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 1fr" }, gap: { xs: 4, md: 8 }, alignItems: "center" }}>
-          <Box>
-            <Typography component="h2" sx={{ fontWeight: 800, fontSize: { xs: "1.7rem", md: "2.3rem" }, lineHeight: 1.15 }}>
-              Not sure which series you need?
-            </Typography>
-            <Typography sx={{ mt: 1.5, color: "rgba(255,255,255,0.82)", fontSize: "1rem", lineHeight: 1.7 }}>
-              Looking for a specific part number? Use the{" "}
-              <Link href="/product-index" style={{ color: "#fff", fontWeight: 700 }}>
-                product index
-              </Link>
-              . Choosing by duty? Start from{" "}
-              <Link href="/applications" style={{ color: "#fff", fontWeight: 700 }}>
-                applications
-              </Link>
-              . Or send us the details and we will reply with part numbers and a price.
-            </Typography>
-            <Box sx={{ mt: 3, display: "flex", gap: 1.5, flexWrap: "wrap" }}>
-              <Link href="/contact" style={{ textDecoration: "none" }}>
-                <Box component="span" sx={{ display: "inline-flex", px: 3, py: 1.3, borderRadius: "999px", bgcolor: "#fff", color: "#00539B", fontWeight: 700 }}>
-                  Request a Quote
-                </Box>
-              </Link>
-              <Box
-                component="a"
-                href="https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ display: "inline-flex", px: 3, py: 1.3, borderRadius: "999px", border: "1.5px solid rgba(255,255,255,0.6)", color: "#fff", fontWeight: 700, textDecoration: "none" }}
-              >
-                Download the catalogue
-              </Box>
-            </Box>
-          </Box>
-          <Box component="ol" sx={{ m: 0, p: 0, listStyle: "none", display: "grid", gap: 1 }}>
-            {["Working pressure and temperature", "Tube size and connection type", "Media (gas or liquid, and what it is)", "Quantity and delivery location", "Certificates and documents you need"].map((t, n) => (
-              <Box key={t} component="li" sx={{ display: "flex", alignItems: "center", gap: 1.5, px: 2, py: 1.25, borderRadius: "12px", bgcolor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.16)" }}>
-                <Box component="span" sx={{ fontWeight: 800, color: "rgba(255,255,255,0.55)", minWidth: 22 }}>
-                  {String(n + 1).padStart(2, "0")}
-                </Box>
-                <Typography sx={{ fontWeight: 600, fontSize: "0.95rem" }}>{t}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
-
-      {/* FAQ */}
-      <Box component="section" sx={{ bgcolor: "#f3f6fa", py: { xs: 6, md: 9 } }}>
-        <Box sx={{ maxWidth: 860, mx: "auto", px: { xs: 2, md: 3 } }}>
-          <Typography sx={{ ...EYEBROW, color: "primary.main", textAlign: "center" }}>FAQ</Typography>
-          <Typography component="h2" sx={{ mt: 1, mb: 4, textAlign: "center", fontWeight: 800, fontSize: { xs: "1.6rem", md: "2.1rem" }, lineHeight: 1.2 }}>
-            Buying HIFLUX parts from Hiflux UK
-          </Typography>
-          <Box sx={{ display: "grid", gap: 1.25 }}>
-            {FAQ.map((f) => (
-              <Box
-                key={f.q}
-                component="details"
-                sx={{
-                  bgcolor: "#fff",
-                  borderRadius: "14px",
-                  border: "1px solid rgba(15,40,70,0.08)",
-                  "& > summary": { listStyle: "none", cursor: "pointer", px: 2.5, py: 2, fontWeight: 700, fontSize: "1rem", display: "flex", justifyContent: "space-between", gap: 2 },
-                  "& > summary::-webkit-details-marker": { display: "none" },
-                  "& > summary::after": { content: '"+"', color: "primary.main", fontWeight: 800, fontSize: "1.2rem", lineHeight: 1 },
-                  "&[open] > summary::after": { content: '"–"' },
-                  "&[open]": { borderColor: "rgba(0,114,188,0.35)" },
-                }}
-              >
-                <Box component="summary">{f.q}</Box>
-                <Typography sx={{ px: 2.5, pb: 2.25, color: "text.secondary", fontSize: "0.95rem", lineHeight: 1.75 }}>{f.a}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      </Box>
+      <ProductsFaq />
     </Box>
   );
 }

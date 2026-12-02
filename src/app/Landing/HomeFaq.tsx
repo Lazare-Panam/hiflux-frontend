@@ -21,7 +21,7 @@ import { CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont } from "./ui";
 // "Hiflux UK FAQ" (Schwer's online store FAQ): plain accordion on a grey band.
 // Every answer restates information already published elsewhere on the site;
 // nothing new is promised (no delivery times, payment terms or prices).
-const FAQS: { q: string; Icon: SvgIconComponent; a: React.ReactNode }[] = [
+const FAQS: FaqItem[] = [
   {
     q: "How do I order?",
     Icon: ShoppingCartOutlinedIcon,
@@ -101,12 +101,20 @@ const FAQS: { q: string; Icon: SvgIconComponent; a: React.ReactNode }[] = [
   },
 ];
 
+export type FaqItem = { q: string; Icon: SvgIconComponent; a: React.ReactNode };
+
 export default function HomeFaq() {
+  return <FaqSection title="Hiflux UK FAQ" items={FAQS} />;
+}
+
+/** The one FAQ design used site-wide: icon per question, one answer open at a time. */
+export function FaqSection({ title, items, bg = GREY_BG }: { title: React.ReactNode; items: FaqItem[]; bg?: string }) {
   const [open, setOpen] = useState<number | null>(0);
+  const FAQS = items;
 
   return (
-    <Box component="section" sx={{ ...sectionFont, bgcolor: GREY_BG, py: { xs: 7, md: 10 } }}>
-      <SectionTitle>Hiflux UK FAQ</SectionTitle>
+    <Box component="section" sx={{ ...sectionFont, bgcolor: bg, py: { xs: 7, md: 10 } }}>
+      <SectionTitle>{title}</SectionTitle>
 
       <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 } }}>
         <Box sx={{ bgcolor: "#fff", border: `1px solid ${LINE}` }}>
