@@ -6,7 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont } from "./ui";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont, whiteButtonSx } from "./ui";
 import { useApiSeries, type SeriesRef } from "./useApiSeries";
 
 // "More from the range" (Schwer's "New products in the online shop" strip):
@@ -62,6 +63,27 @@ export default function MoreFromRange() {
   return (
     <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", py: { xs: 7, md: 10 } }}>
       <SectionTitle>More from the HIFLUX range</SectionTitle>
+
+      {/* Film + blue panel, mirrored from "Featured series" (film left, panel right) */}
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "2fr 1fr" } }}>
+        <Box sx={{ position: "relative", minHeight: { xs: 240, md: 400 }, bgcolor: "#0b2740", overflow: "hidden", order: { xs: 2, md: 1 } }}>
+          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-cnc-lathe.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        </Box>
+        <Box sx={{ order: { xs: 1, md: 2 }, bgcolor: BLUE, color: "#fff", px: { xs: 3, md: 5 }, py: { xs: 4, md: 6 }, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }}>
+          <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.7rem", md: "2.2rem" }, lineHeight: 1.1, color: "inherit" }}>
+            Made by HIFLUX in Korea
+          </Typography>
+          <Typography sx={{ mt: 1.5, fontWeight: 600, fontSize: "1.05rem", lineHeight: 1.45, color: "rgba(255,255,255,0.92)" }}>
+            Genuine parts from HIFLUX Co., Ltd of Daejeon, South Korea, supplied in the UK and EU by its authorised distributor
+          </Typography>
+          <Box sx={{ mt: 3 }}>
+            <Box component={Link} href="/about" sx={whiteButtonSx}>
+              <ArrowForwardIcon sx={{ fontSize: 18 }} />
+              About Hiflux UK
+            </Box>
+          </Box>
+        </Box>
+      </Box>
 
       <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 } }}>
         <Box sx={{ bgcolor: GREY_BG, p: { xs: 2, md: 3.5 } }}>

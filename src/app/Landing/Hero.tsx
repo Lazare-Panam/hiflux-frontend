@@ -120,7 +120,7 @@ export default function Hero() {
             playsInline
             aria-hidden
             // Product film without burned-in caption (audio track removed).
-            src="https://pblol2.blob.core.windows.net/hiflux/hiflux-hero.mp4"
+            src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-hydrogen-refuelling.mp4"
             sx={{
               position: 'absolute',
               inset: 0,
@@ -206,7 +206,7 @@ export default function Hero() {
         <Box sx={{ flex: 1, minHeight: { xs: 0, md: 280 } }} />
         {/* Phones only: the film at its true 16:9 shape */}
         <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'relative', zIndex: 1, mx: 2, my: 3, borderRadius: '3px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(0,0,0,0.45)' }}>
-          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/hiflux-hero.mp4" sx={{ display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }} />
+          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-hydrogen-refuelling.mp4" sx={{ display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }} />
         </Box>
 
         <Stack

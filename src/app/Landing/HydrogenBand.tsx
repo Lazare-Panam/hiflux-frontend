@@ -14,8 +14,8 @@ import { GREY_BG, RADIUS, TitleBand, sectionFont, solidButtonSx, whiteButtonSx }
 const photo = {
   src: "https://pblol2.blob.core.windows.net/hiflux/Homepage/hydrogen-band-aberdeen.jpg",
   alt: "Hydrogen fuelling station at Kittybrewster, Aberdeen",
-  credit: "Video: U.S. Department of Energy, public domain",
-  creditUrl: "https://commons.wikimedia.org/wiki/File:D.C._Hydrogen_Fuel_Station_Demonstration_Facility.webm",
+  credit: "Photo: Bill Harrison, CC BY-SA 2.0",
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Kittybrewster_hydrogen_fuelling_station_-_geograph.org.uk_-_5859415.jpg",
 };
 
 export default function HydrogenBand() {
@@ -24,9 +24,8 @@ export default function HydrogenBand() {
       <TitleBand>Solutions for hydrogen</TitleBand>
 
       <Box sx={{ position: "relative", minHeight: { xs: 520, md: 540 }, display: "flex", alignItems: { xs: "flex-end", md: "center" } }}>
-        {/* Refuelling film over the station photo (photo shows while the video loads) */}
+        {/* Hydrogen station photo (Aberdeen) */}
         <Image src={photo.src} alt={photo.alt} fill sizes="100vw" style={{ objectFit: "cover" }} />
-        <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-hydrogen-refuelling.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
 
         <Box
           sx={{

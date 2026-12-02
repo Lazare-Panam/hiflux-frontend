@@ -100,7 +100,7 @@ export default function FeaturedProducts() {
             </Box>
           </Box>
           <Box sx={{ position: "relative", minHeight: { xs: 240, md: 400 }, bgcolor: "#0b2740", overflow: "hidden" }}>
-            <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-cnc-lathe.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/hiflux-hero.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           </Box>
         </Box>
       </Box>

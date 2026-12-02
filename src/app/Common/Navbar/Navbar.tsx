@@ -79,7 +79,7 @@ const pillSx = {
 
 const navGap = { lg: 2.5, xl: 3.5 };
 
-// Menu split around the centred logo (Schwer-style).
+// Menu in two groups, shown side by side after the logo and badges.
 const NAV_LEFT_GROUP = LEFT_NAV.slice(0, 3);
 const NAV_RIGHT_GROUP = [...LEFT_NAV.slice(3), ...RIGHT_NAV];
 
@@ -214,17 +214,17 @@ const Navbar: React.FC = () => {
         }}
         onMouseLeave={handleLeave}
       >
-        <Box sx={{ px: { xs: 2, md: 4 }, width: "100%" }}>
+        <Box sx={{ px: { xs: 2, md: 4 }, width: "100%", maxWidth: 1600, mx: "auto" }}>
           <Toolbar
             disableGutters
             sx={{
               height: HEADER_HEIGHT,
-              display: "grid",
-              // Desktop: utilities | nav | logo | nav | utilities. Phones: menu |
-              // logo | icons. Equal outer columns keep the logo dead centre.
-              gridTemplateColumns: { xs: "1fr auto 1fr", lg: "1fr auto auto auto 1fr" },
+              // Desktop: logo + badges on the left, the menu in the middle,
+              // cart/shop/quote on the right. Phones: menu | logo | icons.
+              display: { xs: "grid", lg: "flex" },
+              gridTemplateColumns: { xs: "1fr auto 1fr" },
               alignItems: "center",
-              columnGap: { lg: 3, xl: 4 },
+              gap: { lg: 3, xl: 4 },
             }}
           >
             {/* Phones: menu button on the left */}
@@ -234,8 +234,8 @@ const Navbar: React.FC = () => {
               </IconButton>
             </Box>
 
-            {/* Far left: membership badges (desktop) */}
-            <Box sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 1.5, justifySelf: "start" }}>
+            {/* Membership badges (desktop), beside the logo */}
+            <Box sx={{ order: { lg: 2 }, display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 1.5 }}>
               <Box
                 component="a"
                 href="https://ukhea.co.uk/"
@@ -258,6 +258,38 @@ const Navbar: React.FC = () => {
                   style={{ objectFit: "contain", height: 40, width: "auto" }}
                 />
               </Box>
+            </Box>
+
+            {/* Left nav group (desktop) */}
+            <Box sx={{ order: { lg: 3 }, ml: { lg: "auto" }, display: { xs: "none", lg: "flex" }, gap: navGap }}>
+              {NAV_LEFT_GROUP.map(renderNavLink)}
+            </Box>
+
+            {/* Logo: always centred */}
+            <Box
+              component={Link}
+              href="/"
+              aria-label="Hiflux home"
+              sx={{ order: { lg: 1 }, display: "flex", alignItems: "center", flexShrink: 0, justifySelf: "center" }}
+            >
+              {/* Hiflux logo: always the blue brand version */}
+              <Image
+                src="https://pblol2.blob.core.windows.net/hiflux/hiflux-logo.png"
+                alt="Hiflux"
+                width={156}
+                height={52}
+                priority
+                style={{ objectFit: "contain", height: 52, width: "auto" }}
+              />
+            </Box>
+
+            {/* Right nav group (desktop) */}
+            <Box sx={{ order: { lg: 4 }, display: { xs: "none", lg: "flex" }, gap: navGap }}>
+              {NAV_RIGHT_GROUP.map(renderNavLink)}
+            </Box>
+
+            {/* Hydrogen Scotland membership (desktop), on the right before the cart */}
+            <Box sx={{ order: { lg: 5 }, ml: { lg: "auto" }, display: { xs: "none", lg: "flex" }, alignItems: "center" }}>
               <Box
                 component="a"
                 href="https://www.hydrogenscotland.com/"
@@ -279,37 +311,10 @@ const Navbar: React.FC = () => {
               </Box>
             </Box>
 
-            {/* Left nav group (desktop) */}
-            <Box sx={{ display: { xs: "none", lg: "flex" }, gap: navGap, justifySelf: "end" }}>
-              {NAV_LEFT_GROUP.map(renderNavLink)}
-            </Box>
-
-            {/* Logo: always centred */}
-            <Box
-              component={Link}
-              href="/"
-              aria-label="Hiflux home"
-              sx={{ display: "flex", alignItems: "center", flexShrink: 0, justifySelf: "center", mx: { lg: 1 } }}
-            >
-              {/* Hiflux logo: always the blue brand version */}
-              <Image
-                src="https://pblol2.blob.core.windows.net/hiflux/hiflux-logo.png"
-                alt="Hiflux"
-                width={120}
-                height={40}
-                priority
-                style={{ objectFit: "contain", height: 40, width: "auto" }}
-              />
-            </Box>
-
-            {/* Right nav group (desktop) */}
-            <Box sx={{ display: { xs: "none", lg: "flex" }, gap: navGap, justifySelf: "start" }}>
-              {NAV_RIGHT_GROUP.map(renderNavLink)}
-            </Box>
-
             {/* Far right: cart + Shop + Request a quote (desktop) */}
             <Box
               sx={{
+                order: { lg: 6 },
                 display: { xs: "none", lg: "flex" },
                 alignItems: "center",
                 gap: 2,
