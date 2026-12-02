@@ -16,6 +16,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Certifications", href: "/certifications" },
+      { label: "Memberships", href: "/memberships" },
       { label: "Latest News", href: "/news" },
       { label: "Contact Us", href: "/contact" },
       { label: "Product Index", href: "/product-index" },
@@ -239,9 +240,7 @@ export default function Footer() {
 
           <Box
             component="a"
-            href="https://ukhea.co.uk/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/memberships#hea"
             aria-label="HEA"
             sx={{ display: "inline-flex", alignItems: "center", mt: 3, textDecoration: "none" }}
           >

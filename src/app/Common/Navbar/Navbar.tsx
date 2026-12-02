@@ -240,10 +240,8 @@ const Navbar: React.FC = () => {
               <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1.25 }}>
                 <Box
                   component="a"
-                  href="https://ukhea.co.uk/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Hydrogen Energy Association member"
+                  href="/memberships#hea"
+                  aria-label="Our Hydrogen Energy Association membership"
                   sx={{ display: "inline-flex", flexDirection: "column", alignItems: "center", textDecoration: "none" }}
                 >
                   <Image src="https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png" alt="Hydrogen Energy Association" width={32} height={32} style={{ objectFit: "contain", height: 32, width: "auto" }} />
@@ -254,10 +252,8 @@ const Navbar: React.FC = () => {
                 <Box aria-hidden sx={{ width: "1px", alignSelf: "stretch", bgcolor: overHero ? "rgba(255,255,255,0.35)" : "rgba(15,40,70,0.15)" }} />
                 <Box
                   component="a"
-                  href="https://www.hydrogenscotland.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Hydrogen Scotland member 2026-2027"
+                  href="/memberships#hydrogen-scotland"
+                  aria-label="Our Hydrogen Scotland membership"
                   sx={{ display: "inline-flex", alignItems: "center", [`@media (max-width: ${COMPACT_BELOW}px)`]: { display: "none" } }}
                 >
                   <Image src="https://pblol2.blob.core.windows.net/hiflux/logos/hydrogen-scotland-logo.png" alt="Hydrogen Scotland member" width={80} height={42} style={{ objectFit: "contain", height: 42, width: "auto", filter: overHero ? "brightness(0) invert(1)" : "none", transition: "filter 0.15s ease" }} />
@@ -549,9 +545,7 @@ const Navbar: React.FC = () => {
         >
           <Box
             component="a"
-            href="https://ukhea.co.uk/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/memberships#hea"
             aria-label="HEA"
             sx={{ display: "inline-flex", alignItems: "center" }}
           >
