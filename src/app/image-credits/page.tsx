@@ -20,6 +20,7 @@ const CREDITS: { what: string; author: string; licence: string; url: string }[] 
   { what: "Machine shop", author: "NOIRLab/NSF/AURA/T. Slovinský", licence: "CC BY 4.0", url: `${W}NOIRLab_HQ_Machine_Shop_(6V6A0724-CC).jpg` },
   { what: "Laboratory gas cylinder", author: "Hey Paul from Sacramento, CA, USA", licence: "CC BY 2.0", url: `${W}Gas_Chromatography_Laboratory_-_(1).jpg` },
   { what: "Engineer at a milling machine", author: "Shadychiri", licence: "CC BY-SA 4.0", url: `${W}Lathe_machinist.jpg` },
+  { what: "Palace of Westminster and Elizabeth Tower (HEA membership page)", author: "Domob", licence: "CC BY-SA 4.0", url: `${W}Palace_of_Westminster_and_Elizabeth_Tower_20250522.jpg` },
   { what: "Kittybrewster hydrogen fuelling station, Aberdeen", author: "Bill Harrison", licence: "CC BY-SA 2.0", url: `${W}Kittybrewster_hydrogen_fuelling_station_-_geograph.org.uk_-_5859415.jpg` },
   { what: "Hydrogen refuelling station, Jyväskylä", author: "Tiia Monto", licence: "CC BY 4.0", url: `${W}Hydrogen_station_in_Jyv%C3%A4skyl%C3%A4.jpg` },
   { what: "Video: CNC lathe", author: "Vandurit inserti", licence: "CC BY 3.0", url: `${W}CNC_lathe.webm` },

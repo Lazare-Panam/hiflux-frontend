@@ -240,7 +240,7 @@ const Navbar: React.FC = () => {
               <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1.25 }}>
                 <Box
                   component="a"
-                  href="/memberships#hea"
+                  href="/memberships/hea"
                   aria-label="Our Hydrogen Energy Association membership"
                   sx={{ display: "inline-flex", flexDirection: "column", alignItems: "center", textDecoration: "none" }}
                 >
@@ -252,7 +252,7 @@ const Navbar: React.FC = () => {
                 <Box aria-hidden sx={{ width: "1px", alignSelf: "stretch", bgcolor: overHero ? "rgba(255,255,255,0.35)" : "rgba(15,40,70,0.15)" }} />
                 <Box
                   component="a"
-                  href="/memberships#hydrogen-scotland"
+                  href="/memberships/hydrogen-scotland"
                   aria-label="Our Hydrogen Scotland membership"
                   sx={{ display: "inline-flex", alignItems: "center", [`@media (max-width: ${COMPACT_BELOW}px)`]: { display: "none" } }}
                 >
@@ -545,7 +545,7 @@ const Navbar: React.FC = () => {
         >
           <Box
             component="a"
-            href="/memberships#hea"
+            href="/memberships/hea"
             aria-label="HEA"
             sx={{ display: "inline-flex", alignItems: "center" }}
           >

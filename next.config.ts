@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The memberships overview was replaced by one page per association.
+      { source: "/memberships", destination: "/memberships/hea", permanent: true },
       // Filtration pages and water-treatment posts removed Oct 2026: HIFLUX
       // Co., Ltd. doesn't make industrial filtration, so Hiflux UK doesn't sell
       // it. Permanent redirects keep existing links and rankings off a 404.
