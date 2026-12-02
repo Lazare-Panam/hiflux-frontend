@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CelebrationOutlinedIcon from "@mui/icons-material/CelebrationOutlined";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import { BLUE, BLUE_DARK, CONTENT_MAX, LINE, SectionTitle, sectionFont } from "./ui";
 import { HeaPostCard } from "@/app/memberships/MembershipDetail";
 import { HEA_POST, MEMBERSHIPS } from "@/app/memberships/data";
@@ -102,7 +102,7 @@ export default function MembershipsBand() {
             </Box>
             <Box sx={{ mt: 3.5 }}>
               <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" sx={{ display: "inline-flex", alignItems: "center", gap: 1, px: 3, py: 1.35, borderRadius: "999px", bgcolor: "#27348B", color: "#fff", fontWeight: 700, textDecoration: "none", transition: "filter 0.2s ease, transform 0.2s ease", "&:hover": { filter: "brightness(1.08)", transform: "translateY(-1px)" } }}>
-                <OpenInNewIcon sx={{ fontSize: 18 }} />
+                <LinkedInIcon sx={{ fontSize: 20 }} />
                 View the post on LinkedIn
               </Box>
             </Box>

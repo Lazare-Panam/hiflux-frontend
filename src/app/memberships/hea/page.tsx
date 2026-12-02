@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import CelebrationOutlinedIcon from "@mui/icons-material/CelebrationOutlined";
 import { BLUE, sectionFont } from "@/app/Landing/ui";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
@@ -90,7 +90,7 @@ export default function HeaPage() {
             </Typography>
             <Box sx={{ mt: 3 }}>
               <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" sx={pillSx(NAVY)}>
-                <OpenInNewIcon sx={{ fontSize: 18 }} />
+                <LinkedInIcon sx={{ fontSize: 20 }} />
                 View the post on LinkedIn
               </Box>
             </Box>

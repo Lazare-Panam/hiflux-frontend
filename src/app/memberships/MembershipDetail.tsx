@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
 import LocalGasStationOutlinedIcon from "@mui/icons-material/LocalGasStationOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
@@ -135,6 +136,9 @@ export function HeaPostCard({ shadow = "0 30px 70px rgba(39,52,139,0.22), 0 6px 
         <Box>
           <Typography sx={{ fontWeight: 700, fontSize: "0.98rem", lineHeight: 1.25 }}>Hydrogen Energy Association</Typography>
           <Typography sx={{ fontSize: "0.8rem", color: "text.secondary" }}>Posted on LinkedIn</Typography>
+        </Box>
+        <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" aria-label="Open the post on LinkedIn" sx={{ ml: "auto", alignSelf: "flex-start", display: "flex", color: "#0A66C2", transition: "transform 0.2s ease", "&:hover": { transform: "scale(1.08)" } }}>
+          <LinkedInIcon sx={{ fontSize: 34 }} />
         </Box>
       </Box>
       <Box sx={{ px: 2, py: 1.5 }}>
