@@ -42,11 +42,11 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <WhyHiflux />
+      <HydrogenBand />
       <ServiceIcons />
       <CategoryGrid />
       <FeaturedProducts />
-      <HydrogenBand />
+      <WhyHiflux />
       <IndustriesSection />
       <TechnicalService />
       <MoreFromRange />

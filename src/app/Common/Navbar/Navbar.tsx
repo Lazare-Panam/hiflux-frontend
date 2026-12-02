@@ -236,27 +236,32 @@ const Navbar: React.FC = () => {
 
             {/* Membership badges (desktop), beside the logo */}
             <Box sx={{ order: { lg: 2 }, display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 1.5 }}>
-              <Box
-                component="a"
-                href="https://ukhea.co.uk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Hydrogen Energy Association"
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  bgcolor: "#fff",
-                  borderRadius: "3px",
-                  p: 0.5,
-                }}
-              >
-                <Image
-                  src="/hea-logo.png"
-                  alt="Hydrogen Energy Association"
-                  width={40}
-                  height={40}
-                  style={{ objectFit: "contain", height: 40, width: "auto" }}
-                />
+              {/* One white chip: HEA (named underneath) | Hydrogen Scotland */}
+              <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1.25 }}>
+                <Box
+                  component="a"
+                  href="https://ukhea.co.uk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Hydrogen Energy Association member"
+                  sx={{ display: "inline-flex", flexDirection: "column", alignItems: "center", textDecoration: "none" }}
+                >
+                  <Image src="https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png" alt="Hydrogen Energy Association" width={32} height={32} style={{ objectFit: "contain", height: 32, width: "auto" }} />
+                  <Box component="span" sx={{ fontFamily: HEADING_FONT, fontSize: "0.62rem", fontWeight: 800, letterSpacing: "0.08em", color: overHero ? "#fff" : "#1f2a37", lineHeight: 1, mt: 0.25, transition: "color 0.15s ease" }}>
+                    HEA
+                  </Box>
+                </Box>
+                <Box aria-hidden sx={{ width: "1px", alignSelf: "stretch", bgcolor: overHero ? "rgba(255,255,255,0.35)" : "rgba(15,40,70,0.15)" }} />
+                <Box
+                  component="a"
+                  href="https://www.hydrogenscotland.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Hydrogen Scotland member 2026-2027"
+                  sx={{ display: "inline-flex", alignItems: "center", [`@media (max-width: ${COMPACT_BELOW}px)`]: { display: "none" } }}
+                >
+                  <Image src="https://pblol2.blob.core.windows.net/hiflux/logos/hydrogen-scotland-logo.png" alt="Hydrogen Scotland member" width={80} height={42} style={{ objectFit: "contain", height: 42, width: "auto", filter: overHero ? "brightness(0) invert(1)" : "none", transition: "filter 0.15s ease" }} />
+                </Box>
               </Box>
             </Box>
 
@@ -288,33 +293,11 @@ const Navbar: React.FC = () => {
               {NAV_RIGHT_GROUP.map(renderNavLink)}
             </Box>
 
-            {/* Hydrogen Scotland membership (desktop), on the right before the cart */}
-            <Box sx={{ order: { lg: 5 }, ml: { lg: "auto" }, display: { xs: "none", lg: "flex" }, alignItems: "center" }}>
-              <Box
-                component="a"
-                href="https://www.hydrogenscotland.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Hydrogen Scotland Member 2026-2027"
-                sx={{
-                  display: "inline-flex",
-                  [`@media (max-width: ${COMPACT_BELOW}px)`]: { display: "none" },
-                }}
-              >
-                <Image
-                  src="/hydrogen-scotland.png"
-                  alt="Hiflux — Hydrogen Scotland Member 2026-2027"
-                  width={96}
-                  height={48}
-                  style={{ objectFit: "contain", height: 48, width: "auto" }}
-                />
-              </Box>
-            </Box>
-
             {/* Far right: cart + Shop + Request a quote (desktop) */}
             <Box
               sx={{
                 order: { lg: 6 },
+                ml: { lg: "auto" },
                 display: { xs: "none", lg: "flex" },
                 alignItems: "center",
                 gap: 2,
@@ -573,7 +556,7 @@ const Navbar: React.FC = () => {
             sx={{ display: "inline-flex", alignItems: "center" }}
           >
             <Image
-              src="/hea-logo.png"
+              src="https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png"
               alt="HEA"
               width={36}
               height={36}

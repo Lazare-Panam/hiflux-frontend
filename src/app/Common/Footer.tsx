@@ -246,7 +246,7 @@ export default function Footer() {
             sx={{ display: "inline-flex", alignItems: "center", mt: 3, textDecoration: "none" }}
           >
             <Image
-              src="/hea-logo.png"
+              src="https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png"
               alt="HEA"
               width={38}
               height={38}

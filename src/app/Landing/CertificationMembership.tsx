@@ -62,7 +62,7 @@ export default function CertificationMembership() {
           </Box>
           {/* Membership badge */}
           <Box sx={{ position: "absolute", top: 16, left: 16, display: "flex", alignItems: "center", gap: 1, bgcolor: "#fff", borderRadius: RADIUS, pl: 0.75, pr: 1.5, py: 0.6, boxShadow: "0 4px 14px rgba(15,40,70,0.12)" }}>
-            <Image src="/hea-logo.png" alt="" width={26} height={26} style={{ objectFit: "contain" }} />
+            <Image src="https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png" alt="" width={26} height={26} style={{ objectFit: "contain" }} />
             <Typography sx={{ fontWeight: 700, fontSize: "0.85rem", color: "text.primary", lineHeight: 1.2 }}>HEA Member 2026–27</Typography>
           </Box>
           {/* Open hint */}
