@@ -7,7 +7,7 @@ import LocalGasStationOutlinedIcon from "@mui/icons-material/LocalGasStationOutl
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import { BLUE, LINE } from "@/app/Landing/ui";
-import { MEMBERSHIPS, type Membership } from "./data";
+import { HEA_POST, HEA_WELCOME_IMG, LOGOS, MEMBERSHIPS, type Membership } from "./data";
 
 // Shared building blocks for the two membership pages.
 
@@ -119,6 +119,34 @@ export function OtherMembership({ m, accent = BLUE }: { m: Membership; accent?: 
           <Link href="/products" style={{ textDecoration: "none" }}><Box component="span" sx={pillSx(accent)}>View products</Box></Link>
           <Link href="/contact" style={{ textDecoration: "none" }}><Box component="span" sx={{ ...pillSx("#fff", accent), border: `2px solid ${accent}` }}>Request a quote</Box></Link>
         </Box>
+      </Box>
+    </Box>
+  );
+}
+
+/** The HEA's LinkedIn welcome post, drawn as a post card (used on the HEA page and the homepage). */
+export function HeaPostCard({ shadow = "0 30px 70px rgba(39,52,139,0.22), 0 6px 18px rgba(0,0,0,0.06)" }: { shadow?: string }) {
+  return (
+    <Box component="article" sx={{ bgcolor: "#fff", borderRadius: "14px", border: "1px solid #E0DFDC", boxShadow: shadow, overflow: "hidden", width: "100%", transition: "transform 0.3s ease", "&:hover": { transform: "translateY(-4px)" } }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, px: 2, pt: 2 }}>
+        <Box sx={{ width: 48, height: 48, borderRadius: "6px", border: "1px solid #E0DFDC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <Image src={`${LOGOS}/hea-logo.png`} alt="" width={36} height={36} style={{ height: 36, width: "auto" }} />
+        </Box>
+        <Box>
+          <Typography sx={{ fontWeight: 700, fontSize: "0.98rem", lineHeight: 1.25 }}>Hydrogen Energy Association</Typography>
+          <Typography sx={{ fontSize: "0.8rem", color: "text.secondary" }}>Posted on LinkedIn</Typography>
+        </Box>
+      </Box>
+      <Box sx={{ px: 2, py: 1.5 }}>
+        <Typography sx={{ fontSize: "0.95rem", lineHeight: 1.6 }}>
+          👋 Welcome to <Box component="span" sx={{ color: BLUE, fontWeight: 600 }}>Hiflux UK</Box>!
+        </Typography>
+        <Typography className="no-caps" sx={{ mt: 0.75, fontSize: "0.9rem", color: BLUE, fontWeight: 600, textTransform: "none !important" }}>
+          #Hydrogen #HydrogenEnergy #HEAMembers
+        </Typography>
+      </Box>
+      <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" aria-label="Open the HEA welcome post on LinkedIn" sx={{ display: "block", position: "relative", aspectRatio: "1102 / 1108", borderTop: "1px solid #E0DFDC" }}>
+        <Image src={HEA_WELCOME_IMG} alt="HEA graphic: Welcoming our newest member of HEA, Hiflux UK, with a quote from Hiflux UK" fill quality={90} sizes="(max-width: 600px) 100vw, 520px" style={{ objectFit: "cover" }} />
       </Box>
     </Box>
   );

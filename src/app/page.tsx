@@ -12,6 +12,7 @@ import HydrogenBand from "./Landing/HydrogenBand";
 import TubingAccessories from "./Landing/TubingAccessories";
 import HomeFaq from "./Landing/HomeFaq";
 import MoreFromRange from "./Landing/MoreFromRange";
+import MembershipsBand from "./Landing/MembershipsBand";
 
 const TITLE = "High-Pressure Valves & Fittings to 150,000 psi | Hiflux UK";
 const DESCRIPTION =
@@ -45,6 +46,7 @@ export default function Home() {
       <HydrogenBand />
       <ServiceIcons />
       <CategoryGrid />
+      <MembershipsBand />
       <FeaturedProducts />
       <WhyHiflux />
       <IndustriesSection />

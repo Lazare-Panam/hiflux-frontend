@@ -16,7 +16,6 @@ const CREDITS: { what: string; author: string; licence: string; url: string }[] 
   { what: "High-pressure hydrogen tank", author: "Mariordo (Mario Roberto Durán Ortiz)", licence: "CC BY-SA 4.0", url: `${W}Toyota_Mirai_high-pressure_hydrogen_tank_SAO_2016_9036.jpg` },
   { what: "Precision calipers", author: "Gerardolagunes", licence: "CC BY-SA 4.0", url: `${W}Caliper_machinist_tool.jpg` },
   { what: "Hydrogen refuelling station, Ariake", author: "Syced", licence: "CC0", url: `${W}Hydrogen_recharging_station,_by_Iwatani_in_Ariake.jpg` },
-  { what: "Coordinate measuring machine", author: "Turbonut", licence: "CC BY-SA 4.0", url: `${W}Example_of_a_Cylindrical_Coordinate_Measuring_Machine.jpg` },
   { what: "Machine shop", author: "NOIRLab/NSF/AURA/T. Slovinský", licence: "CC BY 4.0", url: `${W}NOIRLab_HQ_Machine_Shop_(6V6A0724-CC).jpg` },
   { what: "Laboratory gas cylinder", author: "Hey Paul from Sacramento, CA, USA", licence: "CC BY 2.0", url: `${W}Gas_Chromatography_Laboratory_-_(1).jpg` },
   { what: "Engineer at a milling machine", author: "Shadychiri", licence: "CC BY-SA 4.0", url: `${W}Lathe_machinist.jpg` },

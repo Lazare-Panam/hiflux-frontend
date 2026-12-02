@@ -5,8 +5,8 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import CelebrationOutlinedIcon from "@mui/icons-material/CelebrationOutlined";
 import { BLUE, sectionFont } from "@/app/Landing/ui";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
-import { AboutAndLinks, Benefits, OtherMembership, pillSx } from "../MembershipDetail";
-import { HEA_POST, HEA_WELCOME_IMG, LOGOS, bySlug } from "../data";
+import { AboutAndLinks, Benefits, HeaPostCard, OtherMembership, pillSx } from "../MembershipDetail";
+import { HEA_POST, bySlug } from "../data";
 
 const TITLE = "Hydrogen Energy Association member | Hiflux UK";
 const DESCRIPTION = "Hiflux UK is a member of the UK Hydrogen Energy Association (HEA) for 2026–27. See our HEA member listing, certificate and welcome announcement.";
@@ -95,27 +95,8 @@ export default function HeaPage() {
               </Box>
             </Box>
           </Box>
-          <Box component="article" sx={{ bgcolor: "#fff", borderRadius: "14px", border: "1px solid #E0DFDC", boxShadow: "0 30px 70px rgba(39,52,139,0.22), 0 6px 18px rgba(0,0,0,0.06)", overflow: "hidden", maxWidth: 540, justifySelf: { md: "end" }, width: "100%", transition: "transform 0.3s ease", "&:hover": { transform: "translateY(-4px)" } }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, px: 2, pt: 2 }}>
-              <Box sx={{ width: 48, height: 48, borderRadius: "6px", border: "1px solid #E0DFDC", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                <Image src={`${LOGOS}/hea-logo.png`} alt="" width={36} height={36} style={{ height: 36, width: "auto" }} />
-              </Box>
-              <Box>
-                <Typography sx={{ fontWeight: 700, fontSize: "0.98rem", lineHeight: 1.25 }}>Hydrogen Energy Association</Typography>
-                <Typography sx={{ fontSize: "0.8rem", color: "text.secondary" }}>Posted on LinkedIn</Typography>
-              </Box>
-            </Box>
-            <Box sx={{ px: 2, py: 1.5 }}>
-              <Typography sx={{ fontSize: "0.95rem", lineHeight: 1.6 }}>
-                👋 Welcome to <Box component="span" sx={{ color: BLUE, fontWeight: 600 }}>Hiflux UK</Box>!
-              </Typography>
-              <Typography className="no-caps" sx={{ mt: 0.75, fontSize: "0.9rem", color: BLUE, fontWeight: 600, textTransform: "none !important" }}>
-                #Hydrogen #HydrogenEnergy #HEAMembers
-              </Typography>
-            </Box>
-            <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" sx={{ display: "block", position: "relative", aspectRatio: "1102 / 1108", borderTop: "1px solid #E0DFDC" }}>
-              <Image src={HEA_WELCOME_IMG} alt="HEA graphic: Welcoming our newest member of HEA, Hiflux UK, with a quote from Hiflux UK" fill quality={90} sizes="(max-width: 600px) 100vw, 520px" style={{ objectFit: "cover" }} />
-            </Box>
+          <Box sx={{ justifySelf: { md: "end" }, width: "100%", maxWidth: 540 }}>
+            <HeaPostCard />
           </Box>
         </Box>
       </Box>

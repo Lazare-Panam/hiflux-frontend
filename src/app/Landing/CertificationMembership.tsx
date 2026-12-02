@@ -10,13 +10,14 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import { BLUE, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, sectionFont, whiteButtonSx } from "./ui";
 
-// "Certified, documented, traceable" (Schwer's three-panel technical service
-// row): HEA certificate image | blue certification panel | two light panels
-// for the HEA membership and the catalogue. Claims match /certifications:
+// "Certified, documented, traceable": blue certification panel | two light
+// panels for the HEA membership and the catalogue. (The HEA certificate image
+// now sits on the homepage memberships cards.) Claims match /certifications:
 // PED covers only the DN32 needle valve and the ATEX documents are technical
 // file receipts, so neither is claimed for the whole range.
 // Rendered from the original PDF at high resolution (sharp at any size).
-const HEA_CERT = "https://pblol2.blob.core.windows.net/hiflux/Homepage/hea-certificate.webp";
+// HIFLUX hydrogen refuelling needle valve with its KGS / KS certification mark.
+const KS_PHOTO = "https://pblol2.blob.core.windows.net/hiflux/Needle-valve/needle-valve-h2-refuelling-ks.jpg";
 const HEA_PDF = "https://pblol2.blob.core.windows.net/hiflux/catalogs/Hiflux_HEA.pdf";
 const CATALOG_PDF = "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf";
 
@@ -34,46 +35,12 @@ export default function CertificationMembership() {
           mx: "auto",
           px: { xs: 2, md: 4 },
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr 1fr" },
+          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
         }}
       >
-        {/* HEA certificate */}
-        <Box
-          component="a"
-          href={HEA_PDF}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open the HEA membership certificate"
-          sx={{
-            position: "relative",
-            minHeight: { xs: 320, md: "auto" },
-            // Matches the light-blue backdrop baked into the certificate image,
-            // so the framed certificate sits seamlessly in the panel.
-            background: "linear-gradient(180deg, #EEF6FB 0%, #E6F0F8 100%)",
-            borderRadius: { xs: `${RADIUS} ${RADIUS} 0 0`, md: `${RADIUS} 0 0 ${RADIUS}` },
-            overflow: "hidden",
-
-            "&:hover .open": { bgcolor: BLUE, color: "#fff" },
-          }}
-        >
-          {/* Certificate in a drawn frame */}
-          <Box sx={{ position: "absolute", left: "7%", right: "7%", top: "50%", transform: "translateY(-46%)", aspectRatio: "16 / 9", bgcolor: "#fff", border: "8px solid #1f2328", borderRadius: "4px", boxShadow: "0 18px 40px rgba(15,40,70,0.28), 0 2px 6px rgba(15,40,70,0.2)" }}>
-            <Image src={HEA_CERT} alt="Hiflux UK Hydrogen Energy Association membership certificate 2026–2027" fill sizes="(max-width: 900px) 90vw, 30vw" quality={90} style={{ objectFit: "contain" }} />
-          </Box>
-          {/* Membership badge */}
-          <Box sx={{ position: "absolute", top: 16, left: 16, display: "flex", alignItems: "center", gap: 1, bgcolor: "#fff", borderRadius: RADIUS, pl: 0.75, pr: 1.5, py: 0.6, boxShadow: "0 4px 14px rgba(15,40,70,0.12)" }}>
-            <Image src="https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png" alt="" width={26} height={26} style={{ objectFit: "contain" }} />
-            <Typography sx={{ fontWeight: 700, fontSize: "0.85rem", color: "text.primary", lineHeight: 1.2 }}>HEA Member 2026–27</Typography>
-          </Box>
-          {/* Open hint */}
-          <Box className="open" sx={{ position: "absolute", bottom: 16, right: 16, display: "flex", alignItems: "center", gap: 0.75, bgcolor: "rgba(255,255,255,0.92)", color: "text.primary", borderRadius: RADIUS, px: 1.5, py: 0.6, fontSize: "0.85rem", fontWeight: 600, transition: "background-color 0.2s ease, color 0.2s ease" }}>
-            <OpenInNewIcon sx={{ fontSize: 15 }} />
-            View certificate
-          </Box>
-        </Box>
-
         {/* Certification */}
-        <Box sx={{ bgcolor: BLUE, color: "#fff", px: { xs: 3, md: 4.5 }, py: { xs: 4, md: 5 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <Box sx={{ bgcolor: BLUE, color: "#fff", borderRadius: { xs: `${RADIUS} ${RADIUS} 0 0`, md: `${RADIUS} 0 0 ${RADIUS}` }, px: { xs: 3, md: 4.5 }, py: { xs: 4, md: 5 }, display: "flex", alignItems: "center", gap: { xs: 3, md: 4 } }}>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography component="h3" sx={{ ...panelTitleSx, fontSize: { xs: "1.6rem", md: "1.9rem" } }}>
             ISO certified manufacturer
           </Typography>
@@ -82,13 +49,18 @@ export default function CertificationMembership() {
           </Typography>
           <Typography sx={{ ...panelTextSx, color: "rgba(255,255,255,0.92)" }}>
             In October 2023 the Korea Gas Safety Corporation (KGS) awarded KS certification for manual valves for hydrogen
-            refuelling stations, to KS B ISO 19880-3.
+            refuelling stations, to <Box component="span" sx={{ whiteSpace: "nowrap" }}>KS B ISO 19880-3</Box>.
           </Typography>
           <Box sx={{ mt: 3 }}>
             <Box component={Link} href="/certifications" sx={whiteButtonSx}>
               <ArrowForwardIcon sx={{ fontSize: 18 }} />
               Download certificates
             </Box>
+          </Box>
+          </Box>
+          {/* KS-certified hydrogen needle valve (HIFLUX photo) */}
+          <Box sx={{ display: { xs: "none", sm: "block" }, position: "relative", flexShrink: 0, width: { sm: 190, lg: 250 }, aspectRatio: "1 / 1", bgcolor: "#fff", borderRadius: "10px", boxShadow: "0 18px 40px rgba(0,30,70,0.3)", overflow: "hidden" }}>
+            <Image src={KS_PHOTO} alt="HIFLUX hydrogen refuelling needle valve with the KGS KS certification mark, KGS-23-0003" fill sizes="250px" quality={90} style={{ objectFit: "contain", padding: 6 }} />
           </Box>
         </Box>
 

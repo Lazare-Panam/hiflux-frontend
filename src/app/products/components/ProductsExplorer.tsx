@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
@@ -36,7 +36,54 @@ const SPAN = (i: number) => (i === 0 ? { lg: "span 2 / span 2" } : {});
  * the Schwer-inspired look.
  */
 export default function ProductsExplorer({ categories }: { categories: ExplorerCategory[] }) {
-  const [psi, setPsi] = useState<number | null>(null);
+  const [psi, setPsiState] = useState<number | null>(null);
+  const mosaic = useRef<HTMLDivElement>(null);
+  // Picking a pressure also brings the matching categories into view.
+  const setPsi = (v: number | null) => {
+    setPsiState(v);
+    if (v === null) return;
+    // Our own eased scroll (starts at once, ~0.6 s): the target is re-measured
+    // every frame, so the page never stops short or jumps at the end.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const target = () => {
+      const el = mosaic.current;
+      const bar = document.querySelector(".MuiAppBar-root")?.getBoundingClientRect().height ?? 0;
+      return el ? el.getBoundingClientRect().top + window.scrollY - bar : window.scrollY;
+    };
+    const from = window.scrollY;
+    // The glide itself always runs (trackpad momentum from reaching the panel
+    // would otherwise cancel it); only the short correction after landing
+    // gives way if the visitor scrolls themselves.
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    let t0 = -1;
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now: number) => {
+      if (t0 < 0) t0 = now;
+      const p = reduce ? 1 : Math.min(1, (now - t0) / 600);
+      window.scrollTo({ top: from + (target() - from) * ease(p), behavior: "instant" as ScrollBehavior });
+      if (p < 1) requestAnimationFrame(step);
+      else settle(now);
+    };
+    // If anything above shifts just after landing (late fonts or images), stay on the grid.
+    const done = () => {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+    };
+    const settle = (start: number) => {
+      window.addEventListener("wheel", cancel, { once: true, passive: true });
+      window.addEventListener("touchstart", cancel, { once: true, passive: true });
+      const fix = (now: number) => {
+        if (cancelled) return done();
+        const d = target() - window.scrollY;
+        if (Math.abs(d) > 2) window.scrollTo({ top: target(), behavior: "instant" as ScrollBehavior });
+        if (now - start < 600) requestAnimationFrame(fix);
+        else done();
+      };
+      requestAnimationFrame(fix);
+    };
+    requestAnimationFrame(step);
+  };
   const matches = (c: ExplorerCategory) => psi === null || c.maxPsi >= psi;
   const count = categories.filter(matches).length;
   const pos = psi === null ? 100 : (STOPS.indexOf(psi) / (STOPS.length - 1)) * 100;
@@ -130,7 +177,25 @@ export default function ProductsExplorer({ categories }: { categories: ExplorerC
       </Box>
 
       {/* Mosaic */}
-      <Box sx={{ bgcolor: GREY_BG, px: { xs: 2, md: 4 }, py: { xs: 4, md: 6 } }}>
+      <Box ref={mosaic} sx={{ bgcolor: GREY_BG, px: { xs: 2, md: 4 }, py: { xs: 4, md: 6 } }}>
+        {psi !== null && (
+          <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", mb: { xs: 2, md: 2.5 }, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 1.5, bgcolor: "#fff", borderRadius: RADIUS, borderLeft: `4px solid ${BLUE}`, px: 2.5, py: 1.5, boxShadow: "0 6px 18px rgba(0,30,70,0.06)" }}>
+            <Typography sx={{ fontSize: "1rem" }}>
+              <Box component="strong" sx={{ color: BLUE }}>{count}</Box> {count === 1 ? "category is" : "categories are"} rated to{" "}
+              <Box component="strong">{fmt(psi)}</Box> <Box component="span" className="no-caps" sx={{ textTransform: "none !important" }}>psi ({bar(psi)} bar)</Box> or more.
+            </Typography>
+            <Box sx={{ display: "flex", gap: 1 }}>
+              {STOPS.map((s) => (
+                <Box key={s} component="button" type="button" onClick={() => setPsiState(s)} sx={{ fontFamily: "inherit", cursor: "pointer", px: 1.25, py: 0.5, borderRadius: "999px", fontSize: "0.82rem", fontWeight: 700, border: `1px solid ${s === psi ? BLUE : LINE}`, bgcolor: s === psi ? BLUE : "#fff", color: s === psi ? "#fff" : "text.primary" }}>
+                  {fmt(s)}
+                </Box>
+              ))}
+              <Box component="button" type="button" onClick={() => setPsiState(null)} sx={{ fontFamily: "inherit", cursor: "pointer", px: 1.25, py: 0.5, borderRadius: "999px", fontSize: "0.82rem", fontWeight: 700, border: 0, bgcolor: "transparent", color: BLUE, textDecoration: "underline" }}>
+                Show all
+              </Box>
+            </Box>
+          </Box>
+        )}
         <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" }, gridAutoFlow: "dense", gap: { xs: 2, md: 2.5 } }}>
           {categories.map((c, i) => {
             const on = matches(c);
