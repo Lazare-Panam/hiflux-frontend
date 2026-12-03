@@ -85,15 +85,16 @@ const ITEMS: { label: string; href: string; parts: Part[] }[] = [
 
 export default function ServiceIcons() {
   return (
-    <Box component="section" aria-label="Our services" sx={{ ...sectionFont, bgcolor: "#fff", pt: { xs: 5, md: 8 }, pb: { xs: 8, md: 12 } }}>
+    <Box component="section" aria-label="Our services" sx={{ ...sectionFont, bgcolor: "#fff", pt: { xs: 4, md: 8 }, pb: { xs: 5, md: 12 } }}>
       <Box
         sx={{
           maxWidth: CONTENT_MAX,
           mx: "auto",
           px: { xs: 2, md: 4 },
           display: "grid",
-          gridTemplateColumns: { xs: "1fr 1fr", sm: "repeat(3, 1fr)", lg: "repeat(6, 1fr)" },
-          rowGap: { xs: 5, md: 6 },
+          gridTemplateColumns: { xs: "repeat(3, 1fr)", lg: "repeat(6, 1fr)" },
+          columnGap: { xs: 1, md: 0 },
+          rowGap: { xs: 3.5, md: 6 },
         }}
       >
         {ITEMS.map(({ label, href, parts }) => (
@@ -105,31 +106,35 @@ export default function ServiceIcons() {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 3,
+              gap: { xs: 1.25, md: 3 },
               textDecoration: "none",
               color: "text.primary",
-              "&:hover .ic": { transform: "translateY(-4px)" },
+              "&:hover .icw": { transform: "translateY(-4px)" },
               "&:hover .label": { color: "primary.main" },
             }}
           >
-            <Box className="ic" aria-hidden sx={{ position: "relative", width: W, height: H, transform: { xs: "scale(0.78)", md: "none" }, transition: "transform 0.25s ease" }}>
+            {/* Phones: half-size icon in a half-size box, three across */}
+            <Box className="icw" aria-hidden sx={{ width: { xs: W * 0.5, md: W }, height: { xs: H * 0.5, md: H }, transition: "transform 0.25s ease" }}>
+            <Box sx={{ position: "relative", width: W, height: H, transform: { xs: "scale(0.5)", md: "none" }, transformOrigin: "top left" }}>
               {parts.map((p, i) => (
                 <Box key={i} sx={{ position: "absolute", left: p.x, top: p.y, lineHeight: 0 }}>
                   {p.node}
                 </Box>
               ))}
             </Box>
+            </Box>
             <Typography
               className="label"
               sx={{
                 alignSelf: "stretch",
-                fontSize: "0.98rem",
-                fontWeight: 400,
+                fontSize: { xs: "0.84rem", md: "0.98rem" },
+                fontWeight: { xs: 500, md: 400 },
                 lineHeight: 1.3,
-                pl: 2,
+                textAlign: { xs: "center", md: "left" },
+                pl: { xs: 0, md: 2 },
                 ml: { lg: 2 },
-                borderLeft: `1px solid ${LINE}`,
-                py: 0.75,
+                borderLeft: { xs: "none", md: `1px solid ${LINE}` },
+                py: { xs: 0, md: 0.75 },
                 transition: "color 0.2s ease",
               }}
             >

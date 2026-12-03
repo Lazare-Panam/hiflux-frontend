@@ -26,10 +26,13 @@ function CategoryTabs() {
         width: '100%',
         maxWidth: 1600,
         mx: 'auto',
-        mt: { xs: 2, md: 5 },
+        mt: { xs: 0, md: 5 },
         px: { xs: 2, md: 3 },
-        display: 'grid',
-        // Phones: tidy 2-column grid; tablets 4; desktop all in one row.
+        // Phones: rounded chips that wrap; tablets a 4-column grid; desktop one row.
+        display: { xs: 'flex', sm: 'grid' },
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        gap: { xs: 1, sm: 0 },
         gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)', md: `repeat(${CATEGORIES.length}, 1fr)` },
         columnGap: { xs: 1.5, md: 2 },
         rowGap: { xs: 0.25, md: 2 },
@@ -47,21 +50,23 @@ function CategoryTabs() {
             alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
-            minHeight: { xs: 40, md: 86 },
-            px: 1.5,
-            pt: { xs: 0.5, md: 1.5 },
-            pb: { xs: 0.75, md: 1.75 },
+            minHeight: { xs: 38, sm: 40, md: 86 },
+            px: { xs: 1.75, sm: 1.5 },
+            pt: { xs: 0, sm: 0.5, md: 1.5 },
+            pb: { xs: 0, sm: 0.75, md: 1.75 },
             textDecoration: 'none',
             fontFamily: HEADING_FONT,
             fontWeight: 600,
-            fontSize: { xs: '0.85rem', md: '0.95rem', xl: '1.02rem' },
+            fontSize: { xs: '0.82rem', sm: '0.85rem', md: '0.95rem', xl: '1.02rem' },
             lineHeight: 1.2,
             letterSpacing: '0.01em',
             color: 'rgba(255,255,255,0.9)',
             textShadow: '0 1px 8px rgba(0,0,0,0.45)',
             // Saturated Hiflux blue so the lines read as blue on the dark film.
-            borderBottom: { xs: `2px solid ${TAB_LINE}`, md: `4px solid ${TAB_LINE}` },
-            borderRadius: '4px 4px 0 0',
+            bgcolor: { xs: 'rgba(255,255,255,0.1)', sm: 'transparent' },
+            border: { xs: '1px solid rgba(255,255,255,0.45)', sm: 'none' },
+            borderBottom: { xs: '1px solid rgba(255,255,255,0.45)', sm: `2px solid ${TAB_LINE}`, md: `4px solid ${TAB_LINE}` },
+            borderRadius: { xs: '999px', sm: '4px 4px 0 0' },
             transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
             '&:hover, &:focus-visible': {
               outline: 'none',
@@ -105,7 +110,8 @@ export default function Hero() {
           // Pulled up behind the clear, sticky header so the film runs under it.
           mt: `-${HEADER_HEIGHT}px`,
           pt: `${HEADER_HEIGHT}px`,
-          minHeight: { md: 'max(820px, calc(100vh - 36px))' },
+          // Phones: a full screen of film too, like the desktop hero.
+          minHeight: { xs: 'max(640px, calc(100svh - 36px))', md: 'max(820px, calc(100vh - 36px))' },
           pb: { xs: 2.5, md: 5 },
         }}
       >
@@ -127,13 +133,9 @@ export default function Hero() {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              // Keep the lower part (valve) in view under the headline.
-              objectPosition: 'center 70%',
-              // Phones: the wide film can't fill a tall screen without heavy
-              // zoom, so here it is a soft, blurred backdrop; the sharp film
-              // is shown at its true shape in the middle (see below).
-              filter: { xs: 'blur(14px) brightness(0.6)', md: 'none' },
-              transform: { xs: 'scale(1.15)', md: 'none' },
+              // Keep the lower part (valve) in view under the headline; on
+              // phones, centre on the person refuelling.
+              objectPosition: { xs: '56% center', md: 'center 70%' },
             }}
           />
           <Box
@@ -143,7 +145,7 @@ export default function Hero() {
               inset: 0,
               // Light shade only where text sits (top) and behind the tabs (bottom).
               background: {
-                xs: 'linear-gradient(180deg, rgba(4,20,31,0.5) 0%, rgba(4,20,31,0.3) 40%, rgba(4,20,31,0.1) 60%, rgba(4,20,31,0.6) 100%)',
+                xs: 'linear-gradient(180deg, rgba(4,20,31,0.62) 0%, rgba(4,20,31,0.38) 36%, rgba(4,20,31,0.05) 55%, rgba(4,20,31,0.15) 68%, rgba(4,20,31,0.7) 100%)',
                 md: [
                   // Soft dark glow behind the headline block only.
                   'radial-gradient(ellipse 48% 26% at 50% 24%, rgba(4,20,31,0.55) 0%, rgba(4,20,31,0) 100%)',
@@ -203,12 +205,7 @@ export default function Hero() {
         </Box>
 
         {/* Spacer: the valve shows between the text and the buttons */}
-        <Box sx={{ flex: 1, minHeight: { xs: 0, md: 280 } }} />
-        {/* Phones only: the film at its true 16:9 shape */}
-        <Box sx={{ display: { xs: 'block', md: 'none' }, position: 'relative', zIndex: 1, mx: 2, my: 3, borderRadius: '3px', overflow: 'hidden', boxShadow: '0 12px 30px rgba(0,0,0,0.45)' }}>
-          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-hydrogen-refuelling.mp4" sx={{ display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }} />
-        </Box>
-
+        <Box sx={{ flex: 1, minHeight: { xs: 160, md: 280 } }} />
         <Stack
           direction="row"
           spacing={{ xs: 1.25, md: 2 }}
@@ -247,7 +244,7 @@ export default function Hero() {
           </Button>
         </Stack>
 
-        <Box sx={{ position: 'relative', zIndex: 1 }}>
+        <Box sx={{ position: 'relative', zIndex: 1, mt: { xs: 2.5, md: 0 } }}>
           <CategoryTabs />
         </Box>
       </Box>

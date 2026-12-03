@@ -47,28 +47,30 @@ function ScotlandMemberCard({ logo }: { logo: string }) {
 
 export default function MembershipsBand() {
   return (
-    <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", py: { xs: 7, md: 10 } }}>
+    <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", py: { xs: 5, md: 10 } }}>
       <SectionTitle sub="Hiflux UK is a member of the UK Hydrogen Energy Association and Hydrogen Scotland for 2026–27.">Our memberships</SectionTitle>
 
-      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 2.5, md: 3 }, alignItems: "stretch" }}>
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, display: "grid", gridTemplateColumns: "1fr 1fr", gap: { xs: 1.5, md: 3 }, alignItems: "stretch" }}>
         {MEMBERSHIPS.map((m) => {
                   return (
             <Link key={m.slug} href={`/memberships/${m.slug}`} style={{ textDecoration: "none", color: "inherit", display: "flex" }}>
-              <Box sx={{ flex: 1, display: "flex", flexDirection: "column", bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: "14px", overflow: "hidden", boxShadow: "0 14px 36px rgba(15,40,70,0.08)", transition: "transform 0.3s ease, box-shadow 0.3s ease", "&:hover": { transform: "translateY(-4px)", boxShadow: "0 24px 50px rgba(15,40,70,0.14)" }, "&:hover .go": { transform: "translateX(4px)" } }}>
-                {/* Certificate panel: the panel itself is the frame */}
-                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#fff", border: "10px solid #1f2328", borderRadius: "14px 14px 0 0", overflow: "hidden", containerType: "size" }}>
+              <Box sx={{ flex: 1, display: "flex", flexDirection: "column", bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: { xs: "10px", md: "14px" }, overflow: "hidden", boxShadow: { xs: "0 6px 18px rgba(15,40,70,0.07)", md: "0 14px 36px rgba(15,40,70,0.08)" }, transition: "transform 0.3s ease, box-shadow 0.3s ease", "&:hover": { transform: "translateY(-4px)", boxShadow: "0 24px 50px rgba(15,40,70,0.14)" }, "&:hover .go": { transform: "translateX(4px)" } }}>
+                {/* Certificate panel: a light blue mat is the frame */}
+                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#fff", border: { xs: "5px solid #E3EDF7", md: "10px solid #E3EDF7" }, boxShadow: "inset 0 0 0 1px rgba(0,83,155,0.12)", borderRadius: { xs: "10px 10px 0 0", md: "14px 14px 0 0" }, overflow: "hidden", containerType: "size" }}>
                   {m.slug === "hea" ? (
-                    <Image src={HEA_CERT} alt="Hiflux UK Hydrogen Energy Association membership certificate 2026–2027" fill sizes="(max-width: 900px) 95vw, 48vw" quality={90} style={{ objectFit: "cover" }} />
+                    <Image src={HEA_CERT} alt="Hiflux UK Hydrogen Energy Association membership certificate 2026–2027" fill sizes="48vw" quality={90} style={{ objectFit: "cover" }} />
                   ) : (
                     <ScotlandMemberCard logo={m.logo} />
                   )}
                 </Box>
                 {/* Text */}
-                <Box sx={{ p: { xs: 2.5, md: 3 }, minHeight: { md: 190 }, display: "flex", flexDirection: "column" }}>
-                  <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.3rem", md: "1.45rem" }, lineHeight: 1.2, color: BLUE_DARK }}>{m.name}</Typography>
-                  <Typography sx={{ mt: 1, color: "text.secondary", fontSize: "1rem", lineHeight: 1.6 }}>{m.summary}</Typography>
-                  <Box sx={{ mt: "auto", pt: 2, display: "inline-flex", alignItems: "center", gap: 0.75, color: BLUE, fontWeight: 700, fontSize: "0.98rem" }}>
-                    View our membership
+                <Box sx={{ p: { xs: 1.5, md: 3 }, minHeight: { md: 190 }, display: "flex", flexDirection: "column" }}>
+                  <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "0.98rem", md: "1.45rem" }, lineHeight: 1.2, color: BLUE_DARK }}>{m.name}</Typography>
+                  {/* Phones: compact tiles, so the summary is left for the membership page */}
+                  <Typography sx={{ display: { xs: "none", md: "block" }, mt: 1, color: "text.secondary", fontSize: "1rem", lineHeight: 1.6 }}>{m.summary}</Typography>
+                  <Box sx={{ mt: "auto", pt: { xs: 1, md: 2 }, display: "inline-flex", alignItems: "center", gap: 0.75, color: BLUE, fontWeight: 700, fontSize: { xs: "0.85rem", md: "0.98rem" } }}>
+                    <Box component="span" sx={{ display: { xs: "none", md: "inline" } }}>View our membership</Box>
+                    <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>View</Box>
                     <ArrowForwardIcon className="go" sx={{ fontSize: 18, transition: "transform 0.2s ease" }} />
                   </Box>
                 </Box>
@@ -81,33 +83,34 @@ export default function MembershipsBand() {
 
       {/* Welcomed by the HEA: their LinkedIn post */}
       <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, mt: { xs: 4, md: 5 } }}>
-        <Box sx={{ position: "relative", overflow: "hidden", borderRadius: "14px", background: "linear-gradient(135deg, #E6F6F8 0%, #F2FAFC 45%, #EAF1FB 100%)", px: { xs: 2.5, md: 7 }, py: { xs: 4, md: 6 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 1fr" }, gap: { xs: 4, md: 7 }, alignItems: "center" }}>
+        <Box sx={{ position: "relative", overflow: "hidden", borderRadius: "14px", background: "linear-gradient(135deg, #E6F6F8 0%, #F2FAFC 45%, #EAF1FB 100%)", px: { xs: 2.25, md: 7 }, py: { xs: 3, md: 6 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 1fr" }, gap: { xs: 3, md: 7 }, alignItems: "center" }}>
           <Box aria-hidden sx={{ position: "absolute", width: 380, height: 380, borderRadius: "50%", right: -120, top: -140, background: "radial-gradient(circle, rgba(115,191,200,0.33) 0%, rgba(115,191,200,0) 70%)" }} />
           <Box aria-hidden sx={{ position: "absolute", width: 320, height: 320, borderRadius: "50%", left: -120, bottom: -150, background: "radial-gradient(circle, rgba(124,179,66,0.22) 0%, rgba(124,179,66,0) 70%)" }} />
           <Box sx={{ position: "relative" }}>
-            <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1, bgcolor: "#27348B", color: "#fff", fontWeight: 700, fontSize: "0.85rem", px: 1.75, py: 0.6, borderRadius: "999px", mb: 2 }}>
+            <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1, bgcolor: "#27348B", color: "#fff", fontWeight: 700, fontSize: { xs: "0.78rem", md: "0.85rem" }, px: 1.75, py: 0.6, borderRadius: "999px", mb: { xs: 1.5, md: 2 } }}>
               <CelebrationOutlinedIcon sx={{ fontSize: 18 }} />
               Newest HEA member
             </Box>
-            <Typography component="h3" sx={{ fontWeight: 800, fontSize: { xs: "2rem", md: "2.8rem" }, lineHeight: 1.08, color: "#27348B" }}>Welcomed by the HEA</Typography>
-            <Typography sx={{ mt: 2.5, color: "text.primary", opacity: 0.85, fontSize: { xs: "1.02rem", md: "1.15rem" }, lineHeight: 1.75, maxWidth: 620 }}>
+            <Typography component="h3" sx={{ fontWeight: 800, fontSize: { xs: "1.6rem", md: "2.8rem" }, lineHeight: 1.08, color: "#27348B" }}>Welcomed by the HEA</Typography>
+            <Typography sx={{ mt: { xs: 1.25, md: 2.5 }, color: "text.primary", opacity: 0.85, fontSize: { xs: "0.95rem", md: "1.15rem" }, lineHeight: { xs: 1.6, md: 1.75 }, maxWidth: 620 }}>
               The Hydrogen Energy Association announced Hiflux UK as its newest member on LinkedIn, highlighting our high-pressure
               valves, fittings and tubing for hydrogen refuelling stations, research facilities and test environments.
             </Typography>
-            <Box component="blockquote" sx={{ m: 0, mt: 3, pl: 2.5, borderLeft: "4px solid #73BFC8", maxWidth: 620 }}>
+            {/* Phones: the quote is already in the post image, so it is shown on desktop only */}
+            <Box component="blockquote" sx={{ display: { xs: "none", md: "block" }, m: 0, mt: 3, pl: 2.5, borderLeft: "4px solid #73BFC8", maxWidth: 620 }}>
               <Typography sx={{ fontStyle: "italic", fontSize: { xs: "1rem", md: "1.08rem" }, lineHeight: 1.65, color: "text.primary" }}>
                 &ldquo;Hydrogen is one of the most demanding environments for high-pressure equipment, and we want to help build a reliable UK supply chain for it.&rdquo;
               </Typography>
               <Typography sx={{ mt: 0.75, fontWeight: 700, fontSize: "0.92rem", color: BLUE_DARK }}>Hiflux UK</Typography>
             </Box>
-            <Box sx={{ mt: 3.5 }}>
-              <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" sx={{ display: "inline-flex", alignItems: "center", gap: 1, px: 3, py: 1.35, borderRadius: "999px", bgcolor: "#27348B", color: "#fff", fontWeight: 700, textDecoration: "none", transition: "filter 0.2s ease, transform 0.2s ease", "&:hover": { filter: "brightness(1.08)", transform: "translateY(-1px)" } }}>
+            <Box sx={{ mt: { xs: 2, md: 3.5 } }}>
+              <Box component="a" href={HEA_POST} target="_blank" rel="noopener noreferrer" sx={{ display: "inline-flex", alignItems: "center", gap: 1, px: { xs: 2.25, md: 3 }, py: { xs: 1.1, md: 1.35 }, fontSize: { xs: "0.92rem", md: "1rem" }, borderRadius: "999px", bgcolor: "#27348B", color: "#fff", fontWeight: 700, textDecoration: "none", transition: "filter 0.2s ease, transform 0.2s ease", "&:hover": { filter: "brightness(1.08)", transform: "translateY(-1px)" } }}>
                 <LinkedInIcon sx={{ fontSize: 20 }} />
                 View the post on LinkedIn
               </Box>
             </Box>
           </Box>
-          <Box sx={{ position: "relative", justifySelf: { md: "end" }, width: "100%", maxWidth: 460 }}>
+          <Box sx={{ position: "relative", justifySelf: { xs: "center", md: "end" }, width: "100%", maxWidth: { xs: 290, md: 460 } }}>
             <HeaPostCard shadow="0 26px 60px rgba(39,52,139,0.20), 0 6px 18px rgba(0,0,0,0.06)" />
           </Box>
         </Box>

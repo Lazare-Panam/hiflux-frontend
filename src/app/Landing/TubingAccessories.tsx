@@ -3,7 +3,7 @@
 import { Box, Typography } from "@mui/material";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { CONTENT_MAX, SectionTitle, StudioImage, sectionFont } from "./ui";
+import { CONTENT_MAX, SectionTitle, StudioGroup, sectionFont, toneAt3 } from "./ui";
 import { useApiSeries, type SeriesRef } from "./useApiSeries";
 
 // "Tubing, tools and accessories" (Schwer's "Pipe installation and
@@ -15,7 +15,6 @@ const PICKS: SeriesRef[] = [
   { category: "high-pressure-tubing", id: "tool-coning" },
   { category: "high-pressure-fittings", id: "lube-blue" },
 ];
-const TONES = [1, 0, 4, 3]; // blue, warm, blue, warm
 
 export default function TubingAccessories() {
   const { series, loading } = useApiSeries(PICKS);
@@ -43,7 +42,7 @@ export default function TubingAccessories() {
                 href={s.href}
                 sx={{ display: "flex", flexDirection: "column", textDecoration: "none", color: "text.primary", "&:hover h3": { color: "primary.main" }, "&:hover .go": { transform: "translateX(4px)" } }}
               >
-                <StudioImage src={s.image} tone={TONES[i % TONES.length]} height={{ xs: 150, md: 230 }} sizes="(max-width: 1200px) 50vw, 25vw" />
+                <StudioGroup srcs={[s.image]} tone={toneAt3(i)} height={{ xs: 150, md: 230 }} sizes="(max-width: 1200px) 50vw, 25vw" />
                 <Box sx={{ px: { xs: 0.5, md: 1.5 }, pt: 2 }}>
                   <Typography component="h3" sx={{ display: "flex", alignItems: "center", gap: 1, fontWeight: 700, fontSize: { xs: "1.1rem", md: "1.35rem" }, lineHeight: 1.2, transition: "color 0.2s ease" }}>
                     {s.name}

@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
+import FactoryOutlinedIcon from "@mui/icons-material/FactoryOutlined";
+import CampaignOutlinedIcon from "@mui/icons-material/CampaignOutlined";
+import ArrowDownwardRoundedIcon from "@mui/icons-material/ArrowDownwardRounded";
 import {
   BLUE,
+  CONTENT_MAX,
   LINE,
-  RADIUS,
+  PANEL_BLUE,
   outlineButtonSx,
+  solidButtonSx,
   sectionFont,
 } from "@/app/Landing/ui";
 import { blogs } from "./data/blogs";
@@ -42,29 +49,45 @@ const SECTIONS: {
   id: string;
   title: string;
   text: string;
+  short: string;
+  Icon: typeof MenuBookOutlinedIcon;
   match: (category: string) => boolean;
 }[] = [
   {
     id: "technical-guides",
     title: "Technical guides",
     text: "How to choose, specify and assemble high-pressure valves, fittings and regulators.",
+    short: "Choosing, specifying and assembling components",
+    Icon: MenuBookOutlinedIcon,
     match: (c) => c !== "Applications" && c !== "Industry News",
   },
   {
     id: "application-guides",
     title: "Application guides",
     text: "The duties, what to specify and the HIFLUX components we recommend, by industry.",
+    short: "What to specify, industry by industry",
+    Icon: FactoryOutlinedIcon,
     match: (c) => c === "Applications",
   },
   {
     id: "company-news",
     title: "Company news",
     text: "Hiflux UK news, memberships and announcements.",
+    short: "Memberships and announcements",
+    Icon: CampaignOutlinedIcon,
     match: (c) => c === "Industry News",
   },
 ];
 
 const time = (d: string) => new Date(d).getTime() || 0;
+
+// "September 21, 2026" -> "21.09.2026"
+const ukDate = (d: string) => {
+  const t = new Date(d);
+  return Number.isNaN(t.getTime())
+    ? d
+    : `${String(t.getDate()).padStart(2, "0")}.${String(t.getMonth() + 1).padStart(2, "0")}.${t.getFullYear()}`;
+};
 
 // Reading time at about 200 words a minute.
 const readMinutes = (b: (typeof blogs)[number]) => {
@@ -77,332 +100,332 @@ const readMinutes = (b: (typeof blogs)[number]) => {
   return Math.max(1, Math.round(words / 200));
 };
 
+// Blog covers and application photos fill their box; anything else shows whole.
+const isCutout = (b: (typeof blogs)[number]) =>
+  !b.heroImage.startsWith("/news/covers/") && !b.heroImage.startsWith("/applications/");
+
+// Date and reading time under a title.
+function Meta({ blog }: { blog: (typeof blogs)[number] }) {
+  return (
+    <Box sx={{ mt: 1.25, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 2, fontSize: "0.9rem", color: "text.secondary" }}>
+      <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.6, fontWeight: 700, color: "text.primary" }}>
+        <CalendarTodayOutlinedIcon sx={{ fontSize: 16, color: BLUE }} />
+        {ukDate(blog.date)}
+      </Box>
+      <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 0.6 }}>
+        <ScheduleOutlinedIcon sx={{ fontSize: 16, color: BLUE }} />
+        {readMinutes(blog)} min read
+      </Box>
+    </Box>
+  );
+}
+
 export default function NewsPage() {
   // Newest first within each section.
   const sorted = [...blogs].sort((a, b) => time(b.date) - time(a.date));
+  // The newest post is featured at the top, so it is left out of its section.
+  const [latest, ...rest] = sorted;
   const sections = SECTIONS.map((sec) => ({
     ...sec,
-    posts: sorted.filter((b) => sec.match(b.category)),
+    posts: rest.filter((b) => sec.match(b.category)),
   })).filter((sec) => sec.posts.length);
 
   return (
     <Box sx={{ ...sectionFont, bgcolor: "#fff", minHeight: "100vh" }}>
-      {/* Hero */}
+      {/* Hero: full-width looping film of an engineer studying technical drawings
+          (Pexels, free licence), title and breadcrumb at the bottom left */}
       <Box
         component="section"
         sx={{
-          color: "#fff",
-          py: { xs: 7, md: 10 },
-          // Original hero photo, kept by request.
-          background: `linear-gradient(to right, rgba(0,58,110,0.88) 0%, rgba(0,83,155,0.55) 60%, rgba(0,114,188,0.25) 100%), url("https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&q=90") center / cover`,
+          position: "relative",
+          overflow: "hidden",
+          height: { xs: 380, md: "min(68vh, 640px)" },
+          minHeight: { md: 460 },
+          bgcolor: "#dfe6ee",
         }}
       >
-        <Container maxWidth="lg">
-          <PageBreadcrumbs items={[{ label: "News" }]} />
-          <Typography
-            sx={{
-              color: "rgba(255,255,255,0.75)",
-              letterSpacing: "0.2em",
-              fontSize: "0.74rem",
-              fontWeight: 800,
-              textTransform: "uppercase !important",
-            }}
-          >
-            News & blogs
-          </Typography>
+        <Box
+          component="video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden
+          poster="/news/hero-drawings.jpg"
+          src="/news/hero-drawings.mp4"
+          sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: { xs: "72% center", md: "center 38%" } }}
+        />
+        <Box
+          aria-hidden
+          sx={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(to top, rgba(0,45,90,0.6) 0%, rgba(0,45,90,0.18) 40%, rgba(0,45,90,0) 62%), linear-gradient(to right, rgba(0,45,90,0.35) 0%, rgba(0,45,90,0) 45%)",
+          }}
+        />
+        <Box
+          sx={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            maxWidth: CONTENT_MAX,
+            mx: "auto",
+            px: { xs: 2, md: 4 },
+            pb: { xs: 2.5, md: 4 },
+            color: "#fff",
+          }}
+        >
           <Typography
             component="h1"
             sx={{
-              mt: 1.25,
-              fontSize: { xs: "2.1rem", md: "3rem" },
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-              maxWidth: 720,
+              fontWeight: 700,
+              fontSize: { xs: "2rem", md: "3.2rem" },
+              lineHeight: 1.05,
+              textShadow: "0 2px 12px rgba(0,30,60,0.35)",
             }}
           >
             Insights, guides and updates
           </Typography>
           <Typography
             sx={{
-              mt: 2,
-              color: "rgba(255,255,255,0.85)",
-              fontSize: { xs: "1rem", md: "1.08rem" },
-              lineHeight: 1.75,
+              mt: 1.25,
+              color: "rgba(255,255,255,0.92)",
+              fontSize: { xs: "0.98rem", md: "1.08rem" },
+              lineHeight: 1.6,
               maxWidth: 620,
+              textShadow: "0 1px 8px rgba(0,30,60,0.35)",
             }}
           >
             Selection guides for high-pressure valves, fittings and regulators,
             plus Hiflux UK company news.
           </Typography>
-        </Container>
+          <Box sx={{ mt: 1.5 }}>
+            <PageBreadcrumbs tone="light" items={[{ label: "News" }]} />
+          </Box>
+        </Box>
       </Box>
 
-      {/* Intro (Schwer "News and Updates") */}
-      <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 9 } }}>
-        <Typography
-          component="h2"
-          sx={{
-            color: BLUE,
-            fontWeight: 700,
-            fontSize: { xs: "1.7rem", md: "2.2rem" },
-            lineHeight: 1.15,
-          }}
-        >
-          News and updates
+      {/* Topic cards: jump down to each section */}
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 6, md: 9 } }}>
+        <Typography sx={{ textAlign: "center", color: "text.secondary", fontWeight: 700, fontSize: "0.85rem", letterSpacing: "0.14em", textTransform: "uppercase !important" }}>
+          Browse by topic
         </Typography>
-        <Typography
-          sx={{
-            mt: 1.5,
-            color: "text.primary",
-            fontSize: { xs: "1rem", md: "1.12rem" },
-            lineHeight: 1.7,
-            maxWidth: 1000,
-          }}
-        >
-          Technical guides, application guides and company news from Hiflux UK.
-          Whether you are choosing a fitting system, specifying a regulator or
-          working out what a hydrogen, wellhead or research duty needs, start
-          here, and contact our team if you need help with your application.
-        </Typography>
-        <Box
-          aria-hidden
-          sx={{ mt: 2.5, width: 64, height: 3, bgcolor: BLUE }}
-        />
-
-        {/* Jump links */}
         <Box
           component="nav"
-          aria-label="Sections"
-          sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 4 }}
+          aria-label="Topics"
+          sx={{
+            mt: 2.5,
+            mx: "auto",
+            maxWidth: 1240,
+            display: "grid",
+            gap: { xs: 1.5, md: 2.5 },
+            gridTemplateColumns: { xs: "1fr", md: `repeat(${sections.length}, 1fr)` },
+          }}
         >
-          {sections.map((sec) => (
+          {sections.map(({ id, title, short, Icon, posts }) => (
             <Box
-              key={sec.id}
+              key={id}
               component="a"
-              href={`#${sec.id}`}
-              sx={{ ...outlineButtonSx, py: 0.8, fontSize: "0.92rem" }}
+              href={`#${id}`}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 2,
+                p: { xs: 2, md: 2.5 },
+                bgcolor: "#fff",
+                border: `1px solid ${LINE}`,
+                borderRadius: "10px",
+                color: "text.primary",
+                textDecoration: "none",
+                transition: "border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+                "&:hover": { borderColor: BLUE, boxShadow: "0 10px 28px rgba(15,40,70,0.10)", transform: "translateY(-2px)" },
+                "&:hover .go": { bgcolor: BLUE, color: "#fff", transform: "translateY(2px)" },
+              }}
             >
-              {sec.title} ({sec.posts.length})
+              <Box sx={{ width: 52, height: 52, flexShrink: 0, borderRadius: "10px", bgcolor: PANEL_BLUE, color: BLUE, display: "grid", placeItems: "center" }}>
+                <Icon sx={{ fontSize: 28 }} />
+              </Box>
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: "1.12rem", lineHeight: 1.2 }}>{title}</Typography>
+                <Typography sx={{ mt: 0.4, color: "text.secondary", fontSize: "0.9rem", lineHeight: 1.4 }}>{short}</Typography>
+                <Typography sx={{ mt: 0.6, color: BLUE, fontWeight: 600, fontSize: "0.85rem" }}>
+                  {posts.length} {posts.length === 1 ? "article" : "articles"}
+                </Typography>
+              </Box>
+              <Box className="go" sx={{ width: 36, height: 36, flexShrink: 0, borderRadius: "50%", border: `1px solid ${LINE}`, color: BLUE, display: "grid", placeItems: "center", transition: "all 0.2s ease" }}>
+                <ArrowDownwardRoundedIcon sx={{ fontSize: 20 }} />
+              </Box>
             </Box>
           ))}
         </Box>
-      </Container>
+      </Box>
 
-      {/* One list per section, one row per post (Panam blog list style):
-          big number, category and reading time, title, excerpt, image right. */}
-      <Container
-        maxWidth="lg"
-        sx={{ py: { xs: 6, md: 9 }, display: "grid", gap: { xs: 6, md: 9 } }}
-      >
-        {sections.map((sec) => (
-          <Box
-            key={sec.id}
-            id={sec.id}
-            component="section"
-            sx={{ scrollMarginTop: 110 }}
-          >
+      {/* Latest article, featured large; then one list per section, one row
+          per post (Schwer news style): image left; title, date, excerpt and a
+          Read more button right. */}
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 6, md: 9 } }}>
+        <Box
+          component="article"
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1.35fr 1fr" },
+            borderRadius: "12px",
+            overflow: "hidden",
+            bgcolor: PANEL_BLUE,
+            boxShadow: "0 18px 44px rgba(15,40,70,0.10)",
+            "&:hover img": { transform: "scale(1.03)" },
+          }}
+        >
+          <Box component="a" href={`/news/${latest.slug}`} tabIndex={-1} aria-hidden sx={{ position: "relative", display: "block", aspectRatio: "16 / 9", alignSelf: "center", background: isCutout(latest) ? "linear-gradient(160deg, #EAF3FB 0%, #DCEAF7 100%)" : "#E3EFFA", overflow: "hidden" }}>
             <Box
-              sx={{
-                display: "flex",
-                alignItems: "baseline",
-                justifyContent: "space-between",
-                gap: 2,
-                pb: 1.5,
-                borderBottom: "2px solid",
-                borderColor: "text.primary",
-              }}
-            >
-              <Typography
-                component="h2"
-                sx={{
-                  fontWeight: 700,
-                  fontSize: { xs: "1.5rem", md: "1.9rem" },
-                }}
-              >
-                {sec.title}
-              </Typography>
-              <Typography
-                sx={{
-                  color: "text.secondary",
-                  fontSize: "0.92rem",
-                  display: { xs: "none", sm: "block" },
-                }}
-              >
-                {sec.text}
+              component="img"
+              src={latest.heroImage}
+              alt=""
+              sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: isCutout(latest) ? "contain" : "cover", p: isCutout(latest) ? 4 : 0, mixBlendMode: isCutout(latest) ? "multiply" : "normal", transition: "transform 0.6s ease" }}
+            />
+          </Box>
+          <Box sx={{ p: { xs: 3, md: 5 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, flexWrap: "wrap" }}>
+              <Box component="span" sx={{ px: 1.25, py: 0.4, bgcolor: BLUE, color: "#fff", borderRadius: "999px", fontWeight: 700, fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase !important" }}>
+                Latest
+              </Box>
+              <Typography component="span" sx={{ color: BLUE, fontWeight: 700, fontSize: "0.8rem", letterSpacing: "0.06em", textTransform: "uppercase !important" }}>
+                {latest.category}
               </Typography>
             </Box>
-            {sec.posts.map((blog, n) => {
-              // Real photos fill the box; drawings, banners and product cut-outs show whole.
-              const cutout = !blog.heroImage.startsWith("/applications/");
-              return (
-                <Box
-                  key={blog.slug}
-                  component="a"
-                  href={`/news/${blog.slug}`}
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: { xs: "1fr", md: "96px 1fr 260px" },
-                    gap: { xs: 2, md: 3.5 },
-                    alignItems: "center",
-                    px: { xs: 1.5, md: 2 },
-                    py: { xs: 2.5, md: 3 },
-                    borderBottom: `1px solid ${LINE}`,
-                    borderRadius: RADIUS,
-                    textDecoration: "none",
-                    color: "inherit",
-                    transition: "background-color 0.25s ease",
-                    "& .num": {
-                      color: "transparent",
-                      WebkitTextStroke: "1.5px #C9D6E3",
-                      transition:
-                        "color 0.25s ease, -webkit-text-stroke-color 0.25s ease",
-                    },
-                    "& .go": { transition: "transform 0.2s ease" },
-                    "&:hover": { bgcolor: "#F3F7FB" },
-                    "&:hover .num": {
-                      color: BLUE,
-                      WebkitTextStrokeColor: BLUE,
-                    },
-                    "&:hover .more": { color: BLUE },
-                    "&:hover .go": { transform: "translateX(4px)" },
-                    "&:hover img": { transform: "scale(1.04)" },
-                  }}
-                >
-                  <Typography
-                    className="num"
-                    aria-hidden
-                    sx={{
-                      display: { xs: "none", md: "block" },
-                      fontWeight: 700,
-                      fontSize: "4rem",
-                      lineHeight: 1,
-                      fontFamily: "inherit",
-                    }}
-                  >
-                    {String(n + 1).padStart(2, "0")}
-                  </Typography>
+            <Typography component="h2" sx={{ mt: 2, fontWeight: 700, fontSize: { xs: "1.45rem", md: "1.95rem" }, lineHeight: 1.18 }}>
+              <Box component="a" href={`/news/${latest.slug}`} sx={{ color: "text.primary", textDecoration: "none", "&:hover": { color: BLUE } }}>
+                {latest.title}
+              </Box>
+            </Typography>
+            <Meta blog={latest} />
+            <Typography sx={{ mt: 1.75, color: "text.secondary", fontSize: "1rem", lineHeight: 1.7, display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+              {latest.excerpt}
+            </Typography>
+            <Box sx={{ mt: 3 }}>
+              <Box component="a" href={`/news/${latest.slug}`} sx={{ ...solidButtonSx, "&:hover .go": { transform: "translateX(4px)" } }}>
+                <ArrowForwardIcon className="go" sx={{ fontSize: 18, transition: "transform 0.2s ease" }} />
+                Read the article
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
 
-                  <Box sx={{ order: { xs: 2, md: 0 }, minWidth: 0 }}>
+      {/* Sections (Schwer news style): a centred title, then a wide framed
+          panel with a small header and generous rows: image left, text right. */}
+      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 7, md: 12 }, pb: { xs: 8, md: 12 }, display: "grid", gap: { xs: 8, md: 12 } }}>
+        {sections.map((sec) => (
+          <Box key={sec.id} id={sec.id} component="section" sx={{ scrollMarginTop: 110 }}>
+            <Typography component="h2" sx={{ textAlign: "center", fontWeight: 500, fontSize: { xs: "1.7rem", md: "2.2rem" }, lineHeight: 1.15 }}>
+              {sec.title}
+            </Typography>
+            <Typography sx={{ mt: 1, textAlign: "center", color: "text.secondary", fontSize: { xs: "0.95rem", md: "1rem" } }}>
+              {sec.text}
+            </Typography>
+
+            <Box sx={{ mt: { xs: 3.5, md: 5 }, border: `1px solid ${LINE}`, borderRadius: "4px" }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 2, px: { xs: 2, md: 3 }, py: { xs: 1.75, md: 2.25 } }}>
+                <Box aria-hidden sx={{ width: 14, height: 2, bgcolor: "text.primary" }} />
+                <Typography sx={{ fontWeight: 700, fontSize: { xs: "1rem", md: "1.1rem" } }}>
+                  {sec.posts.length} {sec.posts.length === 1 ? "article" : "articles"}
+                </Typography>
+              </Box>
+
+              <Box sx={{ px: { xs: 2, md: 6, lg: 10 }, pb: { xs: 3, md: 6 } }}>
+                {sec.posts.map((blog) => {
+                  const cutout = isCutout(blog);
+                  const href = `/news/${blog.slug}`;
+                  return (
                     <Box
+                      key={blog.slug}
+                      component="article"
                       sx={{
-                        display: "flex",
+                        display: "grid",
+                        gridTemplateColumns: { xs: "1fr", md: "minmax(0, 500px) minmax(0, 660px)" },
+                        justifyContent: "space-between",
+                        columnGap: { md: 8, lg: 16 },
+                        rowGap: 2.5,
                         alignItems: "center",
-                        flexWrap: "wrap",
-                        gap: 1.25,
-                        color: "text.secondary",
-                        fontSize: "0.85rem",
+                        py: { xs: 3, md: 4.5 },
+                        "&:hover img": { transform: "scale(1.04)" },
+                        "&:hover .title": { color: BLUE },
+                        "&:hover .go": { transform: "translateX(4px)" },
                       }}
                     >
                       <Box
-                        component="span"
+                        component="a"
+                        href={href}
+                        tabIndex={-1}
+                        aria-hidden
                         sx={{
-                          px: 1,
-                          py: 0.35,
-                          bgcolor: "#E3EFFA",
-                          color: "#00539B",
-                          borderRadius: RADIUS,
-                          fontWeight: 700,
-                          fontSize: "0.72rem",
-                          letterSpacing: "0.08em",
-                          textTransform: "uppercase !important",
+                          position: "relative",
+                          display: "block",
+                          aspectRatio: "16 / 9",
+                          borderRadius: "8px",
+                          overflow: "hidden",
+                          background: cutout ? "linear-gradient(160deg, #EAF3FB 0%, #DCEAF7 100%)" : "#E3EFFA",
                         }}
                       >
-                        {blog.category}
+                        <Box
+                          component="img"
+                          src={blog.heroImage}
+                          alt=""
+                          loading="lazy"
+                          sx={{
+                            position: "absolute",
+                            inset: 0,
+                            width: "100%",
+                            height: "100%",
+                            objectFit: cutout ? "contain" : "cover",
+                            p: cutout ? 1.5 : 0,
+                            mixBlendMode: cutout ? "multiply" : "normal",
+                            transition: "transform 0.6s ease",
+                          }}
+                        />
                       </Box>
-                      <span>{blog.date}</span>
-                      <span>·</span>
-                      <Box
-                        component="span"
-                        sx={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 0.5,
-                        }}
-                      >
-                        <ScheduleOutlinedIcon sx={{ fontSize: 15 }} />
-                        {readMinutes(blog)} min read
-                      </Box>
-                    </Box>
-                    <Typography
-                      component="h3"
-                      sx={{
-                        mt: 1,
-                        fontWeight: 700,
-                        fontSize: { xs: "1.15rem", md: "1.35rem" },
-                        lineHeight: 1.25,
-                        color: "text.primary",
-                      }}
-                    >
-                      {blog.title}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        mt: 1,
-                        color: "text.secondary",
-                        fontSize: "0.97rem",
-                        lineHeight: 1.6,
-                        display: "-webkit-box",
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: "vertical",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {blog.excerpt}
-                    </Typography>
-                    <Box
-                      className="more"
-                      sx={{
-                        mt: 1.5,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 0.75,
-                        fontWeight: 700,
-                        fontSize: "0.95rem",
-                        color: "text.primary",
-                        transition: "color 0.2s ease",
-                      }}
-                    >
-                      Read article
-                      <ArrowForwardIcon className="go" sx={{ fontSize: 18 }} />
-                    </Box>
-                  </Box>
 
-                  <Box
-                    sx={{
-                      order: { xs: 1, md: 0 },
-                      position: "relative",
-                      aspectRatio: "4 / 3",
-                      borderRadius: "10px",
-                      overflow: "hidden",
-                      background: cutout
-                        ? "linear-gradient(160deg, #EAF3FB 0%, #DCEAF7 100%)"
-                        : "#E3EFFA",
-                    }}
-                  >
-                    <Box
-                      component="img"
-                      src={blog.heroImage}
-                      alt=""
-                      loading="lazy"
-                      sx={{
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: cutout ? "contain" : "cover",
-                        p: cutout ? 3 : 0,
-                        mixBlendMode: cutout ? "multiply" : "normal",
-                        transition: "transform 0.5s ease",
-                      }}
-                    />
-                  </Box>
-                </Box>
-              );
-            })}
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: "1.2rem", md: "1.4rem" }, lineHeight: 1.25 }}>
+                          <Box component="a" href={href} className="title" sx={{ color: "text.primary", textDecoration: "none", transition: "color 0.2s ease" }}>
+                            {blog.title}
+                          </Box>
+                        </Typography>
+                        <Meta blog={blog} />
+                        <Typography
+                          sx={{
+                            mt: 1.75,
+                            color: "text.primary",
+                            fontSize: { xs: "0.98rem", md: "1.02rem" },
+                            lineHeight: 1.65,
+                            display: "-webkit-box",
+                            WebkitLineClamp: 3,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                          }}
+                        >
+                          {blog.excerpt}
+                        </Typography>
+                        <Box
+                          component="a"
+                          href={href}
+                          aria-label={`Read more: ${blog.title}`}
+                          sx={{ ...outlineButtonSx, mt: 2.5 }}
+                        >
+                          <ArrowForwardIcon className="go" sx={{ fontSize: 18, transition: "transform 0.2s ease" }} />
+                          Read more
+                        </Box>
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Box>
+            </Box>
           </Box>
         ))}
-      </Container>
+      </Box>
     </Box>
   );
 }

@@ -20,6 +20,7 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 
@@ -479,6 +480,30 @@ const Navbar: React.FC = () => {
                       gap: 2,
                     }}
                   >
+                    {/* The parent page itself (e.g. /products), which the
+                        toggle row above only expands */}
+                    <Box
+                      component={Link}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      sx={{
+                        mr: 1,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        px: 1.5,
+                        py: 1.1,
+                        borderRadius: "6px",
+                        bgcolor: "rgba(0,114,188,0.08)",
+                        color: ACCENT,
+                        fontWeight: 700,
+                        fontSize: "0.88rem",
+                        textDecoration: "none",
+                      }}
+                    >
+                      All {item.label}
+                      <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                    </Box>
                     {item.megaMenu.map((col) => (
                       <Box key={col.heading}>
                         <Typography

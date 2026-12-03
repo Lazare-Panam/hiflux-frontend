@@ -19,7 +19,7 @@ export const post: BlogData = {
     "How to specify chemical process filters: five common problems with materials, seals, differential pressure, ferrous fines and ATEX paperwork, and how to solve them.",
   date: "November 30, 2026",
   category: "Filtration",
-  heroImage: `${IMG}/bag-filter-cutaway.jpg`,
+  heroImage: "/news/covers/how-to-specify-chemical-process-filtration.jpg",
   excerpt:
     "Specifying a chemical process filter is a risk decision, not a connection-size decision. A filter that is compatible on paper can still fail in service if one seal, bag or instrument was never checked against the real chemistry, the real transients or the real hazardous-area rules.",
   tags: [

@@ -36,6 +36,7 @@ export default function CategoryGrid() {
   // Slides on its own every few seconds; pauses while hovered or focused,
   // and stays still for visitors who prefer reduced motion.
   useEffect(() => {
+    // Phones auto-slide too; touching the carousel stops it, so a card never moves while being read.
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => scroll(1), 3000);
     return () => window.clearInterval(t);

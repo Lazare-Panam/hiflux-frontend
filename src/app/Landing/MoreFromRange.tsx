@@ -55,6 +55,7 @@ export default function MoreFromRange() {
   // Slide on its own; pause while hovered or focused, and for reduced motion.
   useEffect(() => {
     if (paused || series.length === 0) return;
+    // Phones auto-slide too; touching the carousel stops it, so a card never moves while being read.
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => goTo(page + 1), INTERVAL_MS);
     return () => clearInterval(id);
@@ -93,6 +94,7 @@ export default function MoreFromRange() {
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
+            onTouchStart={() => setPaused(true)}
           >
             <Box
               ref={rowRef}

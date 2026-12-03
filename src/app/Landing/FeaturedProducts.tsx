@@ -69,6 +69,7 @@ export default function FeaturedProducts() {
   // Slide on its own every 4 s; pause on hover/focus and for reduced motion.
   useEffect(() => {
     if (paused || series.length === 0) return;
+    // Phones auto-slide too; touching the carousel stops it, so a card never moves while being read.
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => scroll(1), 4000);
     return () => clearInterval(id);
@@ -113,6 +114,7 @@ export default function FeaturedProducts() {
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
+        onTouchStart={() => setPaused(true)}
       >
         <Box
           ref={rowRef}

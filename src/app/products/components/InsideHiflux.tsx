@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { BLUE, BLUE_DARK, CONTENT_MAX, LINE, RADIUS, SectionTitle, StudioBackdrop, solidButtonSx, type Palette } from "@/app/Landing/ui";
 
 // One studio colour per part, cycling like the category tiles above.
@@ -59,13 +61,47 @@ export default function InsideHiflux({ items }: { items: Cutaway[] }) {
   }, [i]);
   const rows = cur.cols && boxH ? columnLayout(cur, boxH) : null;
 
+  // Phones: the list is one swipeable row, so keep the chosen part in view.
+  const listRef = useRef<HTMLDivElement>(null);
+  const pick = (n: number) => {
+    const k = (n + items.length) % items.length;
+    setI(k);
+    setHot(null);
+    const list = listRef.current;
+    const tab = list?.children[k] as HTMLElement | undefined;
+    if (list && tab && list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+    }
+  };
+
   return (
     <Box component="section" sx={{ bgcolor: "#F3F5F8", py: { xs: 6, md: 9 } }}>
       <SectionTitle sub="See the main components inside HIFLUX valves and fittings.">A closer look inside</SectionTitle>
 
       <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "340px 1fr" }, gap: { xs: 2, md: 3 }, alignItems: "stretch" }}>
         {/* Drawing list */}
-        <Box role="tablist" aria-label="Parts to look inside" sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "1fr" }, gap: { xs: 1, md: 0.75 }, alignContent: "start" }}>
+        {/* Phones: one swipeable row right above the drawing; desktop: a column */}
+        <Box
+          ref={listRef}
+          role="tablist"
+          aria-label="Parts to look inside"
+          sx={{
+            display: "grid",
+            gridAutoFlow: { xs: "column", md: "row" },
+            gridAutoColumns: { xs: "minmax(168px, 46%)", sm: "minmax(200px, 30%)", md: "auto" },
+            gridTemplateColumns: { md: "1fr" },
+            gap: { xs: 1, md: 0.75 },
+            alignContent: "start",
+            overflowX: { xs: "auto", md: "visible" },
+            scrollSnapType: { xs: "x mandatory", md: "none" },
+            scrollPaddingInline: 16,
+            mx: { xs: -2, md: 0 },
+            px: { xs: 2, md: 0 },
+            py: { xs: 0.5, md: 0 },
+            scrollbarWidth: "none",
+            "&::-webkit-scrollbar": { display: "none" },
+          }}
+        >
           {items.map((c, n) => {
             const on = n === i;
             return (
@@ -75,9 +111,10 @@ export default function InsideHiflux({ items }: { items: Cutaway[] }) {
                 type="button"
                 role="tab"
                 aria-selected={on}
-                onClick={() => { setI(n); setHot(null); }}
-                onMouseEnter={() => { setI(n); setHot(null); }}
+                onClick={() => pick(n)}
+                onMouseEnter={(e) => { if (e.nativeEvent instanceof MouseEvent && window.matchMedia("(hover: hover)").matches) { setI(n); setHot(null); } }}
                 sx={{
+                  scrollSnapAlign: "start",
                   display: "flex",
                   alignItems: "center",
                   gap: 1.5,
@@ -108,6 +145,10 @@ export default function InsideHiflux({ items }: { items: Cutaway[] }) {
             );
           })}
         </Box>
+
+        <Typography sx={{ display: { xs: "block", md: "none" }, mt: -1, textAlign: "center", color: "text.secondary", fontSize: "0.78rem" }}>
+          Swipe for more parts · Tap a number on the drawing to name it
+        </Typography>
 
         {/* Drawing sheet */}
         <Box role="tabpanel" sx={{ bgcolor: "#fff", borderRadius: RADIUS, boxShadow: "0 18px 40px rgba(15,40,70,0.10)", p: { xs: 1.5, md: 2 } }}>
@@ -163,9 +204,10 @@ export default function InsideHiflux({ items }: { items: Cutaway[] }) {
                       key={n}
                       onMouseEnter={() => setHot(n)}
                       onMouseLeave={() => setHot(null)}
+                      onClick={() => setHot(hot === n ? null : n)}
                       sx={{ position: "absolute", left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)", zIndex: on ? 5 : 2 }}
                     >
-                      <Box sx={{ width: size, height: size, borderRadius: "50%", bgcolor: BLUE, color: "#fff", border: "2px solid #fff", boxShadow: on ? "0 0 0 4px rgba(0,114,188,0.3), 0 4px 10px rgba(0,40,90,0.35)" : "0 2px 6px rgba(0,40,90,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: col ? "0.66rem" : "0.75rem", fontWeight: 800, transition: "all 0.15s ease", cursor: "default" }}>
+                      <Box sx={{ width: size, height: size, borderRadius: "50%", bgcolor: BLUE, color: "#fff", border: "2px solid #fff", boxShadow: on ? "0 0 0 4px rgba(0,114,188,0.3), 0 4px 10px rgba(0,40,90,0.35)" : "0 2px 6px rgba(0,40,90,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: col ? "0.66rem" : "0.75rem", fontWeight: 800, transition: "all 0.15s ease", cursor: "pointer" }}>
                         {n + 1}
                       </Box>
                       {/* leader + label beside the dot (drawings without columns; on phones, the tapped part only) */}
@@ -199,6 +241,17 @@ export default function InsideHiflux({ items }: { items: Cutaway[] }) {
                 <Typography sx={{ borderTop: `1px solid ${LINE}`, textAlign: "center", fontSize: { xs: "0.68rem", md: "0.78rem" }, fontWeight: 700, color: BLUE_DARK, py: 0.6 }}>The Real Part</Typography>
               </Box>
             )}
+            <Box sx={{ display: { xs: "flex", sm: "none" }, position: "absolute", left: 10, top: 10, zIndex: 6, alignItems: "center", gap: 0.5, bgcolor: "#fff", borderRadius: "999px", boxShadow: "0 4px 12px rgba(15,40,70,0.14)", p: 0.4 }}>
+              <Box component="button" type="button" aria-label="Previous part" onClick={() => pick(i - 1)} sx={{ width: 34, height: 34, border: 0, borderRadius: "50%", bgcolor: "transparent", color: BLUE, display: "grid", placeItems: "center", cursor: "pointer", p: 0 }}>
+                <ChevronLeftIcon />
+              </Box>
+              <Typography sx={{ fontSize: "0.82rem", fontWeight: 700, color: BLUE_DARK, minWidth: 48, textAlign: "center" }}>
+                {String(i + 1).padStart(2, "0")} / {items.length}
+              </Typography>
+              <Box component="button" type="button" aria-label="Next part" onClick={() => pick(i + 1)} sx={{ width: 34, height: 34, border: 0, borderRadius: "50%", bgcolor: "transparent", color: BLUE, display: "grid", placeItems: "center", cursor: "pointer", p: 0 }}>
+                <ChevronRightIcon />
+              </Box>
+            </Box>
             <Typography sx={{ position: "absolute", right: 12, bottom: 8, fontSize: "0.72rem", color: "text.secondary" }}>
               Illustration only, not to scale
             </Typography>

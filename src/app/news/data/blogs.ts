@@ -18,8 +18,7 @@ export const blogs: BlogData[] = [
       "Hiflux Joins the Hydrogen Energy Association and Seeks New Distributors",
     date: "August 3, 2026",
     category: "Industry News",
-    heroImage:
-      "https://pblol2.blob.core.windows.net/hiflux/catalogs/bg__2.jpeg",
+    heroImage: "/news/covers/hiflux-joins-hydrogen-energy-association-distributors.jpg",
     excerpt:
       "Hiflux has joined the Hydrogen Energy Association, strengthening its commitment to supporting the development of safe, reliable and high-performance hydrogen infrastructure.",
     tags: [
@@ -80,7 +79,7 @@ export const blogs: BlogData[] = [
       "High-Pressure Check Valves: Preventing Reverse Flow in Critical Systems",
     date: "July 24, 2026",
     category: "Check Valves",
-    heroImage: "https://pblol2.blob.core.windows.net/hiflux/blog-1.jpeg",
+    heroImage: "/news/covers/high-pressure-check-valves-reverse-flow-prevention.jpg",
     excerpt:
       "In high-pressure gas and liquid systems, controlling the direction of flow is essential. A high-pressure check valve allows media to move in one direction while restricting flow in the opposite direction. HIFLUX offers O-ring and ball-type designs across multiple tube sizes, with pressure ratings reaching 100,000 psi.",
     tags: [
