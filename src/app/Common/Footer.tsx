@@ -18,7 +18,7 @@ const FOOTER_COLUMNS = [
       { label: "Certifications", href: "/certifications" },
       { label: "HEA Membership", href: "/memberships/hea" },
       { label: "Hydrogen Scotland Membership", href: "/memberships/hydrogen-scotland" },
-      { label: "Latest News", href: "/news" },
+      { label: "News & Blogs", href: "/news" },
       { label: "Contact Us", href: "/contact" },
       { label: "Product Index", href: "/product-index" },
     ],

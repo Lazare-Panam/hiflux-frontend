@@ -38,7 +38,7 @@ const REASONS = [
     title: "Hydrogen specialist",
     photo: { src: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/feature/dispenser-valves-closeup.jpg", alt: "HIFLUX needle valves on a hydrogen dispenser", credit: "HIFLUX Co., Ltd", creditUrl: "" },
     text: "A designated Hydrogen Specialist Company under Korea's MOTIE, with KS-certified manual valves for hydrogen refuelling stations.",
-    href: "/applications/hydrogen-refuelling",
+    href: "/applications#hydrogen-refuelling",
   },
   {
     title: "ISO certified manufacturer",

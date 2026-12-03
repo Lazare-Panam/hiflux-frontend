@@ -36,10 +36,10 @@ const CATALOGUE: NavLinkGroup = {
 // Applications per category follow the product links on each application page
 // (src/app/applications/data.ts).
 const APP = {
-  hydrogen: { label: "Hydrogen Refuelling", href: "/applications/hydrogen-refuelling" },
-  wellhead: { label: "Wellhead & Pressure Control", href: "/applications/wellhead-pressure-control" },
-  research: { label: "Research & Testing", href: "/applications/research-and-testing" },
-  chemical: { label: "Chemical Processing", href: "/applications/chemical-processing" },
+  hydrogen: { label: "Hydrogen Refuelling", href: "/applications#hydrogen-refuelling" },
+  wellhead: { label: "Wellhead & Pressure Control", href: "/applications#wellhead-pressure-control" },
+  research: { label: "Research & Testing", href: "/applications#research-and-testing" },
+  chemical: { label: "Chemical Processing", href: "/applications#chemical-processing" },
 };
 
 const CONE_THREAD_GUIDE = {
@@ -258,30 +258,30 @@ export const LEFT_NAV: NavItem[] = [
         items: [
           {
             label: "Hydrogen Refuelling",
-            href: "/applications/hydrogen-refuelling",
+            href: "/applications#hydrogen-refuelling",
           },
           {
             label: "Wellhead & Pressure Control",
-            href: "/applications/wellhead-pressure-control",
+            href: "/applications#wellhead-pressure-control",
           },
           {
             label: "Research & Testing",
-            href: "/applications/research-and-testing",
+            href: "/applications#research-and-testing",
           },
           {
             label: "Chemical Processing",
-            href: "/applications/chemical-processing",
+            href: "/applications#chemical-processing",
           },
           {
             label: "Power Generation",
-            href: "/applications/power-generation",
+            href: "/applications#power-generation",
           },
         ],
       },
     ],
   },
   { label: "Certifications", href: "/certifications" },
-  { label: "latest News", href: "/news" },
+  { label: "News & Blogs", href: "/news" },
   { label: "Contact Us", href: "/contact" },
 ];
 

@@ -141,7 +141,7 @@ export default async function IndustriesPage() {
                     {para}
                   </Typography>
                 ))}
-                <Link href={`/applications/${ind.app}`} style={{ textDecoration: "none", alignSelf: "flex-start" }}>
+                <Link href={`/applications#${ind.app}`} style={{ textDecoration: "none", alignSelf: "flex-start" }}>
                   <Box component="span" sx={{ mt: 3, display: "inline-flex", alignItems: "center", gap: 1, px: 2.5, py: 1.1, borderRadius: "999px", border: "1.5px solid", borderColor: "primary.main", color: "primary.main", fontWeight: 700, fontSize: "0.92rem", transition: "all 0.2s ease", "&:hover": { bgcolor: "primary.main", color: "#fff" } }}>
                     Components for this duty
                     <ArrowForwardIcon sx={{ fontSize: 18 }} />

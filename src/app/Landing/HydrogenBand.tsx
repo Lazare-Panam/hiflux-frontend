@@ -51,7 +51,7 @@ export default function HydrogenBand() {
             stations to KS B ISO 19880-3.
           </Typography>
           <Box sx={{ mt: 3 }}>
-            <Box component={Link} href="/applications/hydrogen-refuelling" sx={whiteButtonSx}>
+            <Box component={Link} href="/applications#hydrogen-refuelling" sx={whiteButtonSx}>
               <ArrowForwardIcon sx={{ fontSize: 18 }} />
               Hydrogen refuelling
             </Box>

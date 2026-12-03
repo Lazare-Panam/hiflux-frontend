@@ -58,7 +58,7 @@ export default function IndustriesSection() {
           }}
         >
           {/* Large photo with caption */}
-          <Box component={Link} href={`/applications/${current.slug}`} sx={{ position: "relative", display: "block", minHeight: { xs: 400, md: 500 }, color: "#fff", textDecoration: "none" }}>
+          <Box component={Link} href={`/applications#${current.slug}`} sx={{ position: "relative", display: "block", minHeight: { xs: 400, md: 500 }, color: "#fff", textDecoration: "none" }}>
             {ITEMS.map((it) => (
               <Image
                 key={it.slug}
@@ -96,7 +96,7 @@ export default function IndustriesSection() {
                 <Box component="li" key={it.slug}>
                   <Box
                     component={Link}
-                    href={`/applications/${it.slug}`}
+                    href={`/applications#${it.slug}`}
                     onMouseEnter={() => setActive(it.slug)}
                     onFocus={() => setActive(it.slug)}
                     sx={{

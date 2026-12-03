@@ -30,6 +30,12 @@ const nextConfig: NextConfig = {
         "/news/backwashing-filter-cycles-municipal-industrial",
         "/news/high-flow-industrial-water-filter-selection-guide",
       ].map((source) => ({ source, destination: "/products", permanent: true })),
+      // Application guides moved under /news (December 2026).
+      ...["hydrogen-refuelling", "wellhead-pressure-control", "research-and-testing", "chemical-processing", "power-generation"].map((slug) => ({
+        source: `/applications/${slug}`,
+        destination: `/news/${slug}-guide`,
+        permanent: true,
+      })),
       // The product API uses catalogId "regulators", but the canonical category
       // slug across the site is "high-pressure-regulators". Permanently redirect
       // the alias so the duplicate /products/regulators/... URLs collapse to one.

@@ -3,8 +3,11 @@ import { post as coneThread } from "./posts/high-pressure-cone-and-thread-fittin
 import { post as regulators } from "./posts/high-pressure-regulators-gpr-hpr-bpr-selection-guide";
 import { post as highViscosityFiltration } from "./posts/industrial-filtration-high-viscosity-fluids";
 import { post as chemicalProcessFiltration } from "./posts/how-to-specify-chemical-process-filtration";
+import { applicationGuides } from "./posts/applications";
 
 export const blogs: BlogData[] = [
+  // Application guides (moved from /applications/<slug>, December 2026)
+  ...applicationGuides,
   // November 2026 SEO content programme (targets from the Sept 2026 audit)
   chemicalProcessFiltration,
   // October 2026 SEO content programme (targets from the Sept 2026 audit)
@@ -174,7 +177,7 @@ export const blogs: BlogData[] = [
       },
       {
         heading: "Applications for High-Pressure Check Valves",
-        body: `Based on their stated function and pressure range, HIFLUX check valves may be considered for high-pressure gas and liquid systems requiring one-way flow, including:\n\n• High-pressure piping assemblies.\n• Pressure-testing equipment (see [research and testing](/applications/research-and-testing)).\n• Gas-handling systems, including [hydrogen refuelling](/applications/hydrogen-refuelling).\n• Hydraulic equipment.\n• Pump and intensifier systems.\n• Research equipment.\n• [Chemical and process systems](/applications/chemical-processing).\n• Oil and gas equipment, such as [wellhead and pressure control](/applications/wellhead-pressure-control).\n• Ultra-high-pressure installations.\n\nApplication suitability must be determined from the actual process conditions and the selected catalogue model.`,
+        body: `Based on their stated function and pressure range, HIFLUX check valves may be considered for high-pressure gas and liquid systems requiring one-way flow, including:\n\n• High-pressure piping assemblies.\n• Pressure-testing equipment (see [research and testing](/news/research-and-testing-guide)).\n• Gas-handling systems, including [hydrogen refuelling](/news/hydrogen-refuelling-guide).\n• Hydraulic equipment.\n• Pump and intensifier systems.\n• Research equipment.\n• [Chemical and process systems](/news/chemical-processing-guide).\n• Oil and gas equipment, such as [wellhead and pressure control](/news/wellhead-pressure-control-guide).\n• Ultra-high-pressure installations.\n\nApplication suitability must be determined from the actual process conditions and the selected catalogue model.`,
       },
       {
         heading: "Supporting Reliable One-Way Flow",

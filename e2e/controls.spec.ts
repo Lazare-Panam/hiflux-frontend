@@ -14,7 +14,7 @@ import { test, expect } from "@playwright/test";
 const SEED_PAGES = [
   "/",
   "/applications",
-  "/applications/hydrogen-refuelling",
+  "/news/hydrogen-refuelling-guide",
   "/products/high-pressure-fittings",
   "/products/high-pressure-tubing",
   "/products",

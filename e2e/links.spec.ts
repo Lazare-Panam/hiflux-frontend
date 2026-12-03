@@ -15,11 +15,11 @@ import { test, expect } from "@playwright/test";
 const SEED_PAGES = [
   "/",
   "/applications",
-  "/applications/hydrogen-refuelling",
-  "/applications/wellhead-pressure-control",
-  "/applications/research-and-testing",
-  "/applications/chemical-processing",
-  "/applications/power-generation",
+  "/news/hydrogen-refuelling-guide",
+  "/news/wellhead-pressure-control-guide",
+  "/news/research-and-testing-guide",
+  "/news/chemical-processing-guide",
+  "/news/power-generation-guide",
   "/products/high-pressure-fittings",
   "/products/high-pressure-tubing",
 ];
