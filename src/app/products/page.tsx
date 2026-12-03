@@ -16,10 +16,10 @@ import InsideHiflux, { type Cutaway } from "./components/InsideHiflux";
 import MadeByHiflux from "./components/MadeByHiflux";
 
 const RESOURCES = [
-  { title: "E-catalogue", text: "Specifications, pressure ratings and part numbers for the full HIFLUX range.", cta: "Download PDF", href: "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf", external: true, Icon: MenuBookOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/04-company/hiflux-product-display.webp", fit: "cover" },
-  { title: "Product index", text: "Every HIFLUX model in one searchable list, by part number.", cta: "Search models", href: "/product-index", Icon: ManageSearchOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/01-hiflux-products/needle-valves-group-2.webp", fit: "contain" },
-  { title: "Certifications", text: "ISO 9001, 14001 and 45001, and KS certification for hydrogen refuelling valves.", cta: "View certificates", href: "/certifications", Icon: VerifiedOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/03-certificates/ks-q-iso-9001-certificate.webp", fit: "contain" },
-  { title: "Cone and thread guide", text: "How high-pressure cone and thread connections work, and how to choose the right fitting.", cta: "Read the guide", href: "/news/high-pressure-cone-and-thread-fittings-guide", Icon: SchoolOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams/cone-and-thread-connection-cutaway-1.webp", fit: "contain" },
+  { title: "E-catalogue", text: "Specifications, pressure ratings and part numbers for the full HIFLUX range.", cta: "Download PDF", href: "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf", external: true, Icon: MenuBookOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/feature/product-display-wide.jpg", fit: "cover" },
+  { title: "Product index", text: "Every HIFLUX model in one searchable list, by part number.", cta: "Search models", href: "/product-index", Icon: ManageSearchOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/feature/regulator-valve-group.jpg", fit: "cover" },
+  { title: "Certifications", text: "ISO 9001, 14001 and 45001, and KS certification for hydrogen refuelling valves.", cta: "View certificates", href: "/certifications", Icon: VerifiedOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/Products/03-certificates/ks-q-iso-9001-certificate.webp", fit: "cover", certs: ["https://pblol2.blob.core.windows.net/hiflux/Products/03-certificates/ks-i-iso-14001-certificate.webp", "https://pblol2.blob.core.windows.net/hiflux/Products/03-certificates/ks-q-iso-9001-certificate.webp", "https://pblol2.blob.core.windows.net/hiflux/Products/03-certificates/iso-45001-certificate.webp"] },
+  { title: "Technical guides", text: "Guides on cone and thread fittings, check valves and regulators, plus company news.", cta: "Read the guides", href: "/news", Icon: SchoolOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/feature/pressure-gauge-closeup.jpg", fit: "cover" },
 ];
 
 // "Inside HIFLUX valves": cutaway drawings from the HIFLUX e-catalogue.
@@ -135,9 +135,20 @@ export default async function ProductsPage() {
                 "&:hover .go": { transform: "translateX(4px)" },
               }}
             >
-              <Box sx={{ position: "relative", height: 170, bgcolor: "#fff", borderBottom: `1px solid ${LINE}` }}>
-                <Image src={r.img} alt="" fill quality={90} sizes="(max-width: 600px) 100vw, 25vw" style={{ objectFit: r.fit as "cover" | "contain", padding: r.fit === "contain" ? 14 : 0 }} />
-              </Box>
+              {r.certs ? (
+                // The three ISO certificates, fanned out on a light panel
+                <Box sx={{ position: "relative", height: 170, overflow: "hidden", bgcolor: "#e8eff7", borderBottom: `1px solid ${LINE}` }}>
+                  {r.certs.map((c, i) => (
+                    <Box key={c} sx={{ position: "absolute", top: 18, left: `calc(50% + ${(i - 1) * 62}px - 52px)`, width: 104, height: 145, transform: `rotate(${(i - 1) * 7}deg)`, zIndex: i === 1 ? 2 : 1, boxShadow: "0 6px 16px rgba(0,40,80,0.18)", bgcolor: "#fff" }}>
+                      <Image src={c} alt="" fill quality={90} sizes="160px" style={{ objectFit: "cover", objectPosition: "top" }} />
+                    </Box>
+                  ))}
+                </Box>
+              ) : (
+                <Box sx={{ position: "relative", height: 170, bgcolor: "#fff", borderBottom: `1px solid ${LINE}` }}>
+                  <Image src={r.img} alt="" fill quality={90} sizes="(max-width: 600px) 100vw, 25vw" style={{ objectFit: r.fit as "cover" | "contain", padding: r.fit === "contain" ? 14 : 0 }} />
+                </Box>
+              )}
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1, flex: 1, p: { xs: 2.5, md: 3 } }}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   <r.Icon sx={{ fontSize: 24, color: BLUE }} />
