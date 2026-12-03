@@ -176,7 +176,7 @@ export function seriesProductGroupLd(opts: {
   maxPrice?: number | null;
   models?: number;
   /** Priced models, each listed as a variant with its own Offer. */
-  variants?: { sku: string; name: string; url: string; price: number }[];
+  variants?: { sku: string; name: string; url: string; price: number; image?: string; size?: string; material?: string }[];
   /** Spec names the models differ by, e.g. "Tube Size", "Body Material". */
   variesBy?: string[];
 }): JsonLd | null {
@@ -188,17 +188,31 @@ export function seriesProductGroupLd(opts: {
     "body material": "https://schema.org/material",
     material: "https://schema.org/material",
   };
-  const variesBy = [...new Set((opts.variesBy ?? []).map((n) => VARIES[n.toLowerCase()]).filter(Boolean))];
+  // Declare a variesBy property only when every priced variant carries its value:
+  // Google flags a variant missing a declared variesBy field as a critical error.
+  const priced = (opts.variants ?? []).filter((v) => v.price > 0);
+  const FIELD: Record<string, "size" | "material"> = {
+    "https://schema.org/size": "size",
+    "https://schema.org/material": "material",
+  };
+  const variesBy = [...new Set((opts.variesBy ?? []).map((n) => VARIES[n.toLowerCase()]).filter(Boolean))].filter(
+    (url) => priced.length > 0 && priced.every((v) => !!v[FIELD[url]]),
+  );
   // Quote-only models are left out: a Product without an Offer is a Search
   // Console error (see variantProductLd).
+  // Merchant listings need an image on every variant; fall back to the series photo.
   const hasVariant = (opts.variants ?? [])
-    .filter((v) => v.price > 0)
+    .filter((v) => v.price > 0 && (v.image || opts.image))
     .map((v) => ({
       "@type": "Product",
       "@id": `${v.url}#product`,
       name: v.name,
       sku: v.sku,
       url: v.url,
+      image: v.image || opts.image,
+      description: opts.description,
+      size: variesBy.includes("https://schema.org/size") ? v.size : undefined,
+      material: variesBy.includes("https://schema.org/material") ? v.material : undefined,
       brand: BRAND,
       offers: {
         "@type": "Offer",

@@ -50,7 +50,16 @@ async function variantsForSchema(productId: string, seriesUrl: string, seriesNam
   const v = await getProductVariants(productId).catch(() => null);
   return (v?.variants ?? []).map((m) => {
     const sku = m.specs['SKU'] ?? m.id;
-    return { sku, name: `HIFLUX ${sku} ${seriesName}`, url: `${seriesUrl}/variants/${sku}`, price: Number(m.specs['Price']) || 0 };
+    return {
+      sku,
+      name: `HIFLUX ${sku} ${seriesName}`,
+      url: `${seriesUrl}/variants/${sku}`,
+      price: Number(m.specs['Price']) || 0,
+      // Same photo the SKU page shows; Google requires an image on every variant.
+      image: v?.thumbnailImage || undefined,
+      size: m.specs['Tube Size'] ?? m.specs['Size'] ?? undefined,
+      material: m.specs['Body Material'] ?? m.specs['Material'] ?? undefined,
+    };
   });
 }
 
