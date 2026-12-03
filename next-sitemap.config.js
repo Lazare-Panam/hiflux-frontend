@@ -30,8 +30,9 @@ module.exports = {
           `${API_BASE}api/product/${catalogId}`,
         );
 
-        // /variants and /variants/<SKU> pages are self-canonical, so they are
-        // listed alongside their series page.
+        // Series pages and /variants/<SKU> pages are self-canonical, so they are
+        // listed. /variants itself canonicalises to its series page (one URL
+        // per series, Dec 2026), so it is left out.
         for (const product of catalog.products) {
           // Skip series whose detail isn't in the API yet (their page 404s).
           try {
@@ -48,10 +49,6 @@ module.exports = {
               `${API_BASE}api/product/${product.id}/variants`,
             );
 
-            // The models page only exists once the series has models.
-            if (variantData.variants?.length) {
-              result.push(await config.transform(config, `${base}/variants`));
-            }
             for (const variant of variantData.variants) {
               const slug = variant.specs?.["SKU"] ?? variant.id; // matches VariantDetail's lookup logic
               result.push(

@@ -1,7 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   Box,
   Typography,
@@ -30,11 +29,13 @@ import {
   useSeriesConfigurator,
   SERIES_BRIDGE,
   type ConfiguratorValue,
+  type ConfiguratorState,
+  type SeriesCategory,
 } from "@/api/useSeriesCatalog";
 import { useCartStore } from "@/store/useCartStore";
 import { categorySlug } from "@/api/catalogSlug";
 import { PRODUCT_STAGE } from "@/theme/brand";
-import { seriesHeading } from "./seriesSeo";
+import { SERIES_SEO, seriesHeading } from "./seriesSeo";
 
 const BRAND = "#0072BC";
 const MAXW = 1280;
@@ -173,35 +174,54 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function SeriesConfiguratorPage({
-  params,
+export default function SeriesConfigurator({
+  seriesId,
+  initialCategory = null,
+  initialConfig = null,
 }: {
-  params: Promise<{ seriesId: string }>;
+  seriesId: string;
+  // Fetched on the server so the first HTML already holds the specs and options.
+  initialCategory?: SeriesCategory | null;
+  initialConfig?: ConfiguratorState | null;
 }) {
-  const { seriesId } = use(params);
   const bridge = SERIES_BRIDGE[seriesId];
 
   // Resolve the SQL category by its stable name; its id is whatever the DB assigned.
-  const { data: category, isLoading: catLoading } = useSeriesCategoryByName(
-    bridge?.name ?? "",
+  // The server already sent the category, so it is only fetched when it didn't.
+  const { data: fetchedCategory, isLoading: catFetching } = useSeriesCategoryByName(
+    initialCategory ? "" : (bridge?.name ?? ""),
   );
-  const categoryId = category ? String(category.categoryId) : "";
+  const category = initialCategory ?? fetchedCategory;
+  const catLoading = !initialCategory && catFetching;
+  const resolvedId = category ? String(category.categoryId) : "";
   const addItem = useCartStore((s) => s.addItem);
 
   // A link can open the series with options already chosen, keyed by option name,
-  // e.g. /series/spc-ctrl-75k?opt.Valve+Type=Bleed+Valve (used by the cutaways on /products).
+  // e.g. /products/<family>/spc-ctrl-75k?opt.Valve+Type=Bleed+Valve (used by the cutaways on /products).
   // Only opt.* keys count, so tracking parameters (utm_*, gclid) are ignored.
-  const search = useSearchParams();
-  const [selection, setSelection] = useState<Record<string, string>>(() =>
-    Object.fromEntries([...search.entries()].filter(([k]) => k.startsWith("opt.")).map(([k, v]) => [k.slice(4), v])),
-  );
+  // The query is read after mount (not with useSearchParams) so the page stays
+  // statically rendered with its full HTML; the configurator waits for it.
+  const [selection, setSelection] = useState<Record<string, string>>({});
+  const [urlRead, setUrlRead] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const picked = Object.fromEntries([...q.entries()].filter(([k]) => k.startsWith("opt.")).map(([k, v]) => [k.slice(4), v]));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off read of the URL after hydration
+    if (Object.keys(picked).length) setSelection(picked);
+    setUrlRead(true);
+  }, []);
+  const categoryId = urlRead ? resolvedId : "";
   const [zoomOpen, setZoomOpen] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
 
-  const { data: config, isLoading: cfgLoading, isError, isFetching } = useSeriesConfigurator(
+  const { data: fetchedConfig, isLoading: cfgFetching, isFetching } = useSeriesConfigurator(
     categoryId,
     selection,
   );
+  // The server's default configuration shows until (or unless) the browser has
+  // its own answer, so the first HTML holds the full page, not a spinner.
+  const config = fetchedConfig ?? initialConfig ?? undefined;
+  const cfgLoading = !config && (cfgFetching || !urlRead);
 
   const toggle = (filterName: string, value: string) =>
     setSelection((prev) =>
@@ -225,11 +245,16 @@ export default function SeriesConfiguratorPage({
         <Typography component="h1" sx={{ fontSize: { xs: "2.3rem", md: "3.2rem" }, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em" }}>
           {seriesHeading(seriesId)}
         </Typography>
+        {SERIES_SEO[seriesId] && (
+          <Typography sx={{ mt: 2, maxWidth: 760, color: "text.secondary", fontSize: { xs: "1rem", md: "1.1rem" }, lineHeight: 1.6 }}>
+            {SERIES_SEO[seriesId].description}
+          </Typography>
+        )}
         {centered(<CircularProgress sx={{ color: BRAND }} />)}
       </Box>
     );
   if (!category) return centered(<Typography sx={{ color: "text.secondary" }}>This series isn’t available yet.</Typography>);
-  if (isError || !config) return centered(<Typography sx={{ color: "text.secondary" }}>Failed to load this series.</Typography>);
+  if (!config) return centered(<Typography sx={{ color: "text.secondary" }}>Failed to load this series.</Typography>);
 
   const name = category?.name ?? `Series ${seriesId}`;
   const options = config.options;
@@ -300,7 +325,7 @@ export default function SeriesConfiguratorPage({
             <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 1.5, mt: 2 }}>
               {[
                 { icon: VerifiedOutlinedIcon, t: "Genuine Hiflux", d: "Supplied direct from Hiflux UK" },
-                { icon: PictureAsPdfOutlinedIcon, t: "Documented", d: "Certificates with your order" },
+                { icon: PictureAsPdfOutlinedIcon, t: "Documented", d: "Certificates available on request" },
                 { icon: MailOutlinedIcon, t: "UK support", d: "Help choosing a spec" },
               ].map(({ icon: Icon, t, d }) => (
                 <Box key={t} sx={{ p: 1.75, borderRadius: "16px", bgcolor: "#F3F8FC", textAlign: "center" }}>

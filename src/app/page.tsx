@@ -17,7 +17,7 @@ import InsideHiflux from "./Landing/InsideHiflux";
 
 const TITLE = "High-Pressure Valves & Fittings to 150,000 psi | Hiflux UK";
 const DESCRIPTION =
-  "Authorised UK & EU distributor for HIFLUX Co., Ltd of Daejeon. Ultra high-pressure valves, fittings and tubing rated to 150,000 psi. Certificates with every order.";
+  "Authorised UK & EU distributor for HIFLUX Co., Ltd of Daejeon. Ultra high-pressure valves, fittings and tubing rated to 150,000 psi. Material certificates available on request.";
 const URL = "https://www.hiflux.uk.com";
 const OG_IMAGE =
   "https://pblol2.blob.core.windows.net/valvenok-images/products/hiflux/logo.png";

@@ -108,7 +108,7 @@ export default function CertificationMembership() {
               Manufacturer material certificates
             </Typography>
             <Typography sx={{ mt: 0.75, fontSize: "1rem", color: "text.secondary" }}>
-              Available on request with your order
+              Available on request
             </Typography>
             <Box sx={{ mt: 2.5 }}>
               <Box component={Link} href="/contact" sx={whiteButtonSx}>

@@ -175,8 +175,41 @@ export function seriesProductGroupLd(opts: {
   minPrice?: number | null;
   maxPrice?: number | null;
   models?: number;
+  /** Priced models, each listed as a variant with its own Offer. */
+  variants?: { sku: string; name: string; url: string; price: number }[];
+  /** Spec names the models differ by, e.g. "Tube Size", "Body Material". */
+  variesBy?: string[];
 }): JsonLd | null {
   const props = specsToProps(opts.specs);
+  // Only the properties Google accepts for variesBy; others are left out.
+  const VARIES: Record<string, string> = {
+    "tube size": "https://schema.org/size",
+    size: "https://schema.org/size",
+    "body material": "https://schema.org/material",
+    material: "https://schema.org/material",
+  };
+  const variesBy = [...new Set((opts.variesBy ?? []).map((n) => VARIES[n.toLowerCase()]).filter(Boolean))];
+  // Quote-only models are left out: a Product without an Offer is a Search
+  // Console error (see variantProductLd).
+  const hasVariant = (opts.variants ?? [])
+    .filter((v) => v.price > 0)
+    .map((v) => ({
+      "@type": "Product",
+      "@id": `${v.url}#product`,
+      name: v.name,
+      sku: v.sku,
+      url: v.url,
+      brand: BRAND,
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "GBP",
+        price: round2(v.price),
+        availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        priceValidUntil: PRICE_VALID_UNTIL,
+        url: v.url,
+      },
+    }));
   const hasPrice = typeof opts.minPrice === "number" && opts.minPrice > 0;
   if (!hasPrice) return null;
   const high =
@@ -196,6 +229,8 @@ export function seriesProductGroupLd(opts: {
     brand: BRAND,
     manufacturer: MANUFACTURER,
     additionalProperty: props.length ? props : undefined,
+    variesBy: variesBy.length ? variesBy : undefined,
+    hasVariant: hasVariant.length ? hasVariant : undefined,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "GBP",

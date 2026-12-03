@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import CtaBanner from "@/app/Common/CtaBanner";
 import { PRODUCT_STAGE } from "@/theme/brand";
@@ -75,9 +75,10 @@ function buildVariantSeo(
   const titleBase = [`${sku} ${productType}`, size, pressure]
     .filter(Boolean)
     .join(", ");
-  const title = (
-    (titleBase + " | Hiflux").length <= 60 ? `${titleBase} | Hiflux` : titleBase
-  ).toUpperCase();
+  // Brand first so every SKU title carries HIFLUX; normal case, not all capitals
+  // (both flagged in the Dec 2026 SEO fact check). " | Hiflux UK" only when it fits.
+  const branded = `HIFLUX ${titleBase}`;
+  const title = (branded + " | Hiflux UK").length <= 60 ? `${branded} | Hiflux UK` : branded;
 //
   // Ball valves (ball-med-20k): trunnion type, orifice + finish-version copy.
   // Finish "180" confirmed as the 180°C high-temp (PEEK seat) version.
@@ -97,14 +98,14 @@ function buildVariantSeo(
       .filter(Boolean)
       .join(", ");
 
-    let description = `${sku} trunnion high pressure ball valve`;
+    let description = `HIFLUX ${sku} trunnion high pressure ball valve`;
     if (size) description += `, ${size} tube`;
     if (orifice) description += `, ${orifice} orifice`;
     if (pressure) description += `, rated ${pressure}`;
     if (versionDesc) description += `, ${versionDesc}`;
-    description += priceStr
-      ? `. £${priceStr}, order online or request a quote.`
-      : `. Order online or request a quote.`;
+    // No price in meta descriptions: it goes stale on every price change and
+    // Google takes the price from the Offer schema (decided 3 Dec 2026).
+    description += priceStr ? `. Order online or request a quote.` : `. Request a quote.`;
 
     return { productType, title, h1, description };
   }
@@ -113,13 +114,11 @@ function buildVariantSeo(
   const seal = specs["Sealing Type"] || "";
   const h1 = [titleBase, seal && `${seal} Seal`].filter(Boolean).join(", ");
 
-  let description = `${sku} ${productType.toLowerCase()}`;
+  let description = `HIFLUX ${sku} ${productType.toLowerCase()}`;
   if (size) description += `, ${size} tube`;
   if (pressure) description += `, rated ${pressure}`;
   if (seal) description += `, ${seal.toLowerCase()} seal`;
-  description += priceStr
-    ? `. £${priceStr} per unit, order online or request a UK quote.`
-    : `. Order online or request a UK quote.`;
+  description += priceStr ? `. Order online or request a UK quote.` : `. Request a UK quote.`;
 
   return { productType, title, h1, description };
 }
@@ -151,6 +150,13 @@ export default async function VariantDetail({ params }: Props) {
 
   const data = await getProductVariants(productId).catch(() => null);
   const variant = data?.variants.find((v) => (v.specs["SKU"] ?? v.id) === sku);
+  if (data && !variant) {
+    // SKU URLs keep the case the data uses (some are lowercase, e.g. aov15cs02-s).
+    // A link or typed URL in another case (AOV15CS02-S, as printed in the
+    // catalogue) moves permanently to the real one instead of a 404.
+    const match = data.variants.find((v) => (v.specs["SKU"] ?? v.id).toLowerCase() === sku.toLowerCase());
+    if (match) permanentRedirect(`/products/${categorySlug(id)}/${productId}/variants/${match.specs["SKU"] ?? match.id}`);
+  }
   if (!data || !variant) notFound();
 
   const seo = buildVariantSeo(productId, sku, data.name, variant.specs);
@@ -238,7 +244,7 @@ export default async function VariantDetail({ params }: Props) {
               }}
             >
               <Box sx={{ position: "relative", aspectRatio: "1/1", background: PRODUCT_STAGE }}>
-                <Image src={data.thumbnailImage} alt={sku} fill style={{ objectFit: "contain", padding: 48, mixBlendMode: "multiply" }} />
+                <Image src={data.thumbnailImage} alt={`HIFLUX ${sku} ${seo.productType}`} fill style={{ objectFit: "contain", padding: 48, mixBlendMode: "multiply" }} />
               </Box>
             </Box>
           </Grid>
@@ -478,7 +484,7 @@ export default async function VariantDetail({ params }: Props) {
                         >
                           <Image
                             src={data.thumbnailImage}
-                            alt={itemSku}
+                            alt={`HIFLUX ${itemSku}`}
                             fill
                             style={{ objectFit: "contain", padding: 16, mixBlendMode: "multiply" }}
                           />

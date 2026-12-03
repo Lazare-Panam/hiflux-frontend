@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { SERIES_BRIDGE } from "./src/api/seriesBridge";
+import { categorySlug } from "./src/api/catalogSlug";
 
 const nextConfig: NextConfig = {
   images: {
@@ -18,6 +20,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One URL per series (SEO fix list, Dec 2026): the configurator lives at
+      // /products/<family>/<series>, and the old /series/<id> URLs move there
+      // permanently (308; the ?opt.* query string is passed through).
+      ...Object.entries(SERIES_BRIDGE).map(([id, { catalog }]) => ({
+        source: `/series/${id}`,
+        destination: `/products/${categorySlug(catalog)}/${id}`,
+        permanent: true,
+      })),
       // The memberships overview was replaced by one page per association.
       { source: "/memberships", destination: "/memberships/hea", permanent: true },
       // Filtration pages and water-treatment posts removed Oct 2026: HIFLUX

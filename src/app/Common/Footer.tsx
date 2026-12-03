@@ -28,23 +28,23 @@ const FOOTER_COLUMNS = [
     links: [
       {
         label: "Needle Valve",
-        href: "/series/ndl-ultra-100k",
+        href: "/products/high-pressure-valves/ndl-ultra-100k",
       },
       {
         label: "Check Valve",
-        href: "/series/chk-ultra-100k",
+        href: "/products/high-pressure-valves/chk-ultra-100k",
       },
       {
         label: "Ball Valve",
-        href: "/series/ball-med-20k",
+        href: "/products/high-pressure-valves/ball-med-20k",
       },
       {
         label: "Air Operated Valve",
-        href: "/series/aov-nc-60k",
+        href: "/products/high-pressure-valves/aov-nc-60k",
       },
       {
         label: "Safety Valve",
-        href: "/series/saf-rel-factory-60k",
+        href: "/products/high-pressure-valves/saf-rel-factory-60k",
       },
     ],
   },
@@ -53,42 +53,42 @@ const FOOTER_COLUMNS = [
     links: [
       {
         label: "Fitting",
-        href: "/series/fit-ultra-150k",
+        href: "/products/high-pressure-fittings/fit-ultra-150k",
       },
       {
         label: "Fitting Accessory",
-        href: "/series/acc-ultra-150k",
+        href: "/products/high-pressure-fittings/acc-ultra-150k",
       },
       {
         label: "Manifold Block",
-        href: "/series/mfb-high-60k",
+        href: "/products/high-pressure-fittings/mfb-high-60k",
       },
-      { label: "Tube", href: "/series/tube-ultra-100k" },
+      { label: "Tube", href: "/products/high-pressure-tubing/tube-ultra-100k" },
       {
         label: "Nipple",
-        href: "/series/nip-ultra-100k",
+        href: "/products/high-pressure-tubing/nip-ultra-100k",
       },
     ],
   },
   {
     heading: "Union & Adapters",
     links: [
-      { label: "Union", href: "/series/unn-ff-60k" },
+      { label: "Union", href: "/products/union-adapters/unn-ff-60k" },
       {
         label: "Adapter - Male to Male",
-        href: "/series/adp-mm-60k",
+        href: "/products/union-adapters/adp-mm-60k",
       },
       {
         label: "Adapter - Male to Female",
-        href: "/series/adp-mf-60k",
+        href: "/products/union-adapters/adp-mf-60k",
       },
       {
         label: "Bulkhead Union",
-        href: "/series/adp-bulkhead-60k",
+        href: "/products/union-adapters/adp-bulkhead-60k",
       },
       {
         label: "Adapter - LOK to Female",
-        href: "/series/adp-lokf-f-20k",
+        href: "/products/union-adapters/adp-lokf-f-20k",
       },
     ],
   },
@@ -101,24 +101,24 @@ const FOOTER_COLUMNS = [
       },
       {
         label: "High Pressure Regulator",
-        href: "/series/hpr-10000",
+        href: "/products/high-pressure-regulators/hpr-10000",
       },
       {
         label: "Back Pressure Regulator",
-        href: "/series/bpr-15000",
+        href: "/products/high-pressure-regulators/bpr-15000",
       },
       {
         label: "Air Operated Back Pressure Regulator",
-        href: "/series/abpr-10000",
+        href: "/products/high-pressure-regulators/abpr-10000",
       },
     ],
   },
   {
     heading: "LOK Fittings & Valves",
     links: [
-      { label: "LOK Tube", href: "/series/lok-tube" },
-      { label: "LOK Tube Fittings", href: "/series/lok-tube-fittings" },
-      { label: "LOK Valves", href: "/series/lok-valves" },
+      { label: "LOK Tube", href: "/products/lok-fittings-valves/lok-tube" },
+      { label: "LOK Tube Fittings", href: "/products/lok-fittings-valves/lok-tube-fittings" },
+      { label: "LOK Valves", href: "/products/lok-fittings-valves/lok-valves" },
     ],
   },
   {
@@ -126,7 +126,7 @@ const FOOTER_COLUMNS = [
     links: [
       {
         label: "Pressure Gauge",
-        href: "/series/pressure-gauge",
+        href: "/products/pressure-temp-flow/pressure-gauge",
       },
       {
         label: "Thermocouple",

@@ -209,7 +209,7 @@ const LABEL_SHORT = (t: string) => t.replace(/^High Pressure /, "").replace(/^Hi
 const SERVICE = [
   { Icon: SellOutlinedIcon, text: "Prices online for standard items" },
   { Icon: RequestQuoteOutlinedIcon, text: "Quotes for projects and volumes" },
-  { Icon: VerifiedOutlinedIcon, text: "Documentation with every order" },
+  { Icon: VerifiedOutlinedIcon, text: "Certificates available on request" },
   { Icon: SupportAgentOutlinedIcon, text: "UK technical support" },
 ];
 

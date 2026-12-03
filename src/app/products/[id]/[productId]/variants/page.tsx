@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/app/products/data/categories";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import { getProductDetail } from "@/api/useProductDetail";
+import { SERIES_BRIDGE } from "@/api/seriesBridge";
 import VariantsBrowser from "./components/VariantsBrowser";
 
 // Cache the rendered page (ISR): built on the first visit, then served from
@@ -36,13 +37,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const count = data.variants?.length ?? 0;
   const title = `${data.name} — Models & Specs`;
   const description = `Compare ${count} ${data.name} model${count !== 1 ? "s" : ""} from Hiflux UK — specifications, pressure ratings and materials.`;
-  const url = `https://www.hiflux.uk.com/products/${categorySlug(id)}/${productId}/variants`;
-  // Self-canonical, consistent with the SKU pages (see variants/[sku]/page.tsx).
+  const family = categorySlug(SERIES_BRIDGE[productId]?.catalog ?? id);
+  const url = `https://www.hiflux.uk.com/products/${family}/${productId}/variants`;
+  // Canonical points at the series page: one indexed URL per series (SEO fix
+  // list, Dec 2026). The models list is a view of the same series.
+  const canonical = `https://www.hiflux.uk.com/products/${family}/${productId}`;
   const images = data.thumbnailImage ? [data.thumbnailImage] : undefined;
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical },
     openGraph: { type: "website", siteName: "Hiflux UK", title, description, url, images },
     twitter: { card: "summary_large_image", title, description, images },
   };

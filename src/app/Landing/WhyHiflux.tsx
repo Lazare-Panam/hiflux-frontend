@@ -31,7 +31,7 @@ const REASONS = [
   {
     title: "Documented and traceable",
     photo: { src: "https://pblol2.blob.core.windows.net/hiflux/Products/01-hiflux-products/fittings-elbow-tee-cross-group.webp", fit: "contain", alt: "HIFLUX fittings stamped with catalogue and serial numbers", credit: "HIFLUX Co., Ltd", creditUrl: "" },
-    text: "Manufacturer material certificates traceable to the batch, available on request with your order.",
+    text: "Manufacturer material certificates traceable to the batch, available on request.",
     href: "/certifications",
   },
   {
