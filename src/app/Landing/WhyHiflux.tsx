@@ -13,8 +13,7 @@ import { CONTENT_MAX, LINE, PANEL_BLUE, RADIUS, SectionTitle, sectionFont } from
 // light-blue text panel (no product cut-outs, so nothing repeats the product
 // sections below). Every claim is taken from existing
 // site copy (about, certifications, category and hero text).
-// Photos: free-licence images from Wikimedia Commons, hosted in our blob
-// (hiflux/Homepage/). Credits are listed on /image-credits (footer link).
+// Photos: HIFLUX Co., Ltd's own photos (from hiflux.net), hosted in our blob.
 
 const REASONS = [
   {
@@ -37,7 +36,7 @@ const REASONS = [
   },
   {
     title: "Hydrogen specialist",
-    photo: { src: "https://pblol2.blob.core.windows.net/hiflux/Homepage/why-hydrogen-station.jpg", alt: "Hydrogen refuelling station", credit: "Syced, CC0", creditUrl: "https://commons.wikimedia.org/wiki/File:Hydrogen_recharging_station,_by_Iwatani_in_Ariake.jpg" },
+    photo: { src: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/feature/dispenser-valves-closeup.jpg", alt: "HIFLUX needle valves on a hydrogen dispenser", credit: "HIFLUX Co., Ltd", creditUrl: "" },
     text: "A designated Hydrogen Specialist Company under Korea's MOTIE, with KS-certified manual valves for hydrogen refuelling stations.",
     href: "/applications/hydrogen-refuelling",
   },
@@ -49,7 +48,7 @@ const REASONS = [
   },
   {
     title: "Special materials",
-    photo: { src: "https://pblol2.blob.core.windows.net/hiflux/Homepage/why-materials-machine-shop.jpg", alt: "Machine shop with metal lathes", credit: "NOIRLab/NSF/AURA/T. Slovinský, CC BY 4.0", creditUrl: "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Machine_Shop_(6V6A0724-CC).jpg" },
+    photo: { src: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/factory/factory-05.jpg", alt: "Bar stock racked in the HIFLUX factory", credit: "HIFLUX Co., Ltd", creditUrl: "" },
     text: "316 stainless steel as standard, with Hastelloy, Inconel 600/625/825, Nickel 200 and Titanium where the service requires them.",
     href: "/products",
   },

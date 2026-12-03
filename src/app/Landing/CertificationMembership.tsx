@@ -123,7 +123,7 @@ export default function CertificationMembership() {
           </Box>
         </Box>
         <Box sx={{ position: "relative", minHeight: { xs: 240, md: 300 }, bgcolor: "#1d2a36", overflow: "hidden" }}>
-          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-engineers.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <Box component="video" autoPlay muted loop playsInline aria-hidden src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-hiflux-inspection.mp4" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         </Box>
       </Box>
     </Box>

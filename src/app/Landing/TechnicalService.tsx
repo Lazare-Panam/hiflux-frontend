@@ -35,7 +35,7 @@ export default function TechnicalService() {
             loop
             playsInline
             aria-hidden
-            src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-cnc-milling.mp4"
+            src="https://pblol2.blob.core.windows.net/hiflux/Homepage/video-hiflux-cnc-milling.mp4"
             sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
           />
         </Box>
