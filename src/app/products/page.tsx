@@ -106,9 +106,9 @@ export default async function ProductsPage() {
   return (
     <Box sx={{ ...sectionFont, bgcolor: "#fff", "& .MuiTypography-root": { textTransform: "none" } }}>
       <ProductsExplorer categories={explorer} />
-      <MadeByHiflux />
-
       <InsideHiflux items={CUTAWAYS} />
+
+      <MadeByHiflux />
 
       {/* Resources (Swagelok-style): everything an engineer needs besides the parts */}
       <Box component="section" sx={{ py: { xs: 6, md: 9 } }}>
