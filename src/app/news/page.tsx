@@ -102,7 +102,7 @@ const readMinutes = (b: (typeof blogs)[number]) => {
 
 // Blog covers and application photos fill their box; anything else shows whole.
 const isCutout = (b: (typeof blogs)[number]) =>
-  !b.heroImage.startsWith("/news/covers/") && !b.heroImage.startsWith("/applications/");
+  !b.heroImage.startsWith("https://pblol2.blob.core.windows.net/hiflux/News/covers/") && !b.heroImage.startsWith("/applications/");
 
 // Date and reading time under a title.
 function Meta({ blog }: { blog: (typeof blogs)[number] }) {
@@ -151,8 +151,8 @@ export default function NewsPage() {
           loop
           playsInline
           aria-hidden
-          poster="/news/hero-drawings.jpg"
-          src="/news/hero-drawings.mp4"
+          poster="https://pblol2.blob.core.windows.net/hiflux/News/hero-drawings.jpg"
+          src="https://pblol2.blob.core.windows.net/hiflux/News/hero-drawings.mp4"
           sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: { xs: "72% center", md: "center 38%" } }}
         />
         <Box

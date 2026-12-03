@@ -9,7 +9,7 @@ export const post: BlogData = {
     "How high pressure cone and thread fittings seal, how to choose glands, collars and sleeves from 10,000 to 150,000 psi, and the assembly mistakes to avoid.",
   date: "October 2, 2026",
   category: "Fittings",
-  heroImage: "/news/covers/high-pressure-cone-and-thread-fittings-guide.jpg",
+  heroImage: "https://pblol2.blob.core.windows.net/hiflux/News/covers/high-pressure-cone-and-thread-fittings-guide.jpg",
   excerpt:
     "High pressure cone and thread fittings join tube to valves, fittings and manifold blocks with a metal-to-metal seal rather than an elastomer. This guide explains how the connection works, how the HIFLUX range is split by pressure class from 10,000 to 150,000 psi, and what to check when specifying, preparing and assembling a joint.",
   tags: [

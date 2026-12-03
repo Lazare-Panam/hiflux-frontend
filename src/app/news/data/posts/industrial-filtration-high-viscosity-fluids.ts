@@ -12,7 +12,7 @@ export const post: BlogData = {
   // Stand-in: reuses the generic editorial blog hero (no filtration-specific image
   // exists in the asset library yet). Swap for a commissioned filtration diagram —
   // a viscosity vs pressure-drop graph or a staged-filtration schematic — before publishing.
-  heroImage: "/news/covers/industrial-filtration-high-viscosity-fluids.jpg",
+  heroImage: "https://pblol2.blob.core.windows.net/hiflux/News/covers/industrial-filtration-high-viscosity-fluids.jpg",
   excerpt:
     "Filtering a thick fluid is not the same as filtering water. The pressure drop across a filter element rises in proportion to the fluid's viscosity, so a filter that behaves perfectly on a thin fluid can starve a pump on a viscous one. This guide explains why viscosity changes the rules, then covers strainers and filters, surface and depth media, magnetic separation, temperature and shear, sizing, and the problems that most often show up in service.",
   tags: [
