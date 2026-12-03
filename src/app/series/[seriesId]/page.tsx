@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Box,
   Typography,
@@ -187,7 +188,13 @@ export default function SeriesConfiguratorPage({
   const categoryId = category ? String(category.categoryId) : "";
   const addItem = useCartStore((s) => s.addItem);
 
-  const [selection, setSelection] = useState<Record<string, string>>({});
+  // A link can open the series with options already chosen, keyed by option name,
+  // e.g. /series/spc-ctrl-75k?opt.Valve+Type=Bleed+Valve (used by the cutaways on /products).
+  // Only opt.* keys count, so tracking parameters (utm_*, gclid) are ignored.
+  const search = useSearchParams();
+  const [selection, setSelection] = useState<Record<string, string>>(() =>
+    Object.fromEntries([...search.entries()].filter(([k]) => k.startsWith("opt.")).map(([k, v]) => [k.slice(4), v])),
+  );
   const [zoomOpen, setZoomOpen] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
 
