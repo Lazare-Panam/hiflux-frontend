@@ -113,7 +113,7 @@ export const EXPO_PHOTOS = [
   { src: `${B}/feature/expo-booth-wide.jpg`, alt: "HIFLUX stand with valves and fittings on display" },
   { src: `${B}/exhibitions/expo-02.jpg`, alt: "HIFLUX stand in the Korea pavilion" },
   { src: `${B}/exhibitions/expo-03.jpg`, alt: "Visitors at the HIFLUX stand" },
-  { src: `${B}/feature/expo-visitors-portrait.jpg`, alt: "HIFLUX team talking to visitors" },
+  { src: `${B}/feature/world-hydrogen-expo-booth-wide.jpg`, alt: "HIFLUX team talking to visitors at World Hydrogen Expo" },
 ];
 
 export const EXPOS = ["H2 MEET", "NANO KOREA", "COPHEX", "Valve World Americas", "Valve World Asia", "OFFSHORE KOREA", "K-BATTERY SHOW", "ENTECH Vietnam", "China International Hydrogen Energy Expo", "Environment & Energy Tech"];

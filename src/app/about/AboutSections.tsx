@@ -28,6 +28,7 @@ import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import { BLUE, BLUE_DARK, GREY_BG, LINE, PANEL_BLUE } from "@/app/Landing/ui";
 import SectionHeader from "@/app/products/components/sections/SectionHeader";
 import Wide from "@/app/products/components/sections/Wide";
+import SwipeRail from "@/app/products/components/sections/SwipeRail";
 import { EYEBROW } from "@/app/products/components/sections/PageHero";
 import { B, CEO_QUOTE, CLIENTS, CORE_VALUES, EQUIPMENT, EXPOS, EXPO_PHOTOS, FACTORY_PHOTOS, HERO_FACTS, LAB_PHOTOS, NETWORK, PATENTS, PROCESS, PROFILE, SOURCE, TIMELINE } from "./data";
 
@@ -1039,123 +1040,101 @@ export function Factory() {
 
 /* ------------------------------------------------------------- R&D */
 
+/** What each R&D photo shows (LAB_PHOTOS order) and what it checks. */
+const LAB_KIT = [
+  { name: "Pressure Test Bench", text: "Valves and fittings pressure tested before they ship" },
+  { name: "Contour Measuring", text: "Checks cone and thread profiles against the drawing" },
+  { name: "Coordinate Measuring", text: "3D measurement of machined bodies to tight tolerances" },
+  { name: "Helium Leak Detector", text: "Finds leaks far too small to see under water" },
+];
+
 export function Research() {
+  const patents = [...PATENTS].sort((x, y) => Number(y.year) - Number(x.year));
+  const years = PATENTS.map((p) => Number(p.year));
+  const stats = [
+    { value: "2014", label: "R&D Centre Founded" },
+    { value: String(PATENTS.length), label: "Patents Shown Below" },
+    { value: `${Math.min(...years)}–${Math.max(...years)}`, label: "Years Granted" },
+  ];
   return (
     <Box component="section" sx={{ bgcolor: PANEL_BLUE, py: { xs: 6, md: 10 } }}>
       <Wide>
-        <Box
-          sx={{
-            display: "grid",
-            gap: { xs: 4, md: 7 },
-            gridTemplateColumns: {
-              xs: "1fr",
-              lg: "minmax(0, 1fr) minmax(0, 1.1fr)",
-            },
-            alignItems: "center",
-          }}
-        >
-          <Box
-            sx={{
-              display: "grid",
-              gap: 1.5,
-              gridTemplateColumns: "repeat(2, 1fr)",
-              order: { xs: 2, lg: 1 },
-            }}
-          >
-            {LAB_PHOTOS.map((src, i) => (
-              <Box
-                key={src}
-                sx={{
-                  position: "relative",
-                  aspectRatio: "1 / 1",
-                  borderRadius: "8px",
-                  overflow: "hidden",
-                  bgcolor: "#fff",
-                  boxShadow: "0 10px 26px rgba(0,40,90,0.08)",
-                  mt: { sm: i % 2 ? 4 : 0 },
-                  mb: { sm: i % 2 ? 0 : 4 },
-                }}
-              >
-                <Image src={src} alt="Testing and measuring equipment in the HIFLUX R&D centre" fill sizes="(max-width: 1200px) 50vw, 22vw" style={{ objectFit: "cover" }} />
+        {/* Header and figures */}
+        <Box sx={{ display: "grid", gap: { xs: 3, md: 6 }, gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1.25fr) minmax(0, 1fr)" }, alignItems: "end" }}>
+          <SectionHeader
+            eyebrow="R&D Centre"
+            title="Research That Ends Up In The Product"
+            sub="HIFLUX's research institute, set up in 2014, works on localising core ultra-high pressure technology and keeps improving existing products. Its patents cover valves we sell today."
+          />
+          <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", bgcolor: "#fff", borderRadius: "8px", border: `1px solid ${LINE}`, mb: { lg: 4 }, overflow: "hidden" }}>
+            {stats.map((st, i) => (
+              <Box key={st.label} sx={{ px: { xs: 1.5, md: 2.5 }, py: { xs: 1.75, md: 2.25 }, borderLeft: i ? `1px solid ${LINE}` : 0 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: { xs: "1.25rem", md: "1.6rem" }, color: BLUE, lineHeight: 1.1, whiteSpace: "nowrap" }}>{st.value}</Typography>
+                <Typography sx={{ mt: 0.5, fontSize: { xs: "0.72rem", md: "0.8rem" }, fontWeight: 600, color: "text.secondary", lineHeight: 1.3 }}>{st.label}</Typography>
               </Box>
             ))}
           </Box>
-          <Box sx={{ order: { xs: 1, lg: 2 } }}>
-            <SectionHeader
-              eyebrow="R&D Centre"
-              title="Research That Ends Up In The Product"
-              sub="HIFLUX's research institute, set up in 2014, works on localising core ultra-high pressure technology and keeps improving existing products. Its patents cover valves we sell today."
-            />
-            <Typography
-              sx={{
-                fontSize: "0.75rem",
-                fontWeight: 800,
-                letterSpacing: "0.1em",
-                color: "text.secondary",
-                mb: 0.5,
-              }}
-            >
-              Selected Patents
-            </Typography>
+        </Box>
+
+        {/* Test and measuring equipment */}
+        <SwipeRail cardWidth="72%" sx={{ mt: { xs: 1, md: 2 }, display: "grid", gap: 2, gridTemplateColumns: { sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" } }}>
+          {LAB_PHOTOS.map((src, i) => (
             <Box
-              component="ol"
+              key={src}
               sx={{
-                listStyle: "none",
-                p: 0,
-                m: 0,
-                display: "grid",
-                columnGap: 4,
-                gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)" },
+                bgcolor: "#fff",
+                borderRadius: "8px",
+                border: `1px solid ${LINE}`,
+                overflow: "hidden",
+                transition: "transform 0.25s ease, box-shadow 0.25s ease",
+                "&:hover": { transform: "translateY(-4px)", boxShadow: "0 14px 30px rgba(0,40,90,0.10)" },
               }}
             >
-              {PATENTS.map((p) => (
-                <Box
-                  component="li"
-                  key={p.no}
-                  sx={{
-                    display: "flex",
-                    gap: 2,
-                    alignItems: "baseline",
-                    py: 1.75,
-                    borderBottom: "1px solid rgba(0,114,188,0.18)",
-                  }}
-                >
-                  <Box
-                    sx={{
-                      flexShrink: 0,
-                      width: 44,
-                      fontWeight: 800,
-                      fontSize: "1.05rem",
-                      color: BLUE,
-                    }}
-                  >
-                    {p.year}
-                  </Box>
-                  <Box>
-                    <Typography
-                      sx={{
-                        fontWeight: 700,
-                        fontSize: "0.95rem",
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {p.title}
-                    </Typography>
-                    <Typography
-                      className="no-caps"
-                      sx={{
-                        mt: 0.25,
-                        fontSize: "0.8rem",
-                        color: "text.secondary",
-                      }}
-                    >
-                      Korean patent No. {p.no}
-                    </Typography>
-                  </Box>
-                </Box>
-              ))}
+              <Box sx={{ position: "relative", aspectRatio: "4 / 3", m: 1.5, mb: 0, borderRadius: "6px", bgcolor: "#fff" }}>
+                <Image src={src} alt={`${LAB_KIT[i]?.name ?? "Test equipment"} in the HIFLUX R&D centre`} fill sizes="(max-width: 600px) 72vw, (max-width: 1200px) 50vw, 25vw" style={{ objectFit: "contain", padding: "10px" }} />
+              </Box>
+              <Box sx={{ px: 2.25, pt: 1.5, pb: 2.25, borderTop: `1px solid ${LINE}`, mt: 1.5 }}>
+                <Typography sx={{ fontWeight: 800, fontSize: "0.98rem", color: "#0B2540" }}>{LAB_KIT[i]?.name}</Typography>
+                <Typography sx={{ mt: 0.4, fontSize: "0.84rem", color: "text.secondary", lineHeight: 1.5 }}>{LAB_KIT[i]?.text}</Typography>
+              </Box>
             </Box>
-          </Box>
+          ))}
+        </SwipeRail>
+
+        {/* Patents */}
+        <Box sx={{ mt: { xs: 5, md: 7 }, display: "flex", alignItems: "center", gap: 2, mb: 2.5 }}>
+          <Typography sx={{ ...EYEBROW, color: BLUE, whiteSpace: "nowrap" }}>Selected Patents</Typography>
+          <Box sx={{ flex: 1, height: "1px", bgcolor: "rgba(0,83,155,0.18)" }} />
+        </Box>
+        <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" } }}>
+          {patents.map((p) => (
+            <Box
+              component="li"
+              key={p.no}
+              sx={{
+                position: "relative",
+                display: "flex",
+                flexDirection: "column",
+                p: { xs: 2.25, md: 2.75 },
+                bgcolor: "#fff",
+                borderRadius: "8px",
+                border: `1px solid ${LINE}`,
+                overflow: "hidden",
+                transition: "border-color 0.2s ease, transform 0.2s ease",
+                "&::before": { content: '""', position: "absolute", left: 0, top: 0, bottom: 0, width: 3, bgcolor: BLUE },
+                "&:hover": { borderColor: BLUE, transform: "translateY(-3px)" },
+              }}
+            >
+              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+                <Box sx={{ px: 1.1, py: 0.35, borderRadius: "999px", bgcolor: "rgba(0,83,155,0.08)", color: BLUE, fontWeight: 800, fontSize: "0.8rem" }}>{p.year}</Box>
+                <VerifiedOutlinedIcon sx={{ fontSize: 20, color: "rgba(0,83,155,0.45)" }} />
+              </Box>
+              <Typography sx={{ mt: 1.5, fontWeight: 700, fontSize: "1rem", lineHeight: 1.4, color: "#0B2540", flex: 1 }}>{p.title}</Typography>
+              <Typography className="no-caps" sx={{ mt: 1.5, pt: 1.25, borderTop: `1px dashed ${LINE}`, fontSize: "0.78rem", color: "text.secondary", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
+                Korean patent No. {p.no}
+              </Typography>
+            </Box>
+          ))}
         </Box>
       </Wide>
     </Box>
@@ -1505,15 +1484,46 @@ export function ClientsNetwork() {
                 );
               })}
             </Box>
-            {/* Fills the rest of the panel so it ends level with the network map. */}
-            <Box sx={{ position: "relative", flex: 1, minHeight: { xs: 220, lg: 240 }, mt: 4, borderRadius: "8px", overflow: "hidden", bgcolor: GREY_BG }}>
-              <Image src={`${B}/feature/test-rig-valves.jpg`} alt="HIFLUX valves and fittings installed on a high pressure test rig" fill sizes="(max-width: 1200px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: "center 40%" }} />
-              <Box aria-hidden sx={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,25,50,0) 45%, rgba(0,25,50,0.55) 100%)" }} />
-              <Box sx={{ position: "absolute", left: { xs: 16, md: 24 }, right: { xs: 16, md: 24 }, bottom: { xs: 14, md: 20 }, color: "#fff" }}>
-                <Typography sx={{ ...EYEBROW, color: "rgba(255,255,255,0.85)" }}>Where HIFLUX Works</Typography>
-                <Typography sx={{ mt: 0.5, fontWeight: 700, fontSize: { xs: "1rem", md: "1.15rem" }, lineHeight: 1.4, textShadow: "0 2px 12px rgba(0,0,0,0.3)" }}>
-                  Chemicals · Shipbuilding · Power · Electronics · Waterjet · Research
+            {/* Fills the rest of the panel so it ends level with the network map:
+                turns the customer list into a next step for UK and EU buyers. */}
+            <Box
+              sx={{
+                flex: 1,
+                mt: 4,
+                p: { xs: 2.5, md: 3.5 },
+                borderRadius: "8px",
+                border: `1px solid ${LINE}`,
+                background: "radial-gradient(120% 140% at 100% 0%, #E3EEF8 0%, #F3F7FB 55%, #FFFFFF 100%)",
+                display: "flex",
+                flexDirection: { xs: "column", md: "row" },
+                alignItems: { md: "center" },
+                gap: { xs: 2.5, md: 4 },
+              }}
+            >
+              <Box sx={{ flex: 1 }}>
+                <Typography sx={{ ...EYEBROW, color: BLUE }}>Same Parts, Supplied Locally</Typography>
+                <Typography sx={{ mt: 1, fontWeight: 800, fontSize: { xs: "1.15rem", md: "1.35rem" }, lineHeight: 1.3, color: "#0B2540" }}>
+                  Working On A Similar Project In The UK Or EU?
                 </Typography>
+                <Typography sx={{ mt: 1, fontSize: "0.93rem", color: "text.secondary", lineHeight: 1.65 }}>
+                  We supply the same HIFLUX valves, fittings and tubing these labs and plants use, with quotes, delivery and engineering support from the UK.
+                </Typography>
+              </Box>
+              <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "column" }, gap: 1.25, flexShrink: 0 }}>
+                <Box
+                  component={Link}
+                  href="/contact"
+                  sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 2.5, py: 1.25, borderRadius: "6px", bgcolor: BLUE, color: "#fff", fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", whiteSpace: "nowrap", transition: "background-color 0.2s ease", "&:hover": { bgcolor: BLUE_DARK } }}
+                >
+                  Talk To An Engineer <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                </Box>
+                <Box
+                  component={Link}
+                  href="/products"
+                  sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", px: 2.5, py: 1.25, borderRadius: "6px", border: `1px solid ${BLUE}`, color: BLUE, bgcolor: "#fff", fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", whiteSpace: "nowrap", "&:hover": { bgcolor: "#F3F7FB" } }}
+                >
+                  Browse Products
+                </Box>
               </Box>
             </Box>
           </Box>
@@ -1574,7 +1584,7 @@ export function Exhibitions() {
                 "&:hover img": { transform: "scale(1.04)" },
               }}
             >
-              <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 1200px) 100vw, 50vw" : "(max-width: 600px) 100vw, 25vw"} style={{ objectFit: "cover" }} />
+              <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(max-width: 1200px) 100vw, 50vw" : "(max-width: 600px) 100vw, 25vw"} style={{ objectFit: "cover", objectPosition: "center 30%" }} />
             </Box>
           ))}
         </Box>
