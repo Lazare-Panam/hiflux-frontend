@@ -2,6 +2,7 @@ import type { ProductCatalog, ProductItem } from "@/api/useProductCatalog";
 import { getSeriesSummaries, summariseSubset, type SeriesSummary } from "./seriesSummary";
 import type { GridCard } from "./SeriesGrid";
 import { EXTRA_CARDS, SUBGROUPS } from "../../data/categoryExtras";
+import { seriesPhoto } from "../../data/seriesPhotos";
 
 export type CategoryCards = {
   /** The category's own series that have a detail record. */
@@ -44,7 +45,8 @@ export async function getCategoryCards(data: ProductCatalog, id: string): Promis
   const cards: GridCard[] = [
     ...products.map((p) => ({
       key: p.id,
-      product: p,
+      // Our sharper photo where the API's is a small one (data/seriesPhotos).
+      product: { ...p, thumbnailImage: seriesPhoto(p.id) ?? p.thumbnailImage },
       summary: summaries[p.id],
       href: `/products/${id}/${p.id}`,
       type: p.tag ?? p.name,

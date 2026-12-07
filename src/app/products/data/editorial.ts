@@ -41,7 +41,6 @@ export type CategoryEditorial = {
 };
 
 const REQUEST_QUOTE: CTA = { label: "Request a Quote", href: CONTACT };
-const SPEAK_ENGINEER: CTA = { label: "Speak to an Engineer", href: CONTACT };
 const DOWNLOAD_CATALOGUE: CTA = {
   label: "Download the Catalogue",
   href: CATALOG_PDF,
@@ -129,64 +128,6 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
       ],
       ctas: [REQUEST_QUOTE, DOWNLOAD_CATALOGUE],
     },
-    below: [
-      {
-        type: "bullets",
-        heading: "Tube or nipple?",
-        paragraphs: [
-          `Both connect into the same fittings; the difference is who prepares the ends.`,
-        ],
-        items: [
-          `Tube is supplied plain and coned and threaded on site using a HIFLUX tooling set. This gives you exact lengths and the ability to rework a rig, but requires the tool and someone trained to use it.`,
-          `Nipples arrive already coned and threaded at both ends, ordered to the length you specify. No tooling needed, and the preparation is done to the manufacturer's standard — which removes the most common cause of joint failure.`,
-        ],
-      },
-      {
-        type: "prose",
-        paragraphs: [
-          `Most first-time buyers should start with nipples and add a tooling set once the system stabilises.`,
-        ],
-      },
-      {
-        type: "links",
-        links: [
-          {
-            label: "View tooling sets",
-            href: "/products/high-pressure-tubing/tool-coning",
-          },
-        ],
-      },
-      {
-        type: "table",
-        heading: "Minimum bend radius",
-        columns: ["Tube size (OD × ID)", "Rating", "Minimum bend radius"],
-        rows: [
-          [`1/4" (6.35 × 2.77 mm)`, `20,000 psi`, `1.25" (31.8 mm)`],
-          [`3/8" (9.53 × 5.16 mm)`, `20,000 psi`, `1.75" (44.5 mm)`],
-          [`9/16" (14.29 × 7.92 mm)`, `20,000 psi`, `2.63" (66.8 mm)`],
-          [`3/4" (19.05 × 11.13 mm)`, `20,000 psi`, `3.50" (88.9 mm)`],
-          [`1" (25.4 × 14.27 mm)`, `20,000 psi`, `4.63" (117.6 mm)`],
-          [`1" (25.4 × 11.13 mm)`, `30,000 psi`, `4.63" (117.6 mm)`],
-          [`1/4" (6.35 × 2.11 mm)`, `60,000 psi`, `1.25" (31.8 mm)`],
-          [`3/8" (9.53 × 3.18 mm)`, `60,000 psi`, `1.75" (44.5 mm)`],
-          [`9/16" (14.29 × 4.78 mm)`, `60,000 psi`, `2.63" (66.8 mm)`],
-        ],
-        footnote: `Bending tighter than these figures work-hardens the tube at the point of highest stress. Where the route will not allow the radius, use a fitting rather than forcing the bend.`,
-      },
-      {
-        type: "prose",
-        heading: "Supporting the run",
-        paragraphs: [
-          `Small-bore tube under cycling or pulsating pressure fatigues at the thread root. Tube support products restrain the run; anti-vibration fitting sets address the joint itself. On a pump or compressor circuit, specify both.`,
-        ],
-      },
-      {
-        type: "cta",
-        heading: "Send us your specification",
-        body: `Working pressure, tube size, length and whether you want plain tube or prepared nipples.`,
-        buttons: [REQUEST_QUOTE, SPEAK_ENGINEER],
-      },
-    ],
   },
 };
 

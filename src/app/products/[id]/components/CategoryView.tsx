@@ -4,7 +4,7 @@ import type { ProductCatalog } from "@/api/useProductCatalog";
 import { GREY_BG, sectionFont } from "@/app/Landing/ui";
 import { getCategoryEditorial } from "../../data/editorial";
 import { EditorialBlocks } from "../../components/ProductEditorial";
-import { CATALOGUE_SHOTS } from "../../data/catalogueShots";
+import { BANNER_SHOTS, CATALOGUE_SHOTS } from "../../data/catalogueShots";
 import { downloadsFor } from "../../data/downloads";
 import SplitHero from "../../components/sections/SplitHero";
 import SectionHeader from "../../components/sections/SectionHeader";
@@ -17,6 +17,7 @@ import { copyFor } from "../../data/categoryCopy";
 import { technicalFor } from "../../data/technical";
 import IndustriesStrip from "../../components/sections/IndustriesStrip";
 import PressureClasses from "../../components/sections/PressureClasses";
+import BendRadius from "../../components/sections/BendRadius";
 import SeriesGrid from "./SeriesGrid";
 import { getCategoryCards } from "./categoryCards";
 
@@ -51,7 +52,9 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
     };
   });
 
-  const title = editorial?.bannerTitle ?? data.hero?.title ?? data.bannerTitle;
+  // The stored headings end in " | Hiflux UK" (a page-title habit); the logo
+  // already says who we are, so the visible heading drops it.
+  const title = (editorial?.bannerTitle ?? data.hero?.title ?? data.bannerTitle)?.replace(/\s*\|\s*Hiflux UK\s*$/i, "");
   const intro = data.hero?.subtitle ?? data.bannerSubtitle;
   const downloads = downloadsFor(id);
   const technical = technicalFor(id);
@@ -63,7 +66,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
         eyebrow={data.hero?.overline ?? "HIFLUX High-Pressure Range"}
         title={title}
         text={intro}
-        photos={CATALOGUE_SHOTS[id] ?? products.slice(0, 3).map((p) => p.thumbnailImage)}
+        photos={BANNER_SHOTS[id] ?? CATALOGUE_SHOTS[id] ?? products.slice(0, 3).map((p) => p.thumbnailImage)}
         actions={[
           { label: "Browse All Series", href: "#products" },
           { label: "Request A Quote", href: "/contact" },
@@ -78,7 +81,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
 
       <Box component="section" sx={{ py: { xs: 6, md: 8 } }}>
         <Wide>
-          <SectionHeader eyebrow="Shop By Type" title={`Which ${copy.noun} Do You Need?`} sub="Open a type to configure it, with prices for every model." />
+          <SectionHeader eyebrow="Shop By Type" title={copy.question ?? `Which ${copy.noun} Do You Need?`} sub="Open a type to configure it, with prices for every model." />
           <TypeIndex items={typeItems} />
         </Wide>
       </Box>
@@ -115,7 +118,9 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
         />
       )}
 
-      {copy.industries && <IndustriesStrip text={copy.industries.text} industries={copy.industries.industries} noun={copy.noun} />}
+      {technical?.bend && <BendRadius rows={technical.bend} bg={GREY_BG} />}
+
+      {copy.industries && <IndustriesStrip text={copy.industries.text} industries={copy.industries.industries} title={copy.industriesTitle ?? `Where HIFLUX ${copy.noun}s Are Used`} />}
 
       <CertificationsStrip
         ids={copy.certs}

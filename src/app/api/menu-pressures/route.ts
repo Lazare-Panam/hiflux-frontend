@@ -6,6 +6,7 @@ import { LEFT_NAV, type NavSubItem } from "@/app/Common/Navbar/navData";
 import { summarise, summariseSubset } from "@/app/products/[id]/components/seriesSummary";
 import { sortOptionValues } from "@/app/products/_series/optionSort";
 import { EXTRA_CARDS, SUBGROUPS } from "@/app/products/data/categoryExtras";
+import { seriesPhoto } from "@/app/products/data/seriesPhotos";
 import { getProductVariants, type ProductVariant } from "@/api/useProductVariants";
 import { specNumber } from "@/app/products/[id]/[productId]/variants/components/specSort";
 
@@ -37,10 +38,11 @@ async function seriesGroups(path: string, series: string, ids: Map<string, numbe
   if (id === undefined) return [];
   const state = await fetchConfiguratorState(String(id), {});
   // Three ways in, like HIFLUX's shop: pressure, the valve's type option
-  // (Body Type, Valve Type, Sealing Type...; Ways for manifolds) and its size. Nothing else.
+  // (Body Type, Valve Type, Sealing Type...) and its size. Nothing else.
   const pick = (re: RegExp) => [...state.options].sort((a, b) => a.sortOrder - b.sortOrder).find((o) => re.test(o.name) && o.values.length > 1);
-  // Manifold blocks have no type option; their 4/5/6-way choice stands in.
-  return [pick(/pressure/i), pick(/type/i) ?? pick(/^ways$/i), pick(/size/i)]
+  // Series without a type option use their other choice in its place: ways
+  // (manifold blocks), lines (tube support) or length (tube, nipples).
+  return [pick(/pressure/i), pick(/type/i) ?? pick(/^(ways|lines|length)$/i), pick(/size/i)]
     .filter((o): o is NonNullable<typeof o> => !!o)
     .map((o) => {
       const values = sortOptionValues(o.values).map((v) => v.value);
@@ -148,7 +150,7 @@ async function facts(category: string, series: string | undefined, type: string 
   ).catch(() => null);
   return {
     featured: feat,
-    image: own[0]?.thumbnailImage ?? extra[0]?.thumbnailImage ?? null,
+    image: (own[0] && seriesPhoto(own[0].id)) ?? own[0]?.thumbnailImage ?? extra[0]?.thumbnailImage ?? null,
     models: sums.reduce((n, s) => n + s.models, 0),
     maxPsi: psis.length ? Math.max(...psis) : null,
   };

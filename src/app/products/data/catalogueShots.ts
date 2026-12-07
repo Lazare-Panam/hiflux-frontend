@@ -12,3 +12,10 @@ export const CATALOGUE_SHOTS: Record<string, string[]> = {
   "lok-fittings-valves": [`${CAT}/05-lok-fluxlok-fittings-valves/lok-needle-valve-t-handle.webp`, `${CAT}/05-lok-fluxlok-fittings-valves/lok-ball-valve-1.webp`, `${CAT}/05-lok-fluxlok-fittings-valves/lok-union.webp`],
   "pressure-temp-flow": [`${HP}/pressure-gauges-a-type-pair.webp`, `${HP}/thermocouple-tip.webp`, `${HP}/pressure-gauges-j-type-pair.webp`],
 };
+
+// Category page banners that must differ from the catalogue shots: the tubing
+// series cards now use the tube and nipple shots (data/seriesPhotos), so the
+// banner shows other HIFLUX cut-outs and nothing appears twice on the page.
+export const BANNER_SHOTS: Record<string, string[]> = {
+  "high-pressure-tubing": [`${HP}/coning-tool-spare-collet.webp`, `${HP}/coning-tool-cutter.webp`, `${HP}/tube-support-2-line.webp`],
+};

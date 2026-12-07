@@ -37,6 +37,8 @@ import { categorySlug } from "@/api/catalogSlug";
 import { PRODUCT_STAGE } from "@/theme/brand";
 import { SERIES_SEO, seriesHeading } from "./seriesSeo";
 import { sortOptionValues } from "./optionSort";
+import { seriesPhoto } from "../data/seriesPhotos";
+import { CATEGORIES } from "../data/categories";
 
 const BRAND = "#0072BC";
 const MAXW = 1280;
@@ -162,6 +164,15 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** "Configure your ..." per category. */
+const CONFIGURE_NOUN: Record<string, string> = {
+  "high-pressure-valves": "valve",
+  "high-pressure-fittings": "fitting",
+  "high-pressure-tubing": "tubing",
+  "union-adapters": "adapter",
+  "high-pressure-regulators": "regulator",
+};
+
 export default function SeriesConfigurator({
   seriesId,
   initialCategory = null,
@@ -252,7 +263,10 @@ export default function SeriesConfigurator({
   const options = config.options;
   const resolved = config.resolved;
   const resolvedSku = resolved?.partNumber ?? null;
-  const image = resolved?.imageUrl || config.imageUrl || undefined;
+  // Our own sharper photo where the API's is a small one (data/seriesPhotos).
+  const image = seriesPhoto(seriesId, selection) || resolved?.imageUrl || config.imageUrl || undefined;
+  const catalogId = categorySlug(bridge.catalog);
+  const familyLabel = CATEGORIES.find((c) => c.id === catalogId)?.label ?? "High Pressure Products";
   const variantsHref = `/products/${categorySlug(bridge.catalog)}/${seriesId}/variants`;
 
   const onAddToCart = () => {
@@ -358,7 +372,7 @@ export default function SeriesConfigurator({
           {/* Details */}
           <Box>
             <Typography sx={{ color: BRAND, letterSpacing: "0.16em", fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", mb: 1 }}>
-              Hiflux High-Pressure Valves
+              Hiflux {familyLabel}
             </Typography>
             <Typography component="h1" sx={{ fontSize: { xs: "2.3rem", md: "3.2rem" }, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em" }}>
               {seriesHeading(seriesId) ?? name}
@@ -382,7 +396,7 @@ export default function SeriesConfigurator({
             {/* Configurator */}
             <Box sx={{ mt: 4.5 }}>
               <Box sx={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", mb: 2.5 }}>
-                <Typography component="h2" sx={{ fontSize: "1.2rem", fontWeight: 800 }}>Configure your valve</Typography>
+                <Typography component="h2" sx={{ fontSize: "1.2rem", fontWeight: 800 }}>Configure your {CONFIGURE_NOUN[catalogId] ?? "product"}</Typography>
                 <Typography sx={{ fontSize: "0.82rem", color: "text.secondary" }}>
                   {selectedCount} of {options.length} chosen
                 </Typography>

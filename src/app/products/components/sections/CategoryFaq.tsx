@@ -8,6 +8,9 @@ import ViewInArOutlinedIcon from "@mui/icons-material/ViewInArOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import VibrationOutlinedIcon from "@mui/icons-material/VibrationOutlined";
 import LinkOutlinedIcon from "@mui/icons-material/LinkOutlined";
+import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
+import ContentCutOutlinedIcon from "@mui/icons-material/ContentCutOutlined";
+import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import { FaqSection, type FaqItem } from "@/app/Landing/HomeFaq";
 
 // FAQ per category. Answers follow the HIFLUX catalogue (hiflux.net/pdf) and
@@ -93,6 +96,48 @@ const FAQS: Record<string, { title: string; items: FaqItem[] }> = {
             Material certificates are available on request: tell us which documents you need when you order or{" "}
             <Link href="/contact">ask for a quote</Link>. The manufacturer&apos;s ISO certificates are on the{" "}
             <Link href="/certifications">certifications</Link> page.
+          </>
+        ),
+      },
+    ],
+  },
+  "high-pressure-tubing": {
+    title: "High Pressure Tubing FAQ",
+    items: [
+      {
+        q: "Should I buy tube or nipples?",
+        Icon: CallSplitOutlinedIcon,
+        a: "Both fit the same fittings and valves; the difference is who prepares the ends. Tube comes plain and is coned and threaded on site with a HIFLUX tooling set, so you can cut exact lengths and rework a rig. Nipples arrive coned and threaded at both ends in the length you order, with no tooling needed. If you are new to cone and thread, start with nipples.",
+      },
+      {
+        q: "How are tube ends prepared?",
+        Icon: ContentCutOutlinedIcon,
+        a: (
+          <>
+            The coning tool cuts the cone on the tube end and the threading tool cuts the left-hand thread for the collar. The reseating tool
+            repairs damaged seats in fittings and valves. Cutters, collets, dies and guide bushings are sold as spares and fit 1/4&quot;, 3/8&quot;
+            and 9/16&quot; tube at 20,000 and 60,000 psi. See the <Link href="/products/high-pressure-tubing/tool-coning">tooling set</Link>.
+          </>
+        ),
+      },
+      {
+        q: "Which lengths are available?",
+        Icon: StraightenOutlinedIcon,
+        a: "Tube comes in 3, 4 and 6 metre lengths. Nipples come from 2.75\" to 12\" long, depending on size and pressure. For other lengths, ask us for a quote.",
+      },
+      {
+        q: "How do I stop tube vibrating?",
+        Icon: VibrationOutlinedIcon,
+        a: "Small-bore tube under cycling pressure fatigues at the thread root. Tube supports clamp one, two or three tubes to the frame (aluminium AL6061, supplied with M4 bolts). Anti-vibration fitting sets protect the joint itself. On a pump or compressor circuit, use both.",
+      },
+      {
+        q: "Can tube be pressure tested or certified?",
+        Icon: DescriptionOutlinedIcon,
+        a: (
+          <>
+            Yes. HIFLUX can carry out a hydrostatic pressure test to suit your working pressure, and material certificates are available on
+            request: tell us what you need when you <Link href="/contact">ask for a quote</Link>. The manufacturer&apos;s ISO certificates are on
+            the <Link href="/certifications">certifications</Link> page.
           </>
         ),
       },

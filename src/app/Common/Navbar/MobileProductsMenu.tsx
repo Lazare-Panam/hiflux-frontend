@@ -20,7 +20,7 @@ type MenuGroup = { name: string; href: string; summary: string; links: NavSubIte
 type MenuEntry = { image: string | null; maxPsi: number | null; groups: MenuGroup[] };
 
 const groupTitle = (g: MenuGroup) => (g.links.length ? `By ${g.name.replace(/ Rating$/, "")}` : g.name);
-const iconFor = (name: string) => (/pressure/i.test(name) ? SpeedOutlinedIcon : /size/i.test(name) ? StraightenOutlinedIcon : CategoryOutlinedIcon);
+const iconFor = (name: string) => (/pressure/i.test(name) ? SpeedOutlinedIcon : /size|length/i.test(name) ? StraightenOutlinedIcon : CategoryOutlinedIcon);
 
 /**
  * Products in the mobile drawer: one collapsible row per category (one open at

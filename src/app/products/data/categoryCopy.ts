@@ -4,8 +4,11 @@
 import { APPLICATIONS, type Industry } from "./valveGuide";
 
 export type CategoryCopy = {
-  /** "Which {noun} Do You Need?" */
+  /** "Which {noun} Do You Need?" and "Where HIFLUX {noun}s Are Used". */
   noun: string;
+  /** Overrides for categories where those don't read well (tubing). */
+  question?: string;
+  industriesTitle?: string;
   /** Hero figure under the number of types. */
   typesLabel: string;
   /** Manufacturer certificates shown (ids from certifications/data.ts). */
@@ -48,6 +51,33 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
         { label: "Chemical & Petrochemical", slug: "chemical-processing", text: "Metal-to-metal cone seats in 316 stainless steel" },
         { label: "Research & Testing", slug: "research-and-testing", text: "Re-makeable cone & thread fittings to 150,000 psi" },
         { label: "Power Generation", slug: "power-generation", text: "Rated to 1200 °F (649 °C), no elastomers in the joint" },
+      ],
+    },
+  },
+
+  // Wording from HIFLUX's English tubing pages (hiflux.net E_product3); type
+  // names follow the HIFLUX shop (Tube & Nipple, Tooling Set, Tube Support).
+  "high-pressure-tubing": {
+    noun: "Part",
+    question: "Tube, Nipple Or Tooling?",
+    industriesTitle: "Where HIFLUX Tubing Is Used",
+    typesLabel: "Product Types",
+    certs: ["iso-9001", "iso-14001", "iso-45001"],
+    taglines: {
+      Tube: "Plain Tube In 3, 4 Or 6 M Lengths, Coned And Threaded On Site",
+      Nipple: "Coned And Threaded At Both Ends, Ready To Fit",
+      "Tooling Set": "Coning, Threading And Reseating Tools For Tube Ends",
+      "Tube Support": "Holds 1, 2 Or 3 Tubes To The Frame To Cut Vibration",
+    },
+    connectionsSub: "Tube and nipples are made for one pressure class. Use tube, fittings and valves of the same class: the port code is part of every part number.",
+    industries: {
+      text: "HIFLUX tube and nipples serve chemical, oil refining, research and oil & gas plants, in cold-worked 316 stainless steel up to 100,000 psi.",
+      industries: [
+        { label: "Hydrogen Refuelling", slug: "hydrogen-refuelling", text: "Tube and nipples for refuelling station piping" },
+        { label: "Oil & Gas / Wellhead", slug: "wellhead-pressure-control", text: "Tube and nipples rated to 60,000 psi" },
+        { label: "Chemical & Petrochemical", slug: "chemical-processing", text: "Cold-worked 316 stainless steel tube" },
+        { label: "Research & Testing", slug: "research-and-testing", text: "Tube to 100,000 psi, cut and coned to the length you need" },
+        { label: "Power Generation", slug: "power-generation", text: "Metal-to-metal cone & thread joints, no elastomers" },
       ],
     },
   },

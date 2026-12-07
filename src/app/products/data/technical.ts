@@ -110,10 +110,25 @@ export const NEEDLE_TORQUE: TorqueRow[] = [
   { series: "60,000 psi", tube: "1/4\" – 9/16\"", hex: 20, kgfcm: 670 },
 ];
 
+/** Minimum bend radius per tube (catalogue, tube pages). Bending tighter
+ *  work-hardens the tube where the stress is highest. */
+export type BendRow = { tube: string; odId: string; psi: string; radius: string; mm: number };
+export const BEND_RADIUS: BendRow[] = [
+  { tube: '1/4"', odId: "6.35 × 2.77 mm", psi: "20,000", radius: '1.25"', mm: 31.8 },
+  { tube: '3/8"', odId: "9.53 × 5.16 mm", psi: "20,000", radius: '1.75"', mm: 44.5 },
+  { tube: '9/16"', odId: "14.29 × 7.92 mm", psi: "20,000", radius: '2.63"', mm: 66.8 },
+  { tube: '3/4"', odId: "19.05 × 11.13 mm", psi: "20,000", radius: '3.50"', mm: 88.9 },
+  { tube: '1"', odId: "25.4 × 14.27 mm", psi: "20,000", radius: '4.63"', mm: 117.6 },
+  { tube: '1"', odId: "25.4 × 11.13 mm", psi: "30,000", radius: '4.63"', mm: 117.6 },
+  { tube: '1/4"', odId: "6.35 × 2.11 mm", psi: "60,000", radius: '1.25"', mm: 31.8 },
+  { tube: '3/8"', odId: "9.53 × 3.18 mm", psi: "60,000", radius: '1.75"', mm: 44.5 },
+  { tube: '9/16"', odId: "14.29 × 4.78 mm", psi: "60,000", radius: '2.63"', mm: 66.8 },
+];
+
 export const nm = (kgfcm: number) => Math.round(kgfcm * 0.0980665 * 10) / 10;
 
 /** Which categories show the connection classes and torque tables. */
-const TECHNICAL_CATEGORIES = new Set(["high-pressure-valves", "high-pressure-fittings"]);
+const TECHNICAL_CATEGORIES = new Set(["high-pressure-valves", "high-pressure-fittings", "high-pressure-tubing"]);
 export const technicalFor = (category: string) =>
   TECHNICAL_CATEGORIES.has(category)
     ? {
@@ -122,5 +137,6 @@ export const technicalFor = (category: string) =>
           { title: "Tube Tightening Torque", hexLabel: "Gland Hex", rows: TUBE_TORQUE },
           { title: "Needle Valve Assembly: Minimum Torque", hexLabel: "Stem Gland Hex", rows: NEEDLE_TORQUE },
         ],
+        bend: category === "high-pressure-tubing" ? BEND_RADIUS : undefined,
       }
     : undefined;

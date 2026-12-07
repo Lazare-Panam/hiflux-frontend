@@ -176,7 +176,7 @@ type MenuEntry = {
 
 const GROUP_ICON: [RegExp, typeof SpeedOutlinedIcon][] = [
   [/pressure/i, SpeedOutlinedIcon],
-  [/size/i, StraightenOutlinedIcon],
+  [/size|length/i, StraightenOutlinedIcon],
   [/./, CategoryOutlinedIcon],
 ];
 const iconFor = (name: string) => GROUP_ICON.find(([re]) => re.test(name))![1];

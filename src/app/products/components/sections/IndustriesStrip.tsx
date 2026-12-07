@@ -17,12 +17,12 @@ import Wide from "./Wide";
  * fact, arrow) and opens its application page. Photos from
  * applications/visuals.ts; credits shown where the licence asks.
  */
-export default function IndustriesStrip({ text, industries, noun = "Valve" }: { text: string; industries: Industry[]; noun?: string }) {
+export default function IndustriesStrip({ text, industries, title = "Where HIFLUX Valves Are Used" }: { text: string; industries: Industry[]; title?: string }) {
   const credits = industries.map((i) => APP_PHOTOS[i.slug]).filter((p) => p?.credit);
   return (
     <Box component="section" sx={{ bgcolor: PANEL_BLUE, py: { xs: 6, md: 8 } }}>
       <Wide>
-        <SectionHeader eyebrow="Applications & Industries" title={`Where HIFLUX ${noun}s Are Used`} sub={text} />
+        <SectionHeader eyebrow="Applications & Industries" title={title} sub={text} />
         <SwipeRail
           component="ul"
           sx={{

@@ -141,6 +141,7 @@ export const LEFT_NAV: NavItem[] = [
         heading: "High Pressure Tubing",
         href: "/products/high-pressure-tubing",
         applications: [APP.hydrogen, APP.research],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All High Pressure Tubing", href: "/products/high-pressure-tubing" }] },
           { heading: "Guides", links: [CONE_THREAD_GUIDE] },
