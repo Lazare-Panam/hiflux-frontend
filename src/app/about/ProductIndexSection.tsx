@@ -1,4 +1,6 @@
-import { Box, Container, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/sections/SectionHeader";
 import { getCatalog } from "@/api/useProductCatalog";
 import { getSeriesSummaries } from "@/app/products/[id]/components/seriesSummary";
 
@@ -46,24 +48,17 @@ export default async function ProductIndexSection() {
 
   return (
     <Box component="section" sx={{ bgcolor: "#f3f6fa", py: { xs: 7, md: 10 } }}>
-      <Container maxWidth="lg">
-        <Typography sx={{ color: "primary.main", letterSpacing: "0.2em", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase !important", mb: 1 }}>
-          Product index
-        </Typography>
-        <Typography component="h2" sx={{ fontSize: { xs: "1.7rem", md: "2.2rem" }, fontWeight: 800, color: "text.primary", lineHeight: 1.2 }}>
-          Browse the full Hiflux range
-        </Typography>
-        <Typography sx={{ color: "text.secondary", fontSize: "1.02rem", lineHeight: 1.8, mt: 2, maxWidth: 760, textTransform: "none" }}>
-          Every Hiflux product series we supply in the UK. Select a series to view its full list of
-          models, sizes and configurations.
-        </Typography>
-
+      <Wide>
+        <SectionHeader
+          eyebrow="Product Index"
+          title="Browse The Full HIFLUX Range"
+          sub="Every HIFLUX product series we supply in the UK. Select a series to view its full list of models, sizes and configurations."
+        />
         <Box
           sx={{
-            mt: { xs: 4, md: 5 },
             display: "grid",
             gap: 2.5,
-            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" },
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)", xl: "repeat(4, 1fr)" },
             alignItems: "start",
           }}
         >
@@ -131,7 +126,7 @@ export default async function ProductIndexSection() {
             </Box>
           ))}
         </Box>
-      </Container>
+      </Wide>
     </Box>
   );
 }

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
-import { BLUE, CONTENT_MAX, LINE, RADIUS, SectionTitle } from "@/app/Landing/ui";
+import { BLUE, CONTENT_MAX, LINE, RADIUS } from "@/app/Landing/ui";
+import SectionHeader from "@/app/products/components/sections/SectionHeader";
+import Wide from "@/app/products/components/sections/Wide";
 
 // "See HIFLUX at work": HIFLUX's own English introduction video (from the
 // Video page on hiflux.net, hosted on HIFLUX's YouTube channel) beside two
@@ -11,19 +13,21 @@ import { BLUE, CONTENT_MAX, LINE, RADIUS, SectionTitle } from "@/app/Landing/ui"
 // when the visitor presses play (privacy-enhanced youtube-nocookie domain).
 const INTRO_ID = "hbpx0AeynZ4";
 const B = "https://pblol2.blob.core.windows.net/hiflux/Homepage";
-// Muted HIFLUX factory clip shown behind the play button.
-const POSTER = `${B}/video-hiflux-factory.mp4`;
+// The film's YouTube thumbnail behind the play button.
+const POSTER = `https://i.ytimg.com/vi/${INTRO_ID}/sddefault.jpg`;
 const CLIPS = [
   { src: `${B}/video-hiflux-cnc-milling.mp4`, label: "CNC Machining In Daejeon" },
   { src: `${B}/video-hiflux-inspection.mp4`, label: "Inspection Before Dispatch" },
 ];
 
-export default function HifluxVideos() {
+export default function HifluxVideos({ bg = "#fff" }: { bg?: string }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <Box component="section" sx={{ py: { xs: 6, md: 9 }, bgcolor: "#fff" }}>
-      <SectionTitle sub="Every valve, fitting and tube we supply is made by HIFLUX Co., Ltd in Daejeon, South Korea.">See HIFLUX at work</SectionTitle>
+    <Box component="section" id="hiflux-film" sx={{ py: { xs: 6, md: 10 }, bgcolor: bg, scrollMarginTop: 120 }}>
+      <Wide>
+        <SectionHeader eyebrow="Video" title="See HIFLUX At Work" sub="Watch HIFLUX's full introduction film, with sound, plus clips from the factory floor in Daejeon where every valve, fitting and tube we supply is made." />
+      </Wide>
       <Box
         sx={{
           maxWidth: CONTENT_MAX,
@@ -54,7 +58,9 @@ export default function HifluxVideos() {
               aria-label="Play the HIFLUX introduction video"
               sx={{ position: "absolute", inset: 0, p: 0, border: 0, cursor: "pointer", bgcolor: "transparent", "&:hover .play": { transform: "translate(-50%, -50%) scale(1.08)" } }}
             >
-              <Box component="video" autoPlay muted loop playsInline aria-hidden src={POSTER} sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              {/* The film's own thumbnail from YouTube */}
+              <Box component="img" src={POSTER} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <Box aria-hidden sx={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,30,60,0) 55%, rgba(0,30,60,0.35) 100%)" }} />
               <Box
                 className="play"
                 sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: { xs: 64, md: 84 }, height: { xs: 64, md: 84 }, borderRadius: "50%", bgcolor: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 10px 30px rgba(0,83,155,0.4)", transition: "transform 0.2s ease" }}
@@ -62,7 +68,7 @@ export default function HifluxVideos() {
                 <PlayArrowRoundedIcon sx={{ fontSize: { xs: 40, md: 52 } }} />
               </Box>
               <Box sx={{ position: "absolute", left: 0, bottom: 0, bgcolor: "#fff", color: BLUE, fontWeight: 700, fontSize: "0.95rem", px: 2, py: 1, borderTopRightRadius: RADIUS }}>
-                Watch The HIFLUX Introduction Video
+                HIFLUX Introduction Film · Full Video
               </Box>
             </Box>
           )}
