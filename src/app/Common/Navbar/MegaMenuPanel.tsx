@@ -199,6 +199,10 @@ function ShopByPanel({ column, onNavigate }: { column: MegaMenuColumn; onNavigat
   const item = items[active] ?? items[0];
   const entry = data?.[item.href];
   const groups = entry?.groups ?? [];
+  // A type with nothing to choose (one model, e.g. Thread Lubricant): just a
+  // large photo in place of the "By ..." rows and the featured card, and
+  // "View" rather than "Configure".
+  const single = !!entry && !isLoading && !groups.length;
   const viewAll = column.resources?.find((g) => g.heading === "View All")?.links[0];
   const resources = (column.resources ?? []).filter((g) => g.heading !== "View All").flatMap((g) => g.links.map((l) => ({ ...l, kind: g.heading })));
 
@@ -216,14 +220,34 @@ function ShopByPanel({ column, onNavigate }: { column: MegaMenuColumn; onNavigat
         </Box>
 
         {/* Hovered type */}
-        <Box key={item.href} sx={{ px: 4, py: 3.5, minWidth: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr) 230px", columnGap: 4, animation: `${contentFade} 0.15s ease-out` }}>
+        <Box key={item.href} sx={{ px: 4, py: 3.5, minWidth: 0, display: "grid", gridTemplateColumns: single ? "minmax(0, 1fr)" : "minmax(0, 1fr) 230px", columnGap: 4, animation: `${contentFade} 0.15s ease-out` }}>
           <Box sx={{ minWidth: 0, display: "flex", flexDirection: "column" }}>
             <Typography sx={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "text.secondary" }}>
               {column.heading}
             </Typography>
             <Typography sx={{ fontWeight: 800, fontSize: "1.45rem", lineHeight: 1.2, mt: 0.5, mb: 2 }}>{item.label}</Typography>
 
-            {isLoading ? (
+            {single ? (
+              <Box
+                component={Link}
+                href={item.href}
+                onClick={onNavigate}
+                sx={{
+                  position: "relative",
+                  display: "block",
+                  height: 250,
+                  borderRadius: "8px",
+                  border: "1px solid #E3ECF5",
+                  overflow: "hidden",
+                  background: "radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EEF4FA 65%, #E3ECF5 100%)",
+                  "& img": { transition: "transform 0.35s ease" },
+                  "&:hover": { borderColor: BLUE },
+                  "&:hover img": { transform: "scale(1.04)" },
+                }}
+              >
+                {entry?.image && <Image src={entry.image} alt={item.label} fill sizes="560px" style={{ objectFit: "contain", padding: 20, mixBlendMode: "multiply" }} />}
+              </Box>
+            ) : isLoading ? (
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
                 {[0, 1, 2].map((i) => <Box key={i} sx={{ height: 62, borderRadius: "6px", bgcolor: "rgba(0,0,0,0.04)" }} />)}
               </Box>
@@ -294,13 +318,14 @@ function ShopByPanel({ column, onNavigate }: { column: MegaMenuColumn; onNavigat
                   "&:hover svg": { transform: "translateX(3px)" },
                 }}
               >
-                Configure {item.label}
+                {single ? "View" : "Configure"} {item.label}
                 <ArrowForwardIcon sx={{ fontSize: 17, transition: "transform 0.15s ease" }} />
               </Box>
             )}
           </Box>
 
           {/* Featured model, like the product card in HIFLUX's shop menu */}
+          {!single && (
           <Box
             component={Link}
             href={entry?.featured?.href ?? item.href}
@@ -349,6 +374,7 @@ function ShopByPanel({ column, onNavigate }: { column: MegaMenuColumn; onNavigat
               </Box>
             </Box>
           </Box>
+          )}
         </Box>
 
         {/* Applications and guides */}

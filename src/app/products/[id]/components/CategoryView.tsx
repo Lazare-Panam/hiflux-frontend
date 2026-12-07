@@ -12,17 +12,13 @@ import TypeIndex, { type TypeIndexItem } from "../../components/sections/TypeInd
 import DownloadsSection from "../../components/sections/DownloadsSection";
 import CertificationsStrip from "../../components/sections/CertificationsStrip";
 import CategoryFaq from "../../components/sections/CategoryFaq";
-import { VALVE_GUIDE, APPLICATIONS } from "../../data/valveGuide";
+import { VALVE_GUIDE } from "../../data/valveGuide";
+import { copyFor } from "../../data/categoryCopy";
 import { technicalFor } from "../../data/technical";
 import IndustriesStrip from "../../components/sections/IndustriesStrip";
 import PressureClasses from "../../components/sections/PressureClasses";
 import SeriesGrid from "./SeriesGrid";
 import { getCategoryCards } from "./categoryCards";
-
-// Manufacturer certificates shown per category (ids from certifications/data.ts).
-const CATEGORY_CERTS: Record<string, string[]> = {
-  "high-pressure-valves": ["ks-kgs-23-0003", "iso-9001", "ped-needle-valve-dn32", "atex-relief-factory-set", "atex-relief-field-adjustable"],
-};
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const psi = (n: number) => `${n.toLocaleString("en-GB")} psi`;
@@ -36,6 +32,7 @@ const psi = (n: number) => `${n.toLocaleString("en-GB")} psi`;
  */
 export default async function CategoryView({ data, id }: { data: ProductCatalog; id: string }) {
   const editorial = getCategoryEditorial(id);
+  const copy = copyFor(id);
   const { products, cards, totalModels, maxPsi } = await getCategoryCards(data, id);
 
   // One entry per type: a type with one series opens it; a type spread over
@@ -49,7 +46,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
     return {
       label: t,
       href: inType.length === 1 ? inType[0].href : `/products/${id}#${slug(t)}`,
-      tagline: g?.tagline,
+      tagline: g?.tagline ?? copy.taglines?.[t],
       meta: [top ? `Up To ${psi(top)}` : "", models ? `${models.toLocaleString("en-GB")} Models` : ""].filter(Boolean),
     };
   });
@@ -57,7 +54,6 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
   const title = editorial?.bannerTitle ?? data.hero?.title ?? data.bannerTitle;
   const intro = data.hero?.subtitle ?? data.bannerSubtitle;
   const downloads = downloadsFor(id);
-  const guide = VALVE_GUIDE[id];
   const technical = technicalFor(id);
 
   return (
@@ -73,7 +69,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
           { label: "Request A Quote", href: "/contact" },
         ]}
         stats={[
-          { value: String(types.length), label: "Valve Types" },
+          { value: String(types.length), label: copy.typesLabel },
           { value: totalModels.toLocaleString("en-GB"), label: "Models With Prices" },
           ...(maxPsi ? [{ value: maxPsi.toLocaleString("en-GB"), label: "Psi Maximum Rating" }] : []),
         ]}
@@ -82,7 +78,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
 
       <Box component="section" sx={{ py: { xs: 6, md: 8 } }}>
         <Wide>
-          <SectionHeader eyebrow="Shop By Type" title="Which Valve Do You Need?" sub="Open a type to configure it, with prices for every model." />
+          <SectionHeader eyebrow="Shop By Type" title={`Which ${copy.noun} Do You Need?`} sub="Open a type to configure it, with prices for every model." />
           <TypeIndex items={typeItems} />
         </Wide>
       </Box>
@@ -115,14 +111,14 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
         <PressureClasses
           classes={technical.classes}
           bg="#fff"
-          sub="Each pressure class uses its own connection. Match the port to your tubing: the port code is part of every valve's specification."
+          sub={copy.connectionsSub}
         />
       )}
 
-      {guide && <IndustriesStrip text={APPLICATIONS.text} industries={APPLICATIONS.industries} />}
+      {copy.industries && <IndustriesStrip text={copy.industries.text} industries={copy.industries.industries} noun={copy.noun} />}
 
       <CertificationsStrip
-        ids={CATEGORY_CERTS[id] ?? ["iso-9001"]}
+        ids={copy.certs}
         sub="Made by HIFLUX Co., Ltd. in Korea. Click a certificate to open the PDF."
         bg={GREY_BG}
       />

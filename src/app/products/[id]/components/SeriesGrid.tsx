@@ -5,6 +5,7 @@ import type { ProductItem } from "@/api/useProductCatalog";
 import type { SeriesSummary } from "./seriesSummary";
 import SeriesCard from "./SeriesCard";
 import { toneAt3 } from "@/app/Landing/ui";
+import SwipeRail from "../../components/sections/SwipeRail";
 
 export type GridCard = {
   key: string;
@@ -40,7 +41,7 @@ export default function SeriesGrid({
 }) {
   const firstOfType = new Set(cards.map((c) => cards.find((x) => x.type === c.type)!.key));
   return (
-    <Box
+    <SwipeRail
       sx={{
         mt: 4,
         display: "grid",
@@ -64,6 +65,6 @@ export default function SeriesGrid({
           </Box>
         );
       })}
-    </Box>
+    </SwipeRail>
   );
 }

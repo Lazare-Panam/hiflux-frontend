@@ -108,6 +108,7 @@ export const LEFT_NAV: NavItem[] = [
         heading: "High Pressure Fittings",
         href: "/products/high-pressure-fittings",
         applications: [APP.hydrogen, APP.wellhead, APP.research, APP.chemical],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All High Pressure Fittings", href: "/products/high-pressure-fittings" }] },
           { heading: "Guides", links: [CONE_THREAD_GUIDE] },

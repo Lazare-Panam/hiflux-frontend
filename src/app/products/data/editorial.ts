@@ -112,65 +112,6 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
       ],
       ctas: [REQUEST_QUOTE, DOWNLOAD_CATALOGUE],
     },
-    below: [
-      {
-        type: "table",
-        heading: "Pressure ratings and tube sizes",
-        columns: ["Rating", "Tube sizes", "Connection system"],
-        rows: [
-          [`10,000 psi`, `1/2"`, `Gland and sleeve (24° cone)`],
-          [`15,000 psi`, `1/8", 1/4", 3/8"`, `Gland and sleeve (24° cone)`],
-          [
-            `20,000 psi`,
-            `1/4", 3/8", 9/16", 3/4", 1"`,
-            `Gland, collar and nipple (60° cone)`,
-          ],
-          [`30,000 psi`, `1/8", 1"`, `Gland, collar and nipple (60° cone)`],
-          [`60,000 psi`, `1/4", 3/8", 9/16"`, `Gland, collar and nipple (60° cone)`],
-          [
-            `100,000 psi`,
-            `1/4", 3/8", 9/16"`,
-            `Gland, collar and nipple (60° cone)`,
-          ],
-          [`150,000 psi`, `3/8"`, `Gland, collar and nipple (60° cone)`],
-        ],
-        footnote: `Metric gland threads (M16×1.5P, M20×1.5P, M26×1.5P) are available at 60,000 psi alongside the UNF standard.`,
-      },
-      {
-        type: "prose",
-        heading: "What makes up a fitting",
-        paragraphs: [
-          `A fitting is the body — elbow, tee or cross. The connection also needs an accessory set: a gland, plus a sleeve below 20,000 psi or a collar above it. Both are supplied as matched sets, and components do not cross the 20,000 psi split.`,
-          `Above 20,000 psi the collar and nipple threads are left-hand while the gland threads into the body right-hand. Worth briefing anyone assembling these for the first time.`,
-        ],
-      },
-      {
-        type: "links",
-        links: [
-          {
-            label: "View fitting accessories",
-            href: "/products/high-pressure-fittings/acc-ultra-150k",
-          },
-          {
-            label: "Read the cone and thread fittings guide",
-            href: "/news/high-pressure-cone-and-thread-fittings-guide",
-          },
-        ],
-      },
-      {
-        type: "prose",
-        heading: "Vibration and pulsation",
-        paragraphs: [
-          `Anti-vibration fitting and accessory sets are available at 20,000 psi (1/4" to 1") and 60,000 psi (1/4" to 9/16"), adding a collet to the assembly. Part numbers carry an -AV suffix. Specify these downstream of pumps and compressors — and clamp the run as well.`,
-        ],
-      },
-      {
-        type: "cta",
-        heading: "Send us your specification",
-        body: `Working pressure, port direction, tube size and media. We will confirm the part number, accessories and tube preparation you need.`,
-        buttons: [REQUEST_QUOTE, SPEAK_ENGINEER],
-      },
-    ],
   },
 
   "high-pressure-tubing": {

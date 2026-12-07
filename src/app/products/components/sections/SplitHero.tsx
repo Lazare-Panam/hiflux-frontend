@@ -103,27 +103,32 @@ export default function SplitHero({
             <PageBreadcrumbs tone="dark" items={crumbs} />
             <Box sx={{ my: "auto", pt: { xs: 2.5, md: 5 } }}>
               <Typography sx={{ ...EYEBROW, color: BLUE }}>{eyebrow}</Typography>
-              <Typography component="h1" sx={{ mt: 1.25, fontSize: { xs: "2rem", md: "3rem" }, fontWeight: 700, lineHeight: 1.08 }}>
+              <Typography component="h1" sx={{ mt: 1.25, fontSize: { xs: "1.7rem", sm: "2.1rem", md: "3rem" }, fontWeight: 700, lineHeight: 1.12 }}>
                 {title}
               </Typography>
-              <Box aria-hidden sx={{ width: 56, height: 4, bgcolor: BLUE, borderRadius: "2px", mt: 2.25 }} />
+              <Box aria-hidden sx={{ width: 56, height: 4, bgcolor: BLUE, borderRadius: "2px", mt: { xs: 1.75, md: 2.25 } }} />
               {text && (
-                <Typography sx={{ mt: 2.25, color: "text.primary", opacity: 0.78, fontSize: { xs: "1rem", md: "1.1rem" }, lineHeight: 1.7, maxWidth: 620 }}>
+                <Typography sx={{ mt: { xs: 1.75, md: 2.25 }, color: "text.primary", opacity: 0.78, fontSize: { xs: "0.95rem", md: "1.1rem" }, lineHeight: { xs: 1.6, md: 1.7 }, maxWidth: 620 }}>
                   {text}
                 </Typography>
               )}
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, mt: 3.5 }}>
+              <Box sx={{ display: { xs: "grid", sm: "flex" }, gridTemplateColumns: "1fr 1fr", flexWrap: "wrap", gap: { xs: 1, sm: 1.5 }, mt: { xs: 2.75, md: 3.5 } }}>
                 {actions.map((a, i) => (
-                  <Box key={a.href} component={Link} href={a.href} sx={i === 0 ? solidButtonSx : outlineButtonSx}>
+                  <Box
+                    key={a.href}
+                    component={Link}
+                    href={a.href}
+                    sx={[i === 0 ? solidButtonSx : outlineButtonSx, { "@media (max-width: 599.95px)": { justifyContent: "center", px: 1, fontSize: "0.9rem", whiteSpace: "nowrap" } }]}
+                  >
                     {a.label}
                     {i === 0 && <ArrowForwardIcon sx={{ fontSize: 18 }} />}
                   </Box>
                 ))}
               </Box>
               {points.length > 0 && (
-                <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, mt: 3, display: "flex", flexWrap: "wrap", columnGap: 3, rowGap: 1 }}>
+                <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, mt: { xs: 2.25, md: 3 }, display: "flex", flexWrap: "wrap", columnGap: { xs: 2, md: 3 }, rowGap: 1 }}>
                   {points.map((p) => (
-                    <Box component="li" key={p} sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: "0.9rem", fontWeight: 600, color: "text.primary" }}>
+                    <Box component="li" key={p} sx={{ display: "flex", alignItems: "center", gap: 0.75, fontSize: { xs: "0.82rem", md: "0.9rem" }, fontWeight: 600, color: "text.primary" }}>
                       <CheckCircleIcon sx={{ fontSize: 18, color: BLUE }} />
                       {p}
                     </Box>
@@ -136,7 +141,7 @@ export default function SplitHero({
           {/* Mobile scene and figures, in the flow. */}
           <Box sx={{ display: { xs: "block", md: "none" } }}>
             <Box sx={{ borderRadius: "6px", overflow: "hidden", border: `1px solid ${LINE}` }}>
-              <StudioGroup srcs={photos} tone={1} palette="warm" height={{ xs: 260, sm: 340 }} tag={tag} sizes="90vw" />
+              <StudioGroup srcs={photos} tone={1} palette="warm" height={{ xs: 220, sm: 340 }} tag={tag} sizes="90vw" />
             </Box>
             {statsCard && <Box sx={{ mt: -3, mx: 1.5, position: "relative" }}>{statsCard}</Box>}
           </Box>

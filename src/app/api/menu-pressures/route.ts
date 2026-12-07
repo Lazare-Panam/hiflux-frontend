@@ -37,9 +37,10 @@ async function seriesGroups(path: string, series: string, ids: Map<string, numbe
   if (id === undefined) return [];
   const state = await fetchConfiguratorState(String(id), {});
   // Three ways in, like HIFLUX's shop: pressure, the valve's type option
-  // (Body Type, Valve Type, Sealing Type...) and its size. Nothing else.
+  // (Body Type, Valve Type, Sealing Type...; Ways for manifolds) and its size. Nothing else.
   const pick = (re: RegExp) => [...state.options].sort((a, b) => a.sortOrder - b.sortOrder).find((o) => re.test(o.name) && o.values.length > 1);
-  return [pick(/pressure/i), pick(/type/i), pick(/size/i)]
+  // Manifold blocks have no type option; their 4/5/6-way choice stands in.
+  return [pick(/pressure/i), pick(/type/i) ?? pick(/^ways$/i), pick(/size/i)]
     .filter((o): o is NonNullable<typeof o> => !!o)
     .map((o) => {
       const values = sortOptionValues(o.values).map((v) => v.value);

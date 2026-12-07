@@ -3,6 +3,7 @@ import { BLUE, GREY_BG, LINE } from "@/app/Landing/ui";
 import type { PressureClass } from "../../data/technical";
 import SectionHeader from "./SectionHeader";
 import Wide from "./Wide";
+import SwipeRail from "./SwipeRail";
 
 const mono = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" } as const;
 /** Header tint and accent per class, lightest (low) to deepest (ultra high). */
@@ -26,7 +27,7 @@ export default function PressureClasses({ classes, sub, bg = GREY_BG }: { classe
     <Box component="section" sx={{ bgcolor: bg, py: { xs: 6, md: 9 } }}>
       <Wide>
         <SectionHeader eyebrow="Connections" title="Four Pressure Classes, Four Connections" sub={sub} />
-        <Box sx={{ display: "grid", columnGap: 2, rowGap: { xs: 2, lg: 0 }, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" } }}>
+        <SwipeRail sx={{ display: "grid", columnGap: 2, rowGap: { xs: 2, lg: 0 }, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" } }}>
           {classes.map((c, i) => {
             const t = TINTS[i] ?? TINTS[TINTS.length - 1];
             const pct = Math.max(6, Math.round((maxPsi(c.rating) / TOP_PSI) * 100));
@@ -106,7 +107,7 @@ export default function PressureClasses({ classes, sub, bg = GREY_BG }: { classe
               </Box>
             );
           })}
-        </Box>
+        </SwipeRail>
       </Wide>
     </Box>
   );

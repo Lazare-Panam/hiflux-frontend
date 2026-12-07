@@ -113,7 +113,7 @@ export const NEEDLE_TORQUE: TorqueRow[] = [
 export const nm = (kgfcm: number) => Math.round(kgfcm * 0.0980665 * 10) / 10;
 
 /** Which categories show the connection classes and torque tables. */
-const TECHNICAL_CATEGORIES = new Set(["high-pressure-valves"]);
+const TECHNICAL_CATEGORIES = new Set(["high-pressure-valves", "high-pressure-fittings"]);
 export const technicalFor = (category: string) =>
   TECHNICAL_CATEGORIES.has(category)
     ? {

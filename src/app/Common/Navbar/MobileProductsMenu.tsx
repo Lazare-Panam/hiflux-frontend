@@ -153,7 +153,7 @@ export default function MobileProductsMenu({
                                 onClick={onNavigate}
                                 sx={{ mt: 1.25, display: "flex", alignItems: "center", justifyContent: "center", gap: 0.75, py: 1.1, borderRadius: "3px", bgcolor: BLUE, color: "#fff", fontWeight: 700, fontSize: "0.88rem", textDecoration: "none" }}
                               >
-                                Configure {it.label}
+                                {entry && !entry.groups.length ? "View" : "Configure"} {it.label}
                                 <ArrowForwardIcon sx={{ fontSize: 17 }} />
                               </Box>
                             )}
