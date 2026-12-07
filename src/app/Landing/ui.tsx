@@ -323,14 +323,17 @@ export function StudioGroup({
   height,
   tag,
   sizes = "15vw",
+  palette,
 }: {
   srcs: string[];
   tone: StudioTone;
+  /** Backdrop override, e.g. "warmBlue" (the /products hero); otherwise from the tone. */
+  palette?: Palette;
   height: number | Record<string, number | string> | string;
   tag?: string;
   sizes?: string;
 }) {
-  const pal = PALETTE_FOR_TONE[tone] ?? "blue";
+  const pal = palette ?? PALETTE_FOR_TONE[tone] ?? "blue";
   const parts = Array.from(new Set(srcs.filter(Boolean))).slice(0, 3);
   return (
     <Box sx={{ position: "relative", height, overflow: "hidden", bgcolor: "#F7F4F1" }}>

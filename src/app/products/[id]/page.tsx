@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCatalog, ProductType } from "@/api/useProductCatalog";
 import CatalogView from "./components/CatalogView";
+import CategoryView from "./components/CategoryView";
+
+// Categories already moved to the /products design (CategoryView). The rest
+// keep the older CatalogView until they are switched over one by one.
+const NEW_DESIGN = new Set(["high-pressure-valves"]);
 import ProductDetailContent from "../components/ProductDetailContent";
 import { getCategoryEditorial } from "../data/editorial";
 import JsonLd from "@/app/seo/JsonLd";
@@ -79,6 +84,8 @@ export default async function ProductCatalogPage({ params }: Props) {
       <JsonLd data={breadcrumbSchema} />
       {data.type === ProductType.Grid ? (
         <ProductDetailContent id={id} />
+      ) : NEW_DESIGN.has(id) ? (
+        <CategoryView data={data} id={id} />
       ) : (
         <CatalogView data={data} id={id} />
       )}

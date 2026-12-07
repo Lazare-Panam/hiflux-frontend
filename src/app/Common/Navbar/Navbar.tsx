@@ -26,6 +26,8 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 
 import { LEFT_NAV, RIGHT_NAV, type NavItem } from "./navData";
 import MegaMenuPanel from "./MegaMenuPanel";
+import MobileProductsMenu from "./MobileProductsMenu";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import TopBar from "./TopBar";
 import { HEADER_HEIGHT, HEADING_FONT } from "./constants";
 import { useCartStore } from "@/store/useCartStore";
@@ -476,8 +478,7 @@ const Navbar: React.FC = () => {
                       display: "flex",
                       flexDirection: "column",
                       pb: 2,
-                      pl: 2,
-                      gap: 2,
+                      gap: 1.25,
                     }}
                   >
                     {/* The parent page itself (e.g. /products), which the
@@ -487,7 +488,6 @@ const Navbar: React.FC = () => {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       sx={{
-                        mr: 1,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
@@ -504,52 +504,28 @@ const Navbar: React.FC = () => {
                       All {item.label}
                       <ArrowForwardIcon sx={{ fontSize: 18 }} />
                     </Box>
-                    {item.megaMenu.map((col) => (
-                      <Box key={col.heading}>
-                        <Typography
-                          component={Link}
-                          href={col.href}
-                          onClick={() => setMobileOpen(false)}
-                          sx={{
-                            fontWeight: 700,
-                            fontSize: "0.68rem",
-                            letterSpacing: "0.06em",
-                            textTransform: "uppercase",
-                            color: ACCENT,
-                            mb: 1,
-                            display: "block",
-                            textDecoration: "none",
-                            "&:hover": { textDecoration: "underline" },
-                          }}
-                        >
-                          {col.heading}
-                        </Typography>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: 1,
-                          }}
-                        >
-                          {col.items.map((it) => (
-                            <Box
-                              key={it.label}
-                              component={Link}
-                              href={it.href}
-                              onClick={() => setMobileOpen(false)}
-                              sx={{
-                                textDecoration: "none",
-                                color: RUST,
-                                fontSize: "0.85rem",
-                                "&:hover": { color: INK },
-                              }}
-                            >
-                              {it.label}
-                            </Box>
-                          ))}
-                        </Box>
+                    {item.megaMenu.length > 1 ? (
+                      <MobileProductsMenu
+                        columns={item.megaMenu}
+                        open={mobileExpanded === item.label}
+                        onNavigate={() => setMobileOpen(false)}
+                      />
+                    ) : (
+                      <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        {item.megaMenu[0].items.map((it) => (
+                          <Box
+                            key={it.href + it.label}
+                            component={Link}
+                            href={it.href}
+                            onClick={() => setMobileOpen(false)}
+                            sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", py: 1.1, px: 1, color: INK, fontSize: "0.9rem", textDecoration: "none" }}
+                          >
+                            {it.label}
+                            <ChevronRightIcon sx={{ fontSize: 18, color: RUST }} />
+                          </Box>
+                        ))}
                       </Box>
-                    ))}
+                    )}
                   </Box>
                 </Collapse>
               )}

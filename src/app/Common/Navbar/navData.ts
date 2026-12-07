@@ -19,6 +19,11 @@ export type MegaMenuColumn = {
   items: MegaMenuItem[];
   // Optional extra columns in the desktop panel (MARS-style layout).
   applications?: NavSubItem[];
+  // "By Pressure" column: links to the category page narrowed to one rating.
+  pressures?: NavSubItem[];
+  // Desktop: the pressure column follows the hovered type and links straight to
+  // that type's configurator (ratings come from /api/menu-pressures).
+  pressureByType?: boolean;
   resources?: NavLinkGroup[];
 };
 
@@ -63,6 +68,7 @@ export const LEFT_NAV: NavItem[] = [
         heading: "High Pressure Valves",
         href: "/products/high-pressure-valves",
         applications: [APP.hydrogen, APP.wellhead, APP.chemical],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All High Pressure Valves", href: "/products/high-pressure-valves" }] },
           { heading: "Guides", links: [{ label: "Check Valves Guide", href: "/news/high-pressure-check-valves-reverse-flow-prevention" }] },
@@ -86,8 +92,11 @@ export const LEFT_NAV: NavItem[] = [
             href: "/products/high-pressure-valves/aov-nc-60k",
           },
           {
+            // Relief valves, safety heads and rupture discs sit in three series;
+            // the menu lists each one's configurator; the link itself opens the
+            // valves page at the safety valve cards.
             label: "Safety Valve",
-            href: "/products/high-pressure-valves/saf-rel-factory-60k",
+            href: "/products/high-pressure-valves#safety-valve",
           },
           {
             label: "Special Valve",

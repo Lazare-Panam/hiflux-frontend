@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
+import PageHero from "./sections/PageHero";
+import HeroPanel from "./sections/HeroPanel";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ManageSearchOutlinedIcon from "@mui/icons-material/ManageSearchOutlined";
-import { BLUE, BLUE_DARK, CONTENT_MAX, GREY_BG, LINE, RADIUS, StudioGroup, StudioShowcase, solidButtonSx, toneAt3, whiteButtonSx } from "@/app/Landing/ui";
+import { BLUE, BLUE_DARK, CONTENT_MAX, GREY_BG, LINE, RADIUS, StudioGroup, solidButtonSx, toneAt3, whiteButtonSx } from "@/app/Landing/ui";
 
 export type ExplorerCategory = {
   id: string;
@@ -22,7 +23,6 @@ export type ExplorerCategory = {
 
 // Pressure stops on the scale, with bar for UK/EU buyers (1 psi = 0.0689476 bar).
 const STOPS = [6000, 20000, 60000, 100000, 150000];
-const EYEBROW = { letterSpacing: "0.18em", fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase !important" } as const;
 const fmt = (n: number) => n.toLocaleString("en-GB");
 const bar = (psi: number) => fmt(Math.round(psi * 0.0689476));
 
@@ -92,32 +92,14 @@ export default function ProductsExplorer({ categories }: { categories: ExplorerC
     <Box component="section">
       {/* Top: wide studio banner (one part per category) with the title, then the pressure panel overlapping it */}
       <Box sx={{ pb: { xs: 5, md: 7 } }}>
-      <StudioShowcase srcs={categories.map((c) => c.image)}>
-        <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 2.5, md: 3 } }}>
-          <PageBreadcrumbs tone="dark" items={[{ label: "Products" }]} />
-          <Box sx={{ textAlign: "center", maxWidth: 820, mx: "auto", mt: { xs: 2, md: 2 } }}>
-            <Typography sx={{ ...EYEBROW, color: BLUE }}>Our range</Typography>
-            <Typography component="h1" sx={{ mt: 1, fontSize: { xs: "2.1rem", md: "3.3rem" }, fontWeight: 700, lineHeight: 1.05 }}>
-              HIFLUX High-Pressure Products
-            </Typography>
-            <Box aria-hidden sx={{ display: "flex", justifyContent: "center", gap: 0.75, mt: 2 }}>
-              <Box sx={{ width: 56, height: 4, bgcolor: BLUE, borderRadius: "2px" }} />
-              <Box sx={{ width: 14, height: 4, bgcolor: "#B3ACE6", borderRadius: "2px" }} />
-            </Box>
-            <Typography sx={{ color: "text.primary", opacity: 0.78, fontSize: { xs: "1rem", md: "1.1rem" }, lineHeight: 1.65, mt: 2 }}>
-              Valves, fittings, tubing, unions and adapters, regulators, LOK fittings and valves, and pressure,
-              temperature and flow instruments, rated up to 150,000 psi depending on the series. Genuine HIFLUX product,
-              traceable to the manufacturer, with certification copies on request.
-            </Typography>
-          </Box>
-        </Box>
-      </StudioShowcase>
-      <Box sx={{ maxWidth: 1100, mx: "auto", px: { xs: 2, md: 4 }, mt: { xs: -5, sm: -6, md: -7 }, position: "relative", zIndex: 2 }}>
-      <Box sx={{ bgcolor: "#fff", borderRadius: RADIUS, borderTop: `3px solid ${BLUE}`, boxShadow: "0 18px 40px rgba(0,30,70,0.08)", px: { xs: 1.5, md: 4 }, pt: { xs: 2.5, md: 3 }, pb: { xs: 2.5, md: 3 } }}>
-        <Typography sx={{ textAlign: "center", fontWeight: 700, fontSize: { xs: "1.1rem", md: "1.3rem" }, letterSpacing: "0.08em", textTransform: "uppercase !important" }}>Find by pressure</Typography>
-        <Typography sx={{ textAlign: "center", color: "text.secondary", fontSize: "0.95rem", mt: 0.5, mb: 3 }}>
-          Choose your working pressure to see which categories are rated for it.
-        </Typography>
+      <PageHero
+        crumbs={[{ label: "Products" }]}
+        eyebrow="Our range"
+        title="HIFLUX High-Pressure Products"
+        shelf={categories.map((c) => c.image)}
+        text="Valves, fittings, tubing, unions and adapters, regulators, LOK fittings and valves, and pressure, temperature and flow instruments, rated up to 150,000 psi depending on the series. Genuine HIFLUX product, traceable to the manufacturer, with certification copies on request."
+      />
+      <HeroPanel title="Find by pressure" sub="Choose your working pressure to see which categories are rated for it.">
         {/* Slider: one row of five equal columns; the track runs from the
             centre of the first column to the centre of the last, so every
             knob sits exactly on it. */}
@@ -172,8 +154,7 @@ export default function ProductsExplorer({ categories }: { categories: ExplorerC
             </>
           )}
         </Typography>
-      </Box>
-      </Box>
+      </HeroPanel>
       </Box>
 
       {/* Mosaic */}

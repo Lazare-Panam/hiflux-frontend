@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Box,
   Typography,
@@ -28,7 +29,6 @@ import {
   useSeriesCategoryByName,
   useSeriesConfigurator,
   SERIES_BRIDGE,
-  type ConfiguratorValue,
   type ConfiguratorState,
   type SeriesCategory,
 } from "@/api/useSeriesCatalog";
@@ -36,6 +36,7 @@ import { useCartStore } from "@/store/useCartStore";
 import { categorySlug } from "@/api/catalogSlug";
 import { PRODUCT_STAGE } from "@/theme/brand";
 import { SERIES_SEO, seriesHeading } from "./seriesSeo";
+import { sortOptionValues } from "./optionSort";
 
 const BRAND = "#0072BC";
 const MAXW = 1280;
@@ -52,24 +53,11 @@ const docLinkSx = {
   "&:hover": { color: BRAND },
 } as const;
 
-function magnitude(s: string): number {
-  const str = s.replace(/["”,]/g, "").trim();
-  const mixed = str.match(/^(\d+)\s+(\d+)\/(\d+)/);
-  if (mixed) return +mixed[1] + +mixed[2] / +mixed[3];
-  const frac = str.match(/^(\d+)\/(\d+)/);
-  if (frac) return +frac[1] / +frac[2];
-  const num = str.match(/^(\d+(?:\.\d+)?)/);
-  if (num) return +num[1];
-  return NaN;
-}
-
-function sortOptionValues(values: ConfiguratorValue[]): ConfiguratorValue[] {
-  return [...values].sort((a, b) => {
-    const ma = magnitude(a.value);
-    const mb = magnitude(b.value);
-    if (!Number.isNaN(ma) && !Number.isNaN(mb)) return ma - mb;
-    return a.value.localeCompare(b.value);
-  });
+/** Reports the page's query string on load and whenever it changes. */
+function UrlSelection({ onChange }: { onChange: (qs: string) => void }) {
+  const qs = useSearchParams().toString();
+  useEffect(() => onChange(qs), [qs, onChange]);
+  return null;
 }
 
 // Isolated so the hover-zoom's per-mousemove state updates only re-render the image.
@@ -199,15 +187,19 @@ export default function SeriesConfigurator({
   // A link can open the series with options already chosen, keyed by option name,
   // e.g. /products/<family>/spc-ctrl-75k?opt.Valve+Type=Bleed+Valve (used by the cutaways on /products).
   // Only opt.* keys count, so tracking parameters (utm_*, gclid) are ignored.
-  // The query is read after mount (not with useSearchParams) so the page stays
-  // statically rendered with its full HTML; the configurator waits for it.
+  // The query is read in the browser only (UrlSelection, under Suspense) so the
+  // page stays statically rendered with its full HTML; the configurator waits for it.
+  // It is read again whenever the query changes, e.g. a menu link to this same
+  // series with a different option: Next.js keeps this component mounted then,
+  // so the new link's choice must replace the old one.
   const [selection, setSelection] = useState<Record<string, string>>({});
   const [urlRead, setUrlRead] = useState(false);
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
+  const urlReadOnce = useRef(false);
+  const readUrl = useCallback((qs: string) => {
+    const q = new URLSearchParams(qs);
     const picked = Object.fromEntries([...q.entries()].filter(([k]) => k.startsWith("opt.")).map(([k, v]) => [k.slice(4), v]));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off read of the URL after hydration
-    if (Object.keys(picked).length) setSelection(picked);
+    setSelection((prev) => (Object.keys(picked).length || urlReadOnce.current ? picked : prev));
+    urlReadOnce.current = true;
     setUrlRead(true);
   }, []);
   const categoryId = urlRead ? resolvedId : "";
@@ -305,6 +297,9 @@ export default function SeriesConfigurator({
 
   return (
     <Box sx={{ bgcolor: "#fff", minHeight: "100vh" }}>
+      <Suspense fallback={null}>
+        <UrlSelection onChange={readUrl} />
+      </Suspense>
       {/* Breadcrumb strip */}
       <Box sx={{ borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
         <Box sx={{ maxWidth: MAXW, mx: "auto", px: { xs: 3, md: 6 }, py: 1.75 }}>

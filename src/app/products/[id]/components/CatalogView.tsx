@@ -6,7 +6,8 @@ import { BLUE_BG, PRODUCT_STAGE } from "@/theme/brand";
 import { getCategoryEditorial } from "../../data/editorial";
 import { EditorialBlocks } from "../../components/ProductEditorial";
 import CtaBanner from "@/app/Common/CtaBanner";
-import { getSeriesSummaries, type SeriesSummary } from "./seriesSummary";
+import SeriesGrid from "./SeriesGrid";
+import { getCategoryCards } from "./categoryCards";
 
 /**
  * Server-rendered catalog listing (hero, marquee, intro, product grid, key
@@ -33,13 +34,7 @@ export default async function CatalogView({
     secondaryCta: { label: "Request Quote", link: "/contact" },
   };
 
-  const summaries = await getSeriesSummaries(data.products);
-  // Only series with a detail record: new categories (e.g. LOK) are filled in
-  // gradually and a series without one would link to a 404.
-  const products = data.products.filter((p) => summaries[p.id]?.hasDetail);
-  const all = products.map((p) => summaries[p.id]);
-  const totalModels = all.reduce((n, s) => n + s.models, 0);
-  const maxPsi = Math.max(0, ...all.map((s) => s.maxPsi ?? 0));
+  const { products, cards, totalModels, maxPsi } = await getCategoryCards(data, id);
   const stats = [
     { value: String(products.length), label: "Series" },
     ...(maxPsi ? [{ value: `${maxPsi.toLocaleString("en-GB")} psi`, label: "Highest rating" }] : []),
@@ -214,18 +209,7 @@ export default async function CatalogView({
               {p}
             </Typography>
           ))}
-          <Box
-            sx={{
-              mt: 4,
-              display: "grid",
-              gap: 3,
-              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" },
-            }}
-          >
-            {products.map((product) => (
-              <SeriesCard key={product.id} product={product} summary={summaries[product.id]} href={`/products/${id}/${product.id}`} />
-            ))}
-          </Box>
+          <SeriesGrid cards={cards} />
         </Box>
 
       </Container>
@@ -342,106 +326,5 @@ function HeroTile({ product, href, big }: { product: ProductItem; href: string; 
       </Typography>
     </Box>
     </Link>
-  );
-}
-
-function SeriesCard({ product, summary, href }: { product: ProductItem; summary?: SeriesSummary; href: string }) {
-  const rows = summary?.rows ?? [];
-  return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        bgcolor: "#fff",
-        border: "1px solid rgba(15,40,70,0.08)",
-        borderRadius: "14px",
-        overflow: "hidden",
-        boxShadow: "0 1px 2px rgba(15,40,70,0.04)",
-        transition: "box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease",
-        "&:hover": { transform: "translateY(-4px)", borderColor: "rgba(0,114,188,0.35)", boxShadow: "0 18px 40px rgba(0,83,155,0.12)" },
-        "&:hover .series-img": { transform: "scale(1.05)" },
-      }}
-    >
-      <Link href={href} aria-label={product.name} style={{ display: "block" }}>
-      <Box sx={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", height: 210, p: 3, background: PRODUCT_STAGE }}>
-        {product.tag && (
-          <Box component="span" sx={{ position: "absolute", top: 14, left: 14, px: 1.25, py: 0.4, borderRadius: "999px", bgcolor: "primary.main", color: "#fff", fontSize: "0.72rem", fontWeight: 700 }}>
-            {product.tag}
-          </Box>
-        )}
-        <Box component="img" className="series-img" src={product.thumbnailImage} alt={product.name} sx={{ maxWidth: "80%", height: 160, objectFit: "contain", mixBlendMode: "multiply", transition: "transform 0.35s ease" }} />
-      </Box>
-      </Link>
-
-      <Box sx={{ p: 2.75, pt: 2.25, display: "flex", flexDirection: "column", flex: 1, borderTop: "1px solid rgba(15,40,70,0.06)" }}>
-        <Typography component="h3" sx={{ fontWeight: 800, fontSize: "1.08rem", lineHeight: 1.35, color: "text.primary", mb: 1.5, textTransform: "none" }}>
-          <Link href={href} style={{ color: "inherit", textDecoration: "none" }}>
-            {product.name}
-          </Link>
-        </Typography>
-
-        {rows.length > 0 ? (
-          <Box component="dl" sx={{ m: 0, mb: 2 }}>
-            {rows.map(([k, v]) => (
-              <Box key={k} sx={{ display: "flex", justifyContent: "space-between", gap: 2, py: 1, borderBottom: "1px solid rgba(15,40,70,0.08)" }}>
-                <Typography component="dt" sx={{ color: "text.secondary", fontSize: "0.86rem", textTransform: "none", flexShrink: 0 }}>
-                  {k}
-                </Typography>
-                <Typography component="dd" sx={{ m: 0, fontWeight: 700, fontSize: "0.86rem", textAlign: "right", color: "text.primary", textTransform: "none" }}>
-                  {v}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-        ) : (
-          product.description && (
-            <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.7, mb: 2, textTransform: "none" }}>{product.description}</Typography>
-          )
-        )}
-
-        {/* Models: a few part numbers, each a link to its model page */}
-        {summary && summary.models > 0 && summary.sampleModels && (
-          <Box sx={{ mb: 2.25 }}>
-            <Typography sx={{ color: "text.secondary", fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase !important", mb: 1 }}>
-              Models
-            </Typography>
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75 }}>
-              {summary.sampleModels.map((m) => (
-                <Link key={m.id} href={`${href}/variants/${encodeURIComponent(m.id)}`} style={{ textDecoration: "none" }}>
-                  <Box
-                    component="span"
-                    sx={{ display: "inline-block", px: 1, py: 0.4, borderRadius: "6px", bgcolor: "#f3f6fa", border: "1px solid rgba(15,40,70,0.08)", fontFamily: "monospace", fontSize: "0.78rem", fontWeight: 700, color: "text.primary", "&:hover": { borderColor: "primary.main", color: "primary.main" } }}
-                  >
-                    {m.sku}
-                  </Box>
-                </Link>
-              ))}
-              {summary.models > summary.sampleModels.length && (
-                <Link href={`${href}/variants`} style={{ textDecoration: "none" }}>
-                  <Box component="span" sx={{ display: "inline-block", px: 1, py: 0.4, fontSize: "0.78rem", fontWeight: 700, color: "primary.main", "&:hover": { textDecoration: "underline" } }}>
-                    +{summary.models - summary.sampleModels.length} more
-                  </Box>
-                </Link>
-              )}
-            </Box>
-          </Box>
-        )}
-
-        <Box sx={{ mt: "auto", display: "flex", gap: 1, flexWrap: "wrap" }}>
-          <Link href={href} style={{ textDecoration: "none", flex: "1 1 120px" }}>
-            <Box component="span" sx={{ display: "flex", justifyContent: "center", py: 1.1, borderRadius: "999px", border: "1.5px solid rgba(15,40,70,0.15)", color: "text.primary", fontWeight: 700, fontSize: "0.88rem", "&:hover": { borderColor: "primary.main", color: "primary.main" } }}>
-              View details
-            </Box>
-          </Link>
-          {summary && summary.models > 0 && (
-            <Link href={`${href}/variants`} style={{ textDecoration: "none", flex: "1 1 150px" }}>
-              <Box component="span" sx={{ display: "flex", justifyContent: "center", py: 1.1, borderRadius: "999px", bgcolor: "primary.main", color: "#fff", fontWeight: 700, fontSize: "0.88rem", "&:hover": { bgcolor: "primary.dark" } }}>
-                View all {summary.models} models
-              </Box>
-            </Link>
-          )}
-        </Box>
-      </Box>
-    </Box>
   );
 }

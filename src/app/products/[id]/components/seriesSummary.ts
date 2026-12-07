@@ -19,6 +19,9 @@ export type SeriesSummary = {
   hasDetail: boolean;
   /** A few part numbers (SKU + model id) shown as chips on the series card. */
   sampleModels?: { sku: string; id: string }[];
+  /** Each pressure rating the series' models come in: the number for filtering,
+   *  and the exact text the series configurator uses for that option. */
+  pressures?: { psi: number; raw: string }[];
 };
 
 const fmtPsi = (n: number) => `${n.toLocaleString("en-GB")} psi`;
@@ -61,12 +64,34 @@ export async function summarise(product: Pick<ProductItem, "id">): Promise<Serie
     getProductDetail(product.id).catch(() => null),
     getProductVariants(product.id).catch(() => null),
   ]);
-  const variants: ProductVariant[] = series?.variants ?? [];
+  return buildSummary(product.id, detail?.specs ?? null, series?.variants ?? []);
+}
+
+/** Summary of only some of a series' models, e.g. the Safety Heads and Rupture
+ *  Discs inside the Fitting Accessory series (see categoryExtras). */
+export async function summariseSubset(seriesId: string, specKey: string, values: string[]): Promise<SeriesSummary> {
+  const [detail, series] = await Promise.all([
+    getProductDetail(seriesId).catch(() => null),
+    getProductVariants(seriesId).catch(() => null),
+  ]);
+  const variants = (series?.variants ?? []).filter((v) => values.includes(v.specs[specKey] ?? ""));
+  return buildSummary(seriesId, detail?.specs ?? null, variants);
+}
+
+function buildSummary(id: string, detailSpecs: Record<string, string> | null, variants: ProductVariant[]): SeriesSummary {
+  const detail = detailSpecs ? { specs: detailSpecs } : null;
   const specs = detail?.specs ?? {};
   const rows: [string, string][] = [];
 
   const psis = variants.map((v) => psiOf(v.specs["Pressure Rating"])).filter((n): n is number => n !== null);
   const maxPsi = psis.length ? Math.max(...psis) : null;
+  const pressureMap = new Map<number, string>();
+  for (const v of variants) {
+    const raw = v.specs["Pressure Rating"];
+    const n = psiOf(raw);
+    if (n !== null && raw && !pressureMap.has(n)) pressureMap.set(n, raw);
+  }
+  const pressures = [...pressureMap].sort((a, b) => a[0] - b[0]).map(([psi, raw]) => ({ psi, raw }));
   if (psis.length) {
     const lo = Math.min(...psis);
     rows.push(["Pressure", lo === maxPsi ? fmtPsi(lo) : `${fmtPsi(lo).replace(" psi", "")} – ${fmtPsi(maxPsi!)}`]);
@@ -98,7 +123,7 @@ export async function summarise(product: Pick<ProductItem, "id">): Promise<Serie
     const partNo = (v: ProductVariant) =>
     v.specs["SKU"] ?? v.specs["Catalog No"] ?? v.specs["Product Code"] ?? v.specs["Part Number"] ?? v.specs["Model"] ?? v.id.toUpperCase();
   const sampleModels = variants.slice(0, 4).map((v) => ({ sku: partNo(v), id: v.specs["SKU"] ?? v.id }));
-  return { id: product.id, rows: rows.slice(0, 5), models: variants.length, maxPsi, minPrice: prices.length ? Math.min(...prices) : null, maxPrice: prices.length ? Math.max(...prices) : null, hasDetail: !!detail, sampleModels };
+  return { id, rows: rows.slice(0, 5), models: variants.length, maxPsi, minPrice: prices.length ? Math.min(...prices) : null, maxPrice: prices.length ? Math.max(...prices) : null, hasDetail: !!detail, sampleModels, pressures };
 }
 
 /** Summaries for every series in a category, fetched in parallel. A failed
