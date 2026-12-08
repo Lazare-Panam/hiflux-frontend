@@ -94,6 +94,17 @@ export const DOWNLOADS: Record<string, CategoryDownloads> = {
       },
     ],
   },
+  "lok-fittings-valves": {
+    featured: FULL_CATALOGUE,
+    items: [
+      {
+        title: "LOK Fittings & Valves",
+        note: "LOK Valves, Tube Fittings, AN, Pipe & VCR Fittings",
+        href: `${NET}/lokfitting_en.pdf`,
+        size: "2.2 MB",
+      },
+    ],
+  },
 };
 
 export const downloadsFor = (category: string): CategoryDownloads | undefined => DOWNLOADS[category];

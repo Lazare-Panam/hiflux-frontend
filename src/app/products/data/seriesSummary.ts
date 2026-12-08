@@ -12,6 +12,8 @@ export type SeriesSummary = {
   id: string;
   rows: [string, string][];
   models: number;
+  /** How many of the models have an online price. */
+  pricedModels?: number;
   maxPsi: number | null;
   minPrice?: number | null;
   maxPrice?: number | null;
@@ -123,7 +125,7 @@ function buildSummary(id: string, detailSpecs: Record<string, string> | null, va
     const partNo = (v: ProductVariant) =>
     v.specs["SKU"] ?? v.specs["Catalog No"] ?? v.specs["Product Code"] ?? v.specs["Part Number"] ?? v.specs["Model"] ?? v.id.toUpperCase();
   const sampleModels = variants.slice(0, 4).map((v) => ({ sku: partNo(v), id: v.specs["SKU"] ?? v.id }));
-  return { id, rows: rows.slice(0, 5), models: variants.length, maxPsi, minPrice: prices.length ? Math.min(...prices) : null, maxPrice: prices.length ? Math.max(...prices) : null, hasDetail: !!detail, sampleModels, pressures };
+  return { id, rows: rows.slice(0, 5), models: variants.length, pricedModels: prices.length, maxPsi, minPrice: prices.length ? Math.min(...prices) : null, maxPrice: prices.length ? Math.max(...prices) : null, hasDetail: !!detail, sampleModels, pressures };
 }
 
 /** Summaries for every series in a category, fetched in parallel. A failed

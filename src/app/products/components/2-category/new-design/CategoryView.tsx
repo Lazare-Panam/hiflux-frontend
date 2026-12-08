@@ -36,7 +36,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
   const editorial = getCategoryEditorial(id);
   const copy = copyFor(id);
   const built = await getCategoryCards(data, id);
-  const { products, totalModels, maxPsi } = built;
+  const { products, totalModels, pricedModels, maxPsi } = built;
   const cards = copy.types ? built.cards.map((c) => ({ ...c, type: copy.types?.[c.key] ?? c.type })) : built.cards;
 
   // One entry per type: a type with one series opens it; a type spread over
@@ -76,10 +76,11 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
         ]}
         stats={[
           { value: String(types.length), label: copy.typesLabel },
-          { value: totalModels.toLocaleString("en-GB"), label: "Models With Prices" },
+          // "With Prices" only when every model has one (LOK is mostly quote-only).
+          { value: totalModels.toLocaleString("en-GB"), label: pricedModels === totalModels ? "Models With Prices" : "Models" },
           ...(maxPsi ? [{ value: maxPsi.toLocaleString("en-GB"), label: "Psi Maximum Rating" }] : []),
         ]}
-        points={["Authorised UK Distributor", "ISO 9001 Certified Manufacturer", "Prices Shown Online"]}
+        points={["Authorised UK Distributor", "ISO 9001 Certified Manufacturer", pricedModels > 0 ? "Prices Shown Online" : "Quotes From Our UK Team"]}
       />
 
       <Box component="section" sx={{ py: { xs: 6, md: 8 } }}>

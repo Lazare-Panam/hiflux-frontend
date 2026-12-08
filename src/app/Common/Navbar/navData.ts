@@ -231,6 +231,7 @@ export const LEFT_NAV: NavItem[] = [
         heading: "LOK Fittings & Valves",
         href: "/products/lok-fittings-valves",
         applications: [APP.chemical, APP.research],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All LOK Fittings & Valves", href: "/products/lok-fittings-valves" }] },
           CATALOGUE,

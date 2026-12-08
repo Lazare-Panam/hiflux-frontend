@@ -13,6 +13,7 @@ import LinkOutlinedIcon from "@mui/icons-material/LinkOutlined";
 import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
 import ContentCutOutlinedIcon from "@mui/icons-material/ContentCutOutlined";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
+import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
 import ThermostatOutlinedIcon from "@mui/icons-material/ThermostatOutlined";
 import AirOutlinedIcon from "@mui/icons-material/AirOutlined";
 import TripOriginOutlinedIcon from "@mui/icons-material/TripOriginOutlined";
@@ -221,6 +222,54 @@ export const CATEGORY_FAQS: Record<string, { title: string; items: FaqItem[] }> 
         q: "How is the air operated back pressure regulator set?",
         Icon: AirOutlinedIcon,
         a: "The back pressure is set by the air pressure fed to its top, so it can be changed from a distance or by a controller. The 10,000 psi version works on 0 to 5 bar of air and the 20,000 psi version on 0 to 3 bar.",
+      },
+      {
+        q: "Can I get certificates?",
+        Icon: DescriptionOutlinedIcon,
+        a: (
+          <>
+            Yes. Material certificates are available on request: tell us what you need when you{" "}
+            <Link href="/contact">ask for a quote</Link>. The manufacturer&apos;s ISO certificates are on the{" "}
+            <Link href="/certifications">certifications</Link> page.
+          </>
+        ),
+      },
+    ],
+  },
+  "lok-fittings-valves": {
+    title: "LOK Fittings & Valves FAQ",
+    items: [
+      {
+        q: "How does a LOK tube fitting seal?",
+        Icon: LinkOutlinedIcon,
+        a: "A LOK fitting grips the tube with two ferrules, a front ferrule and a back ferrule, as the nut is tightened. There is no threading, flaring or welding of the tube. Fittings come for 1/16\" to 1\" fractional tube and as 2 mm to 12 mm metric male connectors, with LOK, PT, NPT and AN ends.",
+      },
+      {
+        q: "What pressure are LOK products rated to?",
+        Icon: AltRouteOutlinedIcon,
+        a: (
+          <>
+            LOK valves are rated up to 6,000 psi (413 bar), depending on the series. LOK tube is rated by size: 5,100 psi for 1/4&quot;, 3,300 psi for
+            3/8&quot;, 2,600 psi for 1/2&quot; and 2,400 psi for 3/4&quot; and 1&quot;. Rate a line by its lowest part. Above that, use{" "}
+            <Link href="/products/high-pressure-fittings">cone and thread fittings</Link>; the{" "}
+            <Link href="/products/union-adapters/adp-lokf-f-20k">LOK to female adapter</Link> joins LOK tube fittings to a 20,000 psi port.
+          </>
+        ),
+      },
+      {
+        q: "Which tube should I use with LOK fittings?",
+        Icon: StraightenOutlinedIcon,
+        a: "Seamless 316 stainless steel tube, bright annealed to ASTM (ASME) A269, with a hardness of HRB 80 or less. The tube must be softer than the fitting so the ferrules grip it reliably. HIFLUX LOK tube is made for this, in 1/4\" to 1\" OD.",
+      },
+      {
+        q: "Which LOK valve do I need?",
+        Icon: TuneOutlinedIcon,
+        a: "Needle valves for fine flow control, ball valves for quick on/off isolation, and check valves to stop flow reversing, with adjustable or fixed cracking pressure. They come in 1/8\" to 1\", with LOK tube ends; several are panel-mountable.",
+      },
+      {
+        q: "Are there LOK valves for high temperatures?",
+        Icon: ThermostatOutlinedIcon,
+        a: "Yes. The graphite-packed needle valves take up to 648 °C (1,200 °F) and up to 6,000 psi. Across the range, temperature limits run from −54 °C to 648 °C depending on the series.",
       },
       {
         q: "Can I get certificates?",

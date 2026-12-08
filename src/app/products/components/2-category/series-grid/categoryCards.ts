@@ -11,6 +11,8 @@ export type CategoryCards = {
   /** Cards for the "Choose a series" grid, grouped by type. */
   cards: GridCard[];
   totalModels: number;
+  /** Models with an online price (some categories are quote-only). */
+  pricedModels: number;
   maxPsi: number;
 };
 
@@ -63,6 +65,7 @@ export async function getCategoryCards(data: ProductCatalog, id: string): Promis
     summaries,
     cards,
     totalModels: all.reduce((n, s) => n + s.models, 0),
+    pricedModels: all.reduce((n, s) => n + (s.pricedModels ?? 0), 0),
     maxPsi: Math.max(0, ...all.map((s) => s.maxPsi ?? 0)),
   };
 }

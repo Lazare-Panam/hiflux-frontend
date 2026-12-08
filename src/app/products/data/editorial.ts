@@ -66,6 +66,12 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
     },
     bannerTitle: "LOK tube fittings and valves for instrumentation systems",
     canonical: "https://www.hiflux.uk.com/products/lok-fittings-valves",
+    above: {
+      paragraphs: [
+        `LOK is the instrumentation range: tube, two-ferrule tube fittings and valves for lines up to 6,000 psi. Each fitting grips the tube with a front and back ferrule, so there is no threading, flaring or welding. For higher pressures use HIFLUX cone and thread fittings; the LOK to female adapter joins the two.`,
+      ],
+      ctas: [],
+    },
   },
 
   "pressure-temp-flow": {

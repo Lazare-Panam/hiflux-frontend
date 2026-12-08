@@ -136,6 +136,32 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
       ],
     },
   },
+  "lok-fittings-valves": {
+    noun: "LOK Product",
+    question: "Tube, Fittings Or Valves?",
+    industriesTitle: "Where HIFLUX LOK Products Are Used",
+    typesLabel: "Product Types",
+    certs: ["iso-9001", "iso-14001", "iso-45001"],
+    // The API tags (Instrumentation Tubing...) differ from the menu; use the menu's names.
+    types: {
+      "lok-tube": "LOK Tube",
+      "lok-tube-fittings": "LOK Tube Fittings",
+      "lok-valves": "LOK Valves",
+    },
+    taglines: {
+      "LOK Tube": "Seamless 316 Stainless, Bright Annealed To ASTM A269, 1/4\" To 1\" OD",
+      "LOK Tube Fittings": "Two-Ferrule Fittings: No Threading, Flaring Or Welding, 1/16\" To 1\"",
+      "LOK Valves": "Needle, Ball And Check Valves With LOK Tube Ends, Up To 6,000 Psi",
+    },
+    // From the product API's applications for LOK tube and valves.
+    industries: {
+      text: "HIFLUX LOK tube, fittings and valves make leak-tight instrumentation lines on process plant and instrument panels, in 316 stainless steel.",
+      industries: [
+        { label: "Chemical Processing", slug: "chemical-processing", text: "Clean instrument tube and fittings on process lines" },
+        { label: "Oil & Gas", slug: "wellhead-pressure-control", text: "Instrument panel valves and tube connections" },
+      ],
+    },
+  },
 };
 
 export const copyFor = (id: string): CategoryCopy => CATEGORY_COPY[id] ?? { noun: "Product", typesLabel: "Product Types", certs: ["iso-9001"] };

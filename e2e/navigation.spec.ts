@@ -44,7 +44,8 @@ test.describe("Header navigation", () => {
     const item = page.getByRole("link", { name: "Hydrogen Refuelling" });
     await expect(item.first()).toBeVisible();
     await item.first().click();
-    await expect(page).toHaveURL(/\/applications\/hydrogen-refuelling$/);
+    // Menu items open their section of the Applications page.
+    await expect(page).toHaveURL(/\/applications#hydrogen-refuelling$/);
   });
 });
 
@@ -64,19 +65,26 @@ test.describe("Homepage CTAs", () => {
     });
   }
 
-  test("\"Show all products\" reveals the remaining categories", async ({ page }) => {
+  test("product categories section links to all seven categories", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("section", { has: page.getByRole("heading", { name: /our high-pressure products/i }) });
-    const lok = section.getByRole("link", { name: "LOK Fittings & Valves", exact: true });
-    await expect(lok).toHaveCount(0);
-    await page.getByRole("button", { name: /show all products/i }).click();
-    await expect(lok.first()).toBeVisible();
+    for (const id of [
+      "high-pressure-valves",
+      "high-pressure-fittings",
+      "high-pressure-tubing",
+      "union-adapters",
+      "high-pressure-regulators",
+      "lok-fittings-valves",
+      "pressure-temp-flow",
+    ]) {
+      await expect(section.locator(`a[href="/products/${id}"]`).first()).toBeVisible();
+    }
   });
 
   test("application tile navigates", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("link", { name: "Power Generation" }).first().click();
-    await expect(page).toHaveURL(/\/applications\/power-generation$/);
+    await expect(page).toHaveURL(/\/applications#power-generation$/);
   });
 
   test("closing CTA has valid tel + catalogue links", async ({ page }) => {
@@ -101,18 +109,21 @@ test.describe("Homepage CTAs", () => {
   });
 });
 
-test.describe("Applications pages", () => {
+// The old /applications/<slug> pages now redirect (308) to an application
+// guide in News; the old addresses must keep working.
+test.describe("Application guides", () => {
   const PAGES = [
-    { slug: "hydrogen-refuelling", h1: "Hydrogen Refuelling" },
-    { slug: "wellhead-pressure-control", h1: "Wellhead and Pressure Control" },
-    { slug: "research-and-testing", h1: "Research and Testing" },
-    { slug: "chemical-processing", h1: "Chemical and Petrochemical Processing" },
-    { slug: "power-generation", h1: "Power Generation" },
+    { slug: "hydrogen-refuelling", h1: "Hydrogen Refuelling: Application Guide" },
+    { slug: "wellhead-pressure-control", h1: "Wellhead and Pressure Control: Application Guide" },
+    { slug: "research-and-testing", h1: "Research and Testing: Application Guide" },
+    { slug: "chemical-processing", h1: "Chemical and Petrochemical Processing: Application Guide" },
+    { slug: "power-generation", h1: "Power Generation: Application Guide" },
   ];
 
   for (const p of PAGES) {
-    test(`${p.slug} renders and its quote CTA works`, async ({ page }) => {
+    test(`${p.slug} redirects to its guide and the quote CTA works`, async ({ page }) => {
       await page.goto(`/applications/${p.slug}`);
+      await expect(page).toHaveURL(new RegExp(`/news/${p.slug}-guide$`));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.h1);
       await page.getByRole("link", { name: "Request a Quote" }).first().click();
       await expect(page).toHaveURL(/\/contact$/);
@@ -125,7 +136,7 @@ test.describe("Product category editorial (backend-fed)", () => {
     await page.goto("/products/high-pressure-fittings");
     await expect(page).toHaveTitle(/High Pressure Fittings & Manifold Components/);
     await expect(
-      page.getByRole("heading", { name: "Pressure ratings and tube sizes" }),
+      page.getByRole("heading", { name: "Four Pressure Classes, Four Connections" }),
     ).toBeVisible();
     // Backend product grid still present.
     await expect(
