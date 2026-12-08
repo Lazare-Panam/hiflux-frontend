@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Box, IconButton, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
@@ -38,19 +38,17 @@ export default function MoreFromRange() {
   const [pages, setPages] = useState(3);
   const [paused, setPaused] = useState(false);
 
-  const measure = () => {
-    const el = rowRef.current;
-    if (!el) return pages;
-    const n = Math.max(1, Math.round(el.scrollWidth / el.clientWidth));
-    if (n !== pages) setPages(n);
-    return n;
-  };
-  const goTo = (p: number) => {
+  // Slide to page p (wraps round at either end). Also updates how many
+  // pages there are, as that changes with the screen width.
+  // useCallback keeps it the same function between renders, so the timer
+  // below doesn't need restarting just because the component re-rendered.
+  const goTo = useCallback((p: number) => {
     const el = rowRef.current;
     if (!el) return;
-    const n = measure();
+    const n = Math.max(1, Math.round(el.scrollWidth / el.clientWidth));
+    setPages(n); // React skips the re-render when n hasn't changed
     el.scrollTo({ left: ((p + n) % n) * el.clientWidth, behavior: "smooth" });
-  };
+  }, []);
 
   // Slide on its own; pause while hovered or focused, and for reduced motion.
   useEffect(() => {
@@ -59,7 +57,9 @@ export default function MoreFromRange() {
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => goTo(page + 1), INTERVAL_MS);
     return () => clearInterval(id);
-  });
+    // Restart the timer when pausing/resuming, once the products load, and
+    // after each slide (so the next one is a full interval later).
+  }, [paused, series.length, page, goTo]);
 
   return (
     <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", py: { xs: 7, md: 10 } }}>

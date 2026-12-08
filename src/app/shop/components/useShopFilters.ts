@@ -4,7 +4,8 @@
  * resulting list of parts. ShopClient just draws what this returns.
  */
 import { useMemo, useState } from "react";
-import { PAGE, SORTS, type Facet, type ShopItem } from "./shopData";
+import { PAGE, type ShopItem } from "./shopData";
+import { categoryFacets, filterItems, seriesFacets } from "./shopFilters";
 
 export function useShopFilters(all: ShopItem[]) {
   const [cat, setCat] = useState("all");
@@ -15,37 +16,15 @@ export function useShopFilters(all: ShopItem[]) {
   const [shown, setShown] = useState(PAGE);
   const [pricedOnly, setPricedOnly] = useState(false);
 
-  // Categories and series that actually have priced models, in catalogue order.
-  const cats = useMemo(() => {
-    const m = new Map<string, Facet>();
-    for (const it of all) {
-      const c = m.get(it.category) ?? { id: it.category, label: it.categoryLabel, count: 0 };
-      c.count++;
-      m.set(it.category, c);
-    }
-    return [...m.values()];
-  }, [all]);
-  const seriesList = useMemo(() => {
-    if (cat === "all") return [];
-    const m = new Map<string, Facet>();
-    for (const it of all.filter((x) => x.category === cat)) {
-      const s = m.get(it.series) ?? { id: it.series, label: it.seriesName, count: 0 };
-      s.count++;
-      m.set(it.series, s);
-    }
-    return [...m.values()];
-  }, [all, cat]);
+  // Categories and series that actually have parts, in catalogue order.
+  const cats = useMemo(() => categoryFacets(all), [all]);
+  const seriesList = useMemo(() => seriesFacets(all, cat), [all, cat]);
 
-  const items = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return all
-      .filter((v) => cat === "all" || v.category === cat)
-      .filter((v) => series === "all" || v.series === series)
-      .filter((v) => !pricedOnly || v.price !== null)
-      .filter((v) => !q || `${v.part} ${v.seriesName} ${v.specs.map((x) => x[1]).join(" ")}`.toLowerCase().includes(q))
-      .slice()
-      .sort(SORTS[sort].fn);
-  }, [all, cat, series, query, sort, pricedOnly]);
+  // The matching parts (rules in shopFilters.ts).
+  const items = useMemo(
+    () => filterItems(all, { cat, series, query, sort, pricedOnly }),
+    [all, cat, series, query, sort, pricedOnly],
+  );
   const visible = items.slice(0, shown);
   const pickCat = (c: string) => {
     setCat(c);

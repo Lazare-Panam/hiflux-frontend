@@ -73,7 +73,9 @@ export default function FeaturedProducts() {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => scroll(1), 4000);
     return () => clearInterval(id);
-  });
+    // Restart the timer only when pausing/resuming or once the products load.
+    // (scroll only reads rowRef, so it never goes stale.)
+  }, [paused, series.length]);
 
   return (
     <Box component="section" sx={{ ...sectionFont, bgcolor: "#fff", pt: { xs: 7, md: 10 } }}>
