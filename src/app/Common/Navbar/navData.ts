@@ -45,6 +45,7 @@ const APP = {
   wellhead: { label: "Wellhead & Pressure Control", href: "/applications#wellhead-pressure-control" },
   research: { label: "Research & Testing", href: "/applications#research-and-testing" },
   chemical: { label: "Chemical Processing", href: "/applications#chemical-processing" },
+  power: { label: "Power Generation", href: "/applications#power-generation" },
 };
 
 const CONE_THREAD_GUIDE = {
@@ -245,7 +246,9 @@ export const LEFT_NAV: NavItem[] = [
       {
         heading: "Pressure, Temperature & Flow",
         href: "/products/pressure-temp-flow",
-        applications: [APP.research, APP.chemical],
+        // The two application pages that list gauges and thermocouples, as on the category page.
+        applications: [APP.research, APP.power],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All Pressure, Temperature & Flow", href: "/products/pressure-temp-flow" }] },
           CATALOGUE,

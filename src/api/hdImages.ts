@@ -7,7 +7,6 @@ const HD_ROOT = `${BLOB}hiflux/updated%20images/`;
 
 const UPSCALED: Record<string, string> = Object.fromEntries(
   [
-    "Pressure-Temp-Flow-images/pressure-gauge.jpg",
     "Pressure-Temp-Flow-images/pump.jpg",
     "Pressure-Temp-Flow-images/thermocouple.jpg",
     "images/nb.jpeg",
@@ -27,6 +26,9 @@ const UPSCALED: Record<string, string> = Object.fromEntries(
   ].map((p) => [`${BLOB}hiflux/${p}`, HD_ROOT + p]),
 );
 UPSCALED[`${BLOB}valvenok-images/products/hiflux/needle-valve.png`] = `${HD_ROOT}images/needle%20valve.png`;
+// The pressure gauge series photo (original and upscaled) cuts off the top of
+// the gauge, so show the HIFLUX group photo of whole gauges instead.
+UPSCALED[`${BLOB}hiflux/Pressure-Temp-Flow-images/pressure-gauge.jpg`] = `${BLOB}hiflux/Products/01-hiflux-products/pressure-gauges-group-2.webp`;
 
 
 /** The upscaled copy of an image URL, or the URL unchanged if there isn't one. */

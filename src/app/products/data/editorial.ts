@@ -82,6 +82,12 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
     },
     bannerTitle: "Pressure, temperature and flow for high pressure systems",
     canonical: "https://www.hiflux.uk.com/products/pressure-temp-flow",
+    above: {
+      paragraphs: [
+        `Instruments to go with HIFLUX valves and fittings. Pressure gauges read line pressure on a stainless steel case and movement, with a dual kg/cm² and psi dial. Thermocouples measure fluid temperature directly in a 60,000 psi port, with no separate fitting. The small air diaphragm pump moves water, oil and chemicals using compressed air.`,
+      ],
+      ctas: [],
+    },
   },
 
   "high-pressure-regulators": {

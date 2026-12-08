@@ -89,4 +89,5 @@ export const SUBGROUPS: Record<string, Record<string, string>> = {
 // from other products (e.g. "5,500–150,000psi" on a 3,000 psi regulator), so
 // the band is left out until the backend text is corrected. The category
 // page has its own, correct "Where HIFLUX ... Are Used" section.
-export const HIDE_SERIES_APPLICATIONS = new Set(["high-pressure-regulators"]);
+// Pressure, temperature & flow: hidden at the user's request (8 Dec 2026).
+export const HIDE_SERIES_APPLICATIONS = new Set(["high-pressure-regulators", "pressure-temp-flow"]);

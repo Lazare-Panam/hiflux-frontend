@@ -162,6 +162,26 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
       ],
     },
   },
+  "pressure-temp-flow": {
+    noun: "Instrument",
+    question: "Gauge, Thermocouple Or Pump?",
+    industriesTitle: "Where HIFLUX Instruments Are Used",
+    typesLabel: "Product Types",
+    certs: ["iso-9001", "iso-14001", "iso-45001"],
+    taglines: {
+      "Pressure Gauge": "Stainless Steel Gauges, ±1.5% Accuracy, Glycerin Filling Available",
+      Thermocouple: "K-Type Sensor Rated To 60,000 Psi, Screws Straight Into A Fitting Port",
+      Pump: "Compact Air Diaphragm Pump, 6 L/Min, Self-Priming And Can Run Dry",
+    },
+    // Only the two application pages that list gauges and thermocouples (applications/data.ts).
+    industries: {
+      text: "HIFLUX pressure gauges and thermocouples read pressure and temperature on high pressure rigs and plant, with thermocouples rated to 60,000 psi.",
+      industries: [
+        { label: "Research & Testing", slug: "research-and-testing", text: "Rig instrumentation" },
+        { label: "Power Generation", slug: "power-generation", text: "Plant instrumentation" },
+      ],
+    },
+  },
 };
 
 export const copyFor = (id: string): CategoryCopy => CATEGORY_COPY[id] ?? { noun: "Product", typesLabel: "Product Types", certs: ["iso-9001"] };

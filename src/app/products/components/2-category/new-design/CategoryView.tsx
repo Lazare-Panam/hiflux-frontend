@@ -85,7 +85,11 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
 
       <Box component="section" sx={{ py: { xs: 6, md: 8 } }}>
         <Wide>
-          <SectionHeader eyebrow="Shop By Type" title={copy.question ?? `Which ${copy.noun} Do You Need?`} sub="Open a type to configure it, with prices for every model." />
+          <SectionHeader
+            eyebrow="Shop By Type"
+            title={copy.question ?? `Which ${copy.noun} Do You Need?`}
+            sub={pricedModels > 0 ? "Open a type to configure it, with prices for every model." : "Open a type to see its specifications and models, and ask us for a quote."}
+          />
           <TypeIndex items={typeItems} />
         </Wide>
       </Box>

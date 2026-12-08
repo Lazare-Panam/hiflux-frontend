@@ -105,6 +105,17 @@ export const DOWNLOADS: Record<string, CategoryDownloads> = {
       },
     ],
   },
+  "pressure-temp-flow": {
+    featured: FULL_CATALOGUE,
+    items: [
+      {
+        title: "Pressure Gauges & Thermocouples",
+        note: "Gauge Ranges, Sizes And Thermocouple Specifications",
+        href: `${NET}/gauge_en.pdf`,
+        size: "1.3 MB",
+      },
+    ],
+  },
 };
 
 export const downloadsFor = (category: string): CategoryDownloads | undefined => DOWNLOADS[category];

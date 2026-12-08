@@ -284,4 +284,50 @@ export const CATEGORY_FAQS: Record<string, { title: string; items: FaqItem[] }> 
       },
     ],
   },
+  "pressure-temp-flow": {
+    title: "Pressure, Temperature & Flow FAQ",
+    items: [
+      {
+        q: "Which pressure gauge type do I need?",
+        Icon: TuneOutlinedIcon,
+        a: "A type gauges have a direct bottom connection and screw straight into a port. J type gauges have a flush bottom connection with a front flange, for panel mounting. Both come in 60/62 mm and 100 mm dial sizes, with NPT 1/4\" or PF 3/8\" connections, and ranges from 0–20 to 0–1,000 kg/cm². C type gauges are for gas service.",
+      },
+      {
+        q: "Why choose a glycerin-filled gauge?",
+        Icon: VibrationOutlinedIcon,
+        a: "The liquid filling damps the pointer, so the gauge stays readable and lasts longer on pumps, presses and other lines with vibration or pulsation. Glycerin-filled gauges work from −5 to 55 °C; silicone oil filling covers −25 to 55 °C. Unfilled gauges take −40 to 200 °C.",
+      },
+      {
+        q: "How accurate are the gauges?",
+        Icon: StraightenOutlinedIcon,
+        a: "±1.5% of full scale. Case and movement are 304 stainless steel, and the dial reads in both kg/cm² and psi. As a rule of thumb, pick a range so your normal working pressure sits in the middle third of the dial.",
+      },
+      {
+        q: "How does the thermocouple fit into a high pressure line?",
+        Icon: ThermostatOutlinedIcon,
+        a: (
+          <>
+            It screws directly into a 60,000 psi cone and thread port, such as a <Link href="/products/high-pressure-fittings">HIFLUX fitting</Link>, with its own
+            sleeve and gland, so no separate parts are needed. The sensor sits in the fluid. It is a K type sensor, Ø1 or Ø1.6 mm, 150 mm long, measuring
+            −100 to 500 °C. Tighten to at least 700 kgf·cm.
+          </>
+        ),
+      },
+      {
+        q: "What can the air diaphragm pump move?",
+        Icon: AirOutlinedIcon,
+        a: "Water, oil and chemicals at up to 6 L/min, driven by clean, non-lubricated compressed air up to 7 bar. It is self-priming, can run dry, and works from 5 to 65 °C. The body is glass-filled polypropylene with a PTFE or NBR diaphragm, PT 1/4\" in and out.",
+      },
+      {
+        q: "Can I get certificates?",
+        Icon: DescriptionOutlinedIcon,
+        a: (
+          <>
+            Yes. Material certificates are available on request: tell us what you need when you <Link href="/contact">ask for a quote</Link>. The
+            manufacturer&apos;s ISO certificates are on the <Link href="/certifications">certifications</Link> page.
+          </>
+        ),
+      },
+    ],
+  },
 };
