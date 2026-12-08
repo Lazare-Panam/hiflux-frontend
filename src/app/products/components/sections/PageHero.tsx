@@ -1,6 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
-import { BLUE, CONTENT_MAX, StudioShowcase } from "@/app/Landing/ui";
+import { BLUE, CONTENT_MAX, StudioShowcase } from "@/app/Common/ui";
 
 export const EYEBROW = { letterSpacing: "0.18em", fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase !important" } as const;
 

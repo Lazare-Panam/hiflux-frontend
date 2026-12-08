@@ -3,7 +3,7 @@
 import { Box, Typography } from "@mui/material";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { CONTENT_MAX, SectionTitle, StudioGroup, sectionFont, toneAt3 } from "./ui";
+import { CONTENT_MAX, SectionTitle, StudioGroup, sectionFont, toneAt3 } from "../Common/ui";
 import { useApiSeries, type SeriesRef } from "./useApiSeries";
 
 // "Tubing, tools and accessories" (Schwer's "Pipe installation and

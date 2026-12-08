@@ -42,7 +42,7 @@ export const CERTIFICATIONS: Cert[] = [
       "KS B ISO 19880-3:2018 (Hydrogen gas-charging station, Part 3: Valves). Manual valve H70, 1/4\" to 3/4\": HRS-NV20VS04-S, HRS-NV20VS06-S, HRS-NV20VS09-S, HRS-NV20VS12-S",
     validity: "First certified 27 Oct 2023; periodic review due 26 Oct 2026",
     file: "KGS-23-0003.pdf",
-    image: "/certifications/KGS-23-0003.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/KGS-23-0003.webp",
   },
   {
     id: "iso-9001",
@@ -55,7 +55,7 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "KS Q ISO 9001:2015. Design, development, manufacture and servicing of valves, fittings, tube, nozzles, pumps, pressure regulators and gauges",
     validity: "Valid 4 Apr 2025 to 3 Apr 2028",
     file: "ISO9001.pdf",
-    image: "/certifications/ISO9001.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/ISO9001.webp",
   },
   {
     id: "iso-14001",
@@ -68,7 +68,7 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "KS I ISO 14001:2015. Same activities as the ISO 9001 certificate",
     validity: "Valid 4 Apr 2025 to 3 Apr 2028",
     file: "ISO14001.pdf",
-    image: "/certifications/ISO14001.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/ISO14001.webp",
   },
   {
     id: "iso-45001",
@@ -81,7 +81,7 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "ISO 45001:2018. Same activities as the ISO 9001 certificate",
     validity: "Valid 4 Apr 2025 to 3 Apr 2028",
     file: "ISO45001.pdf",
-    image: "/certifications/ISO45001.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/ISO45001.webp",
   },
   {
     id: "ped-needle-valve-dn32",
@@ -94,7 +94,7 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "Needle valve (DN 32) only",
     validity: "Signed Hamburg, 15 Feb 2018",
     file: "CE_needlevalveND32.pdf",
-    image: "/certifications/CE_needlevalveND32.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/CE_needlevalveND32.webp",
   },
   {
     id: "atex-relief-factory-set",
@@ -107,7 +107,7 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "RV60FSS09, RV45FSS09, RV30FSS09, RV21FSS09, RV11FSS09. Ex II 2D/2G IIC c TX. Acknowledges receipt of the technical file; not a type-examination certificate",
     validity: "Valid to 30 Aug 2031",
     file: "0425-ATEX-004598-FactorySet.pdf",
-    image: "/certifications/0425-ATEX-004598-FactorySet.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/0425-ATEX-004598-FactorySet.webp",
   },
   {
     id: "atex-relief-field-adjustable",
@@ -120,7 +120,7 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "RV10FAS04-1/-2, RV20FAS04-1/-2. Ex II 2D/2G IIC c TX. Acknowledges receipt of the technical file; not a type-examination certificate",
     validity: "Valid to 30 Aug 2031",
     file: "0425-ATEX-004599-fieldadj.pdf",
-    image: "/certifications/0425-ATEX-004599-fieldadj.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/0425-ATEX-004599-fieldadj.webp",
   },
   {
     id: "atex-relief-proportional",
@@ -133,6 +133,6 @@ export const CERTIFICATIONS: Cert[] = [
     scope: "RV20PPS09, RV15PPS08N. Ex II 2D/2G IIC c TX. Acknowledges receipt of the technical file; not a type-examination certificate",
     validity: "Valid to 30 Aug 2031",
     file: "0425-ATEX-004600-proportionaltype.pdf",
-    image: "/certifications/0425-ATEX-004600-proportionaltype.webp",
+    image: "https://pblol2.blob.core.windows.net/hiflux/certification/0425-ATEX-004600-proportionaltype.webp",
   },
 ];

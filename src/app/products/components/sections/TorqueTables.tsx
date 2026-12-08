@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { BLUE, LINE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, LINE, RADIUS } from "@/app/Common/ui";
 import { nm, type TorqueRow } from "../../data/technical";
 import SectionHeader from "./SectionHeader";
 import Wide from "./Wide";

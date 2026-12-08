@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { BLUE, LINE } from "@/app/Landing/ui";
+import { BLUE, LINE } from "@/app/Common/ui";
 import type { BendRow } from "../../data/technical";
 import SectionHeader from "./SectionHeader";
 import Wide from "./Wide";

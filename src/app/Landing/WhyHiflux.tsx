@@ -6,7 +6,7 @@ import Link from "next/link";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Image from "next/image";
-import { CONTENT_MAX, LINE, PANEL_BLUE, RADIUS, SectionTitle, sectionFont } from "./ui";
+import { CONTENT_MAX, LINE, PANEL_BLUE, RADIUS, SectionTitle, sectionFont } from "../Common/ui";
 
 // "Why Hiflux UK" (Schwer's "Why we're the right choice for you"): a carousel
 // of reason cards, four at a time on desktop, each a real photo over a

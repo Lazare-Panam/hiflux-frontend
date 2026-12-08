@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { BLUE, GREY_BG, LINE } from "@/app/Landing/ui";
+import { BLUE, GREY_BG, LINE } from "@/app/Common/ui";
 import type { PressureClass } from "../../data/technical";
 import SectionHeader from "./SectionHeader";
 import Wide from "./Wide";

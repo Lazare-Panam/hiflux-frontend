@@ -1,3 +1,8 @@
+// Hiflux brand blues. Defined once here; the MUI theme (primary.main /
+// primary.dark) and every file that needs the raw colour import these.
+export const BLUE = "#0072BC";
+export const BLUE_DARK = "#00539B";
+
 // Shared brand backgrounds. Every blue section on the site uses BLUE_BG so the
 // gradient and the decorative rings stay identical everywhere.
 

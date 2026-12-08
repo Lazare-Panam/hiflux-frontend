@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import CelebrationOutlinedIcon from "@mui/icons-material/CelebrationOutlined";
-import { BLUE, sectionFont } from "@/app/Landing/ui";
+import { BLUE, sectionFont } from "@/app/Common/ui";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import { AboutAndLinks, Benefits, HeaPostCard, OtherMembership, pillSx } from "../MembershipDetail";
 import { HEA_POST, bySlug } from "../data";

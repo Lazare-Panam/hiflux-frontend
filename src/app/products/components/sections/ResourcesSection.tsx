@@ -5,7 +5,7 @@ import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import ManageSearchOutlinedIcon from "@mui/icons-material/ManageSearchOutlined";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
-import { BLUE, CONTENT_MAX, LINE, PANEL_BLUE, RADIUS, SectionTitle } from "@/app/Landing/ui";
+import { BLUE, CONTENT_MAX, LINE, PANEL_BLUE, RADIUS, SectionTitle } from "@/app/Common/ui";
 
 const RESOURCES = [
   { title: "E-catalogue", text: "Specifications, pressure ratings and part numbers for the full HIFLUX range.", cta: "Download PDF", href: "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf", external: true, Icon: MenuBookOutlinedIcon, img: "https://pblol2.blob.core.windows.net/hiflux/hiflux-net/feature/product-display-wide.jpg", fit: "cover" },

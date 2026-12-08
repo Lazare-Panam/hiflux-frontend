@@ -1,5 +1,5 @@
 import { Box, type BoxProps } from "@mui/material";
-import { CONTENT_MAX } from "@/app/Landing/ui";
+import { CONTENT_MAX } from "@/app/Common/ui";
 
 /**
  * Section content width used on the homepage (CONTENT_MAX, 16/32px gutters).

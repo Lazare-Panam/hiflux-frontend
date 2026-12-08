@@ -7,7 +7,7 @@ import HubOutlinedIcon from "@mui/icons-material/HubOutlined";
 import LocalGasStationOutlinedIcon from "@mui/icons-material/LocalGasStationOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
-import { BLUE, LINE } from "@/app/Landing/ui";
+import { BLUE, LINE } from "@/app/Common/ui";
 import { HEA_POST, HEA_WELCOME_IMG, LOGOS, MEMBERSHIPS, type Membership } from "./data";
 
 // Shared building blocks for the two membership pages.

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
-import { BLUE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, RADIUS } from "@/app/Common/ui";
 
 // A YouTube video that shows only its thumbnail and a play button until the
 // visitor clicks; then the player loads from the privacy-enhanced

@@ -6,7 +6,7 @@ import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import ManageSearchOutlinedIcon from "@mui/icons-material/ManageSearchOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
-import { FaqSection, type FaqItem } from "@/app/Landing/HomeFaq";
+import { FaqSection, type FaqItem } from "@/app/Common/FaqSection";
 
 // Products page FAQ, in the same design as the homepage FAQ.
 const ITEMS: FaqItem[] = [

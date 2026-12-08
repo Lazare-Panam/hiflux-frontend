@@ -11,7 +11,7 @@ import LinkOutlinedIcon from "@mui/icons-material/LinkOutlined";
 import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
 import ContentCutOutlinedIcon from "@mui/icons-material/ContentCutOutlined";
 import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
-import { FaqSection, type FaqItem } from "@/app/Landing/HomeFaq";
+import { FaqSection, type FaqItem } from "@/app/Common/FaqSection";
 
 // FAQ per category. Answers follow the HIFLUX catalogue (hiflux.net/pdf) and
 // the certificates on /certifications. Kept in a client file because the

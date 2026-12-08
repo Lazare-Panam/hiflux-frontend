@@ -17,11 +17,10 @@ import StraightenIcon from "@mui/icons-material/Straighten";
 import SettingsIcon from "@mui/icons-material/Settings";
 import EditIcon from "@mui/icons-material/Edit";
 import GppGoodIcon from "@mui/icons-material/GppGood";
-import { CONTENT_MAX, LINE, sectionFont } from "./ui";
+import { BLUE, CONTENT_MAX, LINE, sectionFont } from "../Common/ui";
 
 // Schwer-style service strip: big filled two-tone illustrations (Hiflux blue
 // with light grey) built from layered icons, and left-ruled labels underneath.
-const BLUE = "#0072BC";
 const GREY = "#B9C1CA";
 const W = 150;
 const H = 130;

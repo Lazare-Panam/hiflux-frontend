@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { BLUE } from "@/app/Landing/ui";
+import { BLUE } from "@/app/Common/ui";
 import { EYEBROW } from "./PageHero";
 
 /**

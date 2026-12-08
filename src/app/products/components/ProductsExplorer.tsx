@@ -7,7 +7,7 @@ import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ManageSearchOutlinedIcon from "@mui/icons-material/ManageSearchOutlined";
-import { BLUE, BLUE_DARK, CONTENT_MAX, GREY_BG, LINE, RADIUS, StudioGroup, solidButtonSx, toneAt3, whiteButtonSx } from "@/app/Landing/ui";
+import { BLUE, BLUE_DARK, CONTENT_MAX, GREY_BG, LINE, RADIUS, StudioGroup, solidButtonSx, toneAt3, whiteButtonSx } from "@/app/Common/ui";
 
 export type ExplorerCategory = {
   id: string;

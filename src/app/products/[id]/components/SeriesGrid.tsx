@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import type { ProductItem } from "@/api/useProductCatalog";
 import type { SeriesSummary } from "./seriesSummary";
 import SeriesCard from "./SeriesCard";
-import { toneAt3 } from "@/app/Landing/ui";
+import { toneAt3 } from "@/app/Common/ui";
 import SwipeRail from "../../components/sections/SwipeRail";
 
 export type GridCard = {

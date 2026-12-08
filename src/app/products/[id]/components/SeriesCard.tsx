@@ -2,7 +2,7 @@ import { Box, Typography } from "@mui/material";
 import Link from "next/link";
 import type { ProductItem } from "@/api/useProductCatalog";
 import { PRODUCT_STAGE } from "@/theme/brand";
-import { StudioGroup, type StudioTone } from "@/app/Landing/ui";
+import { StudioGroup, type StudioTone } from "@/app/Common/ui";
 import type { SeriesSummary } from "./seriesSummary";
 
 // One series on a category page. No hooks, so it renders on the server

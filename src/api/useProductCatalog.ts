@@ -79,7 +79,7 @@ export interface ProductCatalog {
 }
 
 export const fetchCatalog = async (id: string): Promise<ProductCatalog> => {
-  const { data } = await axiosClient.get(`/api/product/${id}`);
+  const { data } = await axiosClient.get<ProductCatalog>(`/api/product/${id}`);
   return data;
 };
 

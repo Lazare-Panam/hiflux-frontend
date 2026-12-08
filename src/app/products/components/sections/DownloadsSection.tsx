@@ -4,7 +4,7 @@ import { Box, Typography } from "@mui/material";
 import Wide from "./Wide";
 import DownloadIcon from "@mui/icons-material/FileDownloadOutlined";
 import PdfIcon from "@mui/icons-material/PictureAsPdfOutlined";
-import { BLUE, LINE, PANEL_BLUE, RADIUS, solidButtonSx, outlineButtonSx } from "@/app/Landing/ui";
+import { BLUE, LINE, PANEL_BLUE, RADIUS, solidButtonSx, outlineButtonSx } from "@/app/Common/ui";
 import type { CategoryDownloads, Download } from "../../data/downloads";
 import SectionHeader from "./SectionHeader";
 

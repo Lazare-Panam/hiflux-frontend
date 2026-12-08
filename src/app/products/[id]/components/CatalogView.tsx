@@ -55,7 +55,7 @@ export default async function CatalogView({
           // HIFLUX valves-and-fittings rig (hiflux.net's product banner), sharp at
           // full width. The category bannerImage is a small product cut-out that
           // blurred when stretched across the hero.
-          background: `linear-gradient(rgba(0,58,110,0.72), rgba(0,45,84,0.86)), url("/products-hero.jpg") center / cover, ${BLUE_BG}`,
+          background: `linear-gradient(rgba(0,58,110,0.72), rgba(0,45,84,0.86)), url("https://pblol2.blob.core.windows.net/hiflux/Products/products-hero.jpg") center / cover, ${BLUE_BG}`,
         }}
       >
         <Container maxWidth="lg">

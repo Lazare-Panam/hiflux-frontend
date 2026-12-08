@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, PANEL_BLUE } from "@/app/Landing/ui";
+import { BLUE, PANEL_BLUE } from "@/app/Common/ui";
 import { APP_PHOTOS } from "@/app/applications/visuals";
 import type { Industry } from "../../data/valveGuide";
 import SectionHeader from "./SectionHeader";

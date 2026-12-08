@@ -1,4 +1,4 @@
-import type { BlogData } from "../../components/BlogPost";
+import type { BlogData } from "../../blogTypes";
 import { APPLICATIONS, type Application, type Block } from "@/app/applications/data";
 import { APP_PHOTOS } from "@/app/applications/visuals";
 

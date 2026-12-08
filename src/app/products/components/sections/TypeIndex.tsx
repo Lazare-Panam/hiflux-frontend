@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, LINE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, LINE, RADIUS } from "@/app/Common/ui";
 
 export type TypeIndexItem = {
   label: string;

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Box } from "@mui/material";
-import { sectionFont } from "@/app/Landing/ui";
+import { sectionFont } from "@/app/Common/ui";
 import { getCatalog } from "@/api/useProductCatalog";
 import { CATEGORIES } from "./data/categories";
 import { CATALOGUE_SHOTS } from "./data/catalogueShots";
 import ProductsExplorer, { type ExplorerCategory } from "./components/ProductsExplorer";
 import ProductsFaq from "./components/ProductsFaq";
-import InsideHiflux from "./components/InsideHiflux";
+import CutawayViewer from "./components/CutawayViewer";
 import ResourcesSection from "./components/sections/ResourcesSection";
 import { CUTAWAYS } from "./data/cutaways";
 import MadeByHiflux from "./components/MadeByHiflux";
@@ -84,7 +84,7 @@ export default async function ProductsPage() {
   return (
     <Box sx={{ ...sectionFont, bgcolor: "#fff", "& .MuiTypography-root": { textTransform: "none" } }}>
       <ProductsExplorer categories={explorer} />
-      <InsideHiflux items={CUTAWAYS} />
+      <CutawayViewer items={CUTAWAYS} />
 
       <MadeByHiflux />
 

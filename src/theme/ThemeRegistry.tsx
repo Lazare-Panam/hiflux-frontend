@@ -4,12 +4,13 @@ import * as React from 'react';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import { BLUE, BLUE_DARK } from './brand';
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#0072BC',
-      dark: '#00539B',
+      main: BLUE,
+      dark: BLUE_DARK,
       light: '#4A9FD8',
       contrastText: '#fff',
     },

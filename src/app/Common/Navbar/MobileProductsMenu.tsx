@@ -12,8 +12,8 @@ import StraightenOutlinedIcon from "@mui/icons-material/StraightenOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import { useQuery } from "@tanstack/react-query";
 import type { MegaMenuColumn, NavSubItem } from "./navData";
+import { BLUE } from "@/theme/brand";
 
-const BLUE = "#0072BC";
 const LINE = "rgba(0,0,0,0.08)";
 
 type MenuGroup = { name: string; href: string; summary: string; links: NavSubItem[] };
@@ -42,7 +42,7 @@ export default function MobileProductsMenu({
   const [openType, setOpenType] = useState<string | null>(null);
   const { data } = useQuery<Record<string, MenuEntry>>({
     queryKey: ["menu-shop-by"],
-    queryFn: () => fetch("/api/menu-pressures").then((r) => r.json()),
+    queryFn: () => fetch("/api/menu-pressures").then((r): Promise<Record<string, MenuEntry>> => r.json()),
     staleTime: 60 * 60 * 1000,
     enabled: open,
   });

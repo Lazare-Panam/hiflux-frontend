@@ -7,7 +7,7 @@ import Link from "next/link";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont, whiteButtonSx } from "./ui";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont, whiteButtonSx } from "../Common/ui";
 import { useApiSeries, type SeriesRef } from "./useApiSeries";
 
 // "More from the range" (Schwer's "New products in the online shop" strip):

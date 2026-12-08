@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { BLUE, CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont } from "./ui";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont } from "../Common/ui";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 // Outlined white button for use on the blue panel.

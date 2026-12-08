@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import Wide from "./Wide";
-import { BLUE, LINE, PANEL_BLUE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, LINE, PANEL_BLUE, RADIUS } from "@/app/Common/ui";
 import type { PartNumberGuide as Guide } from "../../data/partNumbers";
 import SectionHeader from "./SectionHeader";
 

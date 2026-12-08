@@ -1,7 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import Wide from "../../components/sections/Wide";
 import type { ProductCatalog } from "@/api/useProductCatalog";
-import { GREY_BG, sectionFont } from "@/app/Landing/ui";
+import { GREY_BG, sectionFont } from "@/app/Common/ui";
 import { getCategoryEditorial } from "../../data/editorial";
 import { EditorialBlocks } from "../../components/ProductEditorial";
 import { BANNER_SHOTS, CATALOGUE_SHOTS } from "../../data/catalogueShots";

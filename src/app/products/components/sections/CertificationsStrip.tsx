@@ -6,7 +6,7 @@ import { Box, Typography } from "@mui/material";
 import Wide from "./Wide";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
-import { BLUE, LINE, outlineButtonSx } from "@/app/Landing/ui";
+import { BLUE, LINE, outlineButtonSx } from "@/app/Common/ui";
 import { CERT_BASE, CERTIFICATIONS } from "@/app/certifications/data";
 import SectionHeader from "./SectionHeader";
 import SwipeRail from "./SwipeRail";

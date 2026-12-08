@@ -2,7 +2,7 @@
 
 import { Children, useRef, useState } from "react";
 import { Box, type SxProps, type Theme } from "@mui/material";
-import { BLUE } from "@/app/Landing/ui";
+import { BLUE } from "@/app/Common/ui";
 
 /**
  * A card grid that on phones becomes one swipeable row: each card takes most

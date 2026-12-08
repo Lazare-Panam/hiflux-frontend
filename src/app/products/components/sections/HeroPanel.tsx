@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { BLUE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, RADIUS } from "@/app/Common/ui";
 
 /**
  * White panel that overlaps the bottom of a PageHero (e.g. "Find by pressure"

@@ -16,7 +16,7 @@ export interface ProductDetail {
 }
 
 const fetchProductDetail = async (id: string): Promise<ProductDetail> => {
-  const { data } = await axiosClient.get(`/api/product/${id}/detail`);
+  const { data } = await axiosClient.get<ProductDetail>(`/api/product/${id}/detail`);
   return data;
 };
 

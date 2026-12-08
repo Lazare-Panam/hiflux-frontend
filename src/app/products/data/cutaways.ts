@@ -1,4 +1,4 @@
-import type { Cutaway } from "../components/InsideHiflux";
+import type { Cutaway } from "../components/CutawayViewer";
 
 // "Inside HIFLUX valves": cutaway drawings from the HIFLUX e-catalogue.
 const CUT = "https://pblol2.blob.core.windows.net/hiflux/Products/02-cutaways-and-diagrams";

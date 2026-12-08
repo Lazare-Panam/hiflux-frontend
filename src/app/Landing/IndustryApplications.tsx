@@ -7,7 +7,7 @@ import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { APP_PHOTOS, APP_VISUALS } from "@/app/applications/visuals";
 import { APPLICATIONS as APP_DATA } from "@/app/applications/data";
-import { BLUE, CONTENT_MAX, GREY_BG, LINE, PANEL_BLUE, RADIUS, TitleBand, sectionFont, solidButtonSx } from "./ui";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, PANEL_BLUE, RADIUS, TitleBand, sectionFont, solidButtonSx } from "../Common/ui";
 
 // "Where our components are used": a framed feature panel. The selected
 // application's photo shows large (sized so the 1,800 px source photos stay

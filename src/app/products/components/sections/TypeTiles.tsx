@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, LINE, RADIUS, StudioGroup, toneAt3 } from "@/app/Landing/ui";
+import { BLUE, LINE, RADIUS, StudioGroup, toneAt3 } from "@/app/Common/ui";
 
 export type TypeTile = {
   label: string;

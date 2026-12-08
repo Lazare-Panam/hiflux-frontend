@@ -5,7 +5,7 @@ import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
-import { BLUE, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, sectionFont, whiteButtonSx } from "./ui";
+import { BLUE, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, sectionFont, whiteButtonSx } from "../Common/ui";
 
 // "Technical service at Hiflux UK" (Schwer's three-panel technical service
 // row): product film | blue specialists panel | two grey link panels.

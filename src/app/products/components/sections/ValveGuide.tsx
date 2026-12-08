@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, LINE, PANEL_BLUE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, LINE, PANEL_BLUE, RADIUS } from "@/app/Common/ui";
 import type { ValveGuideEntry } from "../../data/valveGuide";
 import SectionHeader from "./SectionHeader";
 import Wide from "./Wide";

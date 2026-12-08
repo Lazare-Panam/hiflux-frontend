@@ -8,7 +8,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import DescriptionIcon from "@mui/icons-material/Description";
 import VerifiedIcon from "@mui/icons-material/Verified";
-import { BLUE, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, sectionFont, whiteButtonSx } from "./ui";
+import { BLUE, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, sectionFont, whiteButtonSx } from "../Common/ui";
 
 // "Certified, documented, traceable": blue certification panel | two light
 // panels for the HEA membership and the catalogue. (The HEA certificate image

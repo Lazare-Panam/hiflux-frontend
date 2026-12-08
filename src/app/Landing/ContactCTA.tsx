@@ -8,7 +8,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
-import { BLUE, CONTENT_MAX, GREY_BG, LINE, PANEL_BLUE, RADIUS, TitleBand, sectionFont, solidButtonSx, whiteButtonSx } from "./ui";
+import { BLUE, CONTENT_MAX, GREY_BG, LINE, PANEL_BLUE, RADIUS, TitleBand, sectionFont, solidButtonSx, whiteButtonSx } from "../Common/ui";
 import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import ForumIcon from "@mui/icons-material/Forum";
 

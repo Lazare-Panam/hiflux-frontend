@@ -4,7 +4,7 @@ import ThemeRegistry from "@/theme/ThemeRegistry";
 import QueryProvider from "@/theme/QueryProvider";
 import Navbar from "./Common/Navbar/Navbar";
 import Script from "next/script";
-import Footer from "./Common/Footer";
+import Footer from "./Common/Footer/Footer";
 import RevealOnScroll from "./Common/RevealOnScroll";
 import WhatsAppButton from "./Common/WhatsAppButton";
 import JsonLd from "./seo/JsonLd";

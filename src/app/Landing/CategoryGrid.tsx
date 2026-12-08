@@ -8,7 +8,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { CATEGORIES } from "../products/data/categories";
 import { CATALOGUE_SHOTS } from "../products/data/catalogueShots";
-import { BLUE, BLUE_DARK, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, StudioGroup, sectionFont, toneAt3, whiteButtonSx } from "./ui";
+import { BLUE, BLUE_DARK, CONTENT_MAX, GREY_BG, RADIUS, SectionTitle, StudioGroup, sectionFont, toneAt3, whiteButtonSx } from "../Common/ui";
 
 // "Our high-pressure products" as a pressure rail: tall cards in a sideways
 // scroll, each led by the category's maximum pressure in big figures (what

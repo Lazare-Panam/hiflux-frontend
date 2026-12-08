@@ -1,4 +1,4 @@
-import { BlogData } from "../components/BlogPost";
+import { BlogData } from "../blogTypes";
 import { post as coneThread } from "./posts/high-pressure-cone-and-thread-fittings-guide";
 import { post as regulators } from "./posts/high-pressure-regulators-gpr-hpr-bpr-selection-guide";
 import { post as highViscosityFiltration } from "./posts/industrial-filtration-high-viscosity-fluids";

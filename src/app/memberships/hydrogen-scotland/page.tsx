@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Box, Typography } from "@mui/material";
-import { sectionFont } from "@/app/Landing/ui";
+import { sectionFont } from "@/app/Common/ui";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import HydrogenNetwork from "../HydrogenNetwork";
 import { AboutAndLinks, Benefits, OtherMembership, pillSx } from "../MembershipDetail";

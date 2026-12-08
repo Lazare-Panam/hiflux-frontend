@@ -1,4 +1,4 @@
-import type { BlogData } from "../../components/BlogPost";
+import type { BlogData } from "../../blogTypes";
 
 export const post: BlogData = {
   slug: "high-pressure-cone-and-thread-fittings-guide",

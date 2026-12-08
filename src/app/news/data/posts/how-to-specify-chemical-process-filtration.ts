@@ -1,4 +1,4 @@
-import type { BlogData } from "../../components/BlogPost";
+import type { BlogData } from "../../blogTypes";
 
 // Rewritten 30 Nov 2026 from "HiFlux_Chemical_Process_Filter_Specification_Guide.docx"
 // (problem-led version). Same URL as the 3 Nov original. The doc's product examples

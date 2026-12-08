@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
-import { BLUE, CONTENT_MAX, LINE, RADIUS } from "@/app/Landing/ui";
+import { BLUE, CONTENT_MAX, LINE, RADIUS } from "@/app/Common/ui";
 import SectionHeader from "@/app/products/components/sections/SectionHeader";
 import Wide from "@/app/products/components/sections/Wide";
 

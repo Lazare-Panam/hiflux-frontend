@@ -1,11 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { Box, Typography } from "@mui/material";
 import Link from "next/link";
-import AddIcon from "@mui/icons-material/Add";
-import RemoveIcon from "@mui/icons-material/Remove";
-import type { SvgIconComponent } from "@mui/icons-material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
@@ -16,7 +11,7 @@ import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import AssignmentReturnOutlinedIcon from "@mui/icons-material/AssignmentReturnOutlined";
 import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
-import { CONTENT_MAX, GREY_BG, LINE, SectionTitle, sectionFont } from "./ui";
+import { FaqSection, type FaqItem } from "../Common/FaqSection";
 
 // "Hiflux UK FAQ" (Schwer's online store FAQ): plain accordion on a grey band.
 // Every answer restates information already published elsewhere on the site;
@@ -101,72 +96,6 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-export type FaqItem = { q: string; Icon: SvgIconComponent; a: React.ReactNode };
-
 export default function HomeFaq() {
   return <FaqSection title="Hiflux UK FAQ" items={FAQS} />;
-}
-
-/** The one FAQ design used site-wide: icon per question, one answer open at a time. */
-export function FaqSection({ title, items, bg = GREY_BG }: { title: React.ReactNode; items: FaqItem[]; bg?: string }) {
-  const [open, setOpen] = useState<number | null>(0);
-  const FAQS = items;
-
-  return (
-    <Box component="section" sx={{ ...sectionFont, bgcolor: bg, py: { xs: 7, md: 10 } }}>
-      <SectionTitle>{title}</SectionTitle>
-
-      <Box sx={{ maxWidth: CONTENT_MAX, mx: "auto", px: { xs: 2, md: 4 } }}>
-        <Box sx={{ bgcolor: "#fff", border: `1px solid ${LINE}` }}>
-          {FAQS.map((f, i) => {
-            const isOpen = open === i;
-            const id = `faq-${i}`;
-            return (
-              <Box key={f.q} sx={{ borderTop: i === 0 ? "none" : `1px solid ${LINE}` }}>
-                <Box
-                  component="button"
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={id}
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  sx={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 2,
-                    px: { xs: 2, md: 3 },
-                    py: 1.75,
-                    border: 0,
-                    bgcolor: "transparent",
-                    cursor: "pointer",
-                    textAlign: "left",
-                    fontFamily: "inherit",
-                    fontWeight: 600,
-                    fontSize: { xs: "1rem", md: "1.08rem" },
-                    color: isOpen ? "primary.main" : "text.primary",
-                    "&:hover": { color: "primary.main" },
-                  }}
-                >
-                  <Box aria-hidden sx={{ width: 40, height: 40, flexShrink: 0, borderRadius: "3px", bgcolor: isOpen ? "primary.main" : "#EAF3FB", color: isOpen ? "#fff" : "primary.main", display: "flex", alignItems: "center", justifyContent: "center", transition: "background-color 0.2s ease, color 0.2s ease" }}>
-                    <f.Icon sx={{ fontSize: 22 }} />
-                  </Box>
-                  <Box component="span" sx={{ flex: 1 }}>{f.q}</Box>
-                  {isOpen ? <RemoveIcon sx={{ fontSize: 22 }} /> : <AddIcon sx={{ fontSize: 22 }} />}
-                </Box>
-                {isOpen && (
-                  <Typography
-                    id={id}
-                    component="div"
-                    sx={{ px: { xs: 2, md: 3 }, pl: { xs: 9, md: 10 }, pb: 2.25, color: "text.secondary", fontSize: "1rem", lineHeight: 1.6, "& a": { color: "primary.main", fontWeight: 600 } }}
-                  >
-                    {f.a}
-                  </Typography>
-                )}
-              </Box>
-            );
-          })}
-        </Box>
-      </Box>
-    </Box>
-  );
 }

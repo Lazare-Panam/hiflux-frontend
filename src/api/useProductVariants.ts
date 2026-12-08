@@ -15,7 +15,7 @@ export interface ProductVariant {
 }
 
 const fetchVariants = async (id: string): Promise<ProductSeriesVariants> => {
-  const { data } = await axiosClient.get(`/api/product/${id}/variants`);
+  const { data } = await axiosClient.get<ProductSeriesVariants>(`/api/product/${id}/variants`);
   return data;
 };
 

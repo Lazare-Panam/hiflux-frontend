@@ -5,7 +5,7 @@ import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, CONTENT_MAX, RADIUS, SectionTitle, whiteButtonSx } from "@/app/Landing/ui";
+import { BLUE, CONTENT_MAX, RADIUS, SectionTitle, whiteButtonSx } from "@/app/Common/ui";
 
 // "Made by HIFLUX in Korea": factory film (cut from HIFLUX's own English
 // introduction video, subtitles cropped off) beside two HIFLUX photos of the

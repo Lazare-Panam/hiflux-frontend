@@ -4,7 +4,7 @@ import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { BLUE, GREY_BG, RADIUS, TitleBand, sectionFont, solidButtonSx, whiteButtonSx } from "./ui";
+import { BLUE, GREY_BG, RADIUS, TitleBand, sectionFont, solidButtonSx, whiteButtonSx } from "../Common/ui";
 
 // Hydrogen band (Schwer's "Optimal solutions for many industries" hydrogen
 // block): title band, full-width photo with a translucent blue box, button on

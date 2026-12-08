@@ -6,7 +6,7 @@ import Wide from "./Wide";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
-import { BLUE, CONTENT_MAX, LINE, StudioBackdrop, StudioGroup, outlineButtonSx, solidButtonSx } from "@/app/Landing/ui";
+import { BLUE, CONTENT_MAX, LINE, StudioBackdrop, StudioGroup, outlineButtonSx, solidButtonSx } from "@/app/Common/ui";
 import { EYEBROW } from "./PageHero";
 
 /** Share of the content width (after the gap) taken by the text column: 1 / (1 + 1.3); the photo gets more. */

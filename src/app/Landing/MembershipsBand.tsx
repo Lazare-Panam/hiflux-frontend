@@ -4,7 +4,7 @@ import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CelebrationOutlinedIcon from "@mui/icons-material/CelebrationOutlined";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import { BLUE, BLUE_DARK, CONTENT_MAX, LINE, SectionTitle, sectionFont } from "./ui";
+import { BLUE, BLUE_DARK, CONTENT_MAX, LINE, SectionTitle, sectionFont } from "../Common/ui";
 import { HeaPostCard } from "@/app/memberships/MembershipDetail";
 import { HEA_POST, MEMBERSHIPS } from "@/app/memberships/data";
 
