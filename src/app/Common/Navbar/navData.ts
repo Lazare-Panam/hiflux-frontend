@@ -169,29 +169,31 @@ export const LEFT_NAV: NavItem[] = [
       {
         heading: "Union & Adapters",
         href: "/products/union-adapters",
+        applications: [APP.hydrogen, APP.wellhead, APP.research],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All Unions & Adapters", href: "/products/union-adapters" }] },
           CATALOGUE,
         ],
         items: [
           {
-            label: "Union",
-            href: "/products/union-adapters/unn-ff-60k",
-          },
-          {
-            label: "Adapter - Male to Male",
+            label: "Adapter (Male → Male)",
             href: "/products/union-adapters/adp-mm-60k",
           },
           {
-            label: "Adapter - Male to Female",
+            label: "Adapter (Male → Female)",
             href: "/products/union-adapters/adp-mf-60k",
           },
           {
-            label: "Adapter - Bulkhead Union",
+            label: "Union (Female → Female)",
+            href: "/products/union-adapters/unn-ff-60k",
+          },
+          {
+            label: "Bulkhead Union",
             href: "/products/union-adapters/adp-bulkhead-60k",
           },
           {
-            label: "Adapter - LOK to Female",
+            label: "Adapter (LOK → Female)",
             href: "/products/union-adapters/adp-lokf-f-20k",
           },
         ],

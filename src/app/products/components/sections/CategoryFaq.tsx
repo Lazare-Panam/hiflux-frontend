@@ -101,6 +101,48 @@ const FAQS: Record<string, { title: string; items: FaqItem[] }> = {
       },
     ],
   },
+  "union-adapters": {
+    title: "Unions & Adapters FAQ",
+    items: [
+      {
+        q: "Do I need a union or an adapter?",
+        Icon: CallSplitOutlinedIcon,
+        a: "A union has a female port at each end and joins two tubes. An adapter changes the connection at a port: male to male, male to female, or LOK tube fitting to cone and thread. A bulkhead union takes a tube line through a panel or wall.",
+      },
+      {
+        q: "How do I choose each side?",
+        Icon: LinkOutlinedIcon,
+        a: "Pick each side to match what it connects to. Cone and thread sides are listed by pressure class and tube size with a port code: H2004 is 20,000 psi, 1/4\" tube. Sides can also be NPT pipe thread from 1/8\" to 1\". Both sides can be the same size and class, or different.",
+      },
+      {
+        q: "What pressure does an adapter between two classes take?",
+        Icon: AltRouteOutlinedIcon,
+        a: "Rate the joint by its lower side. A 60,000 psi to 20,000 psi adapter is a 20,000 psi joint, and an NPT side limits it to the NPT rating. Use the higher class only on the side that needs it.",
+      },
+      {
+        q: "Which sizes do the bulkhead and LOK adapters come in?",
+        Icon: ViewInArOutlinedIcon,
+        a: (
+          <>
+            Bulkhead unions come in 1/8&quot; to 1&quot; tube at 10,000 to 60,000 psi, including NPT versions. The{" "}
+            <Link href="/products/union-adapters/adp-lokf-f-20k">LOK to female adapter</Link> joins 1/8&quot; to 1&quot; LOK tube fittings to a
+            20,000 psi cone and thread port from 1/4&quot; to 1&quot;.
+          </>
+        ),
+      },
+      {
+        q: "Can I get certificates?",
+        Icon: DescriptionOutlinedIcon,
+        a: (
+          <>
+            Yes. Material certificates are available on request: tell us what you need when you{" "}
+            <Link href="/contact">ask for a quote</Link>. The manufacturer&apos;s ISO certificates are on the{" "}
+            <Link href="/certifications">certifications</Link> page.
+          </>
+        ),
+      },
+    ],
+  },
   "high-pressure-tubing": {
     title: "High Pressure Tubing FAQ",
     items: [

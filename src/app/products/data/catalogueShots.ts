@@ -18,4 +18,5 @@ export const CATALOGUE_SHOTS: Record<string, string[]> = {
 // banner shows other HIFLUX cut-outs and nothing appears twice on the page.
 export const BANNER_SHOTS: Record<string, string[]> = {
   "high-pressure-tubing": [`${HP}/coning-tool-spare-collet.webp`, `${HP}/coning-tool-cutter.webp`, `${HP}/tube-support-2-line.webp`],
+  "union-adapters": [`${HP}/adapter-male-to-lok-female.webp`, `${HP}/adapters-group.webp`],
 };

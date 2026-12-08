@@ -11,7 +11,7 @@ export const HERO_FACTS = [
   { value: "2010", label: "HIFLUX Founded In Daejeon" },
   { value: "150,000", label: "Psi Top Working Pressure" },
   { value: "13", label: "Patents Registered Since 2012" },
-  { value: "12", label: "Countries With HIFLUX Partners" },
+  { value: "UK & EU", label: "Supplied By Hiflux UK, Bicester" },
 ];
 
 /** Overview table on hiflux.net. */
@@ -48,6 +48,7 @@ export const TIMELINE: { year: string; title: string; items: string[] }[] = [
   { year: "2023", title: "KS Certified For Hydrogen", items: ["KS certification for hydrogen station needle valves (KGS-23-0003)", "ISO 45001 certification", "Selected as a Small Hidden Champion"] },
   { year: "2024", title: "Hydrogen Company", items: ["Selected as a hydrogen company by the Ministry of Trade, Industry and Energy", "Pneumatic actuator ball valve developed"] },
   { year: "2025", title: "Global Leading Company", items: ["Global Leading Company 1000+ certificate", "KC certification for high pressure gas relief valves", "Small air diaphragm pump developed"] },
+  { year: "2026", title: "HIFLUX UK Joins Hydrogen Bodies", items: ["HIFLUX UK becomes a member of the UK Hydrogen Energy Association (HEA)", "HIFLUX UK joins Hydrogen Scotland, the membership body for Scotland's hydrogen sector"] },
 ];
 
 /** HIFLUX's five departments (Overview > Organization), shown as the path an order takes. */
@@ -91,22 +92,6 @@ export const CLIENTS = [
   { group: "Industry", names: ["Samsung Electro-Mechanics", "Samsung Heavy Industries", "LG Chem", "Hanwha Chemical", "Doosan Heavy Industries", "Hyundai Heavy Industries", "IMI plc", "DS Waterjet"] },
   { group: "Research Institutes", names: ["KAIST", "KIST", "KAERI", "KIER", "KIMM", "KRICT", "ETRI", "KEPRI"] },
   { group: "Universities", names: ["Seoul National University", "Korea University", "Pusan National University", "Sungkyunkwan University", "Kyung Hee University", "Chungnam National University"] },
-];
-
-/** Global Network page, plus Hiflux UK. */
-export const NETWORK = [
-  { country: "United Kingdom", flag: "🇬🇧", us: true },
-  { country: "Germany", flag: "🇩🇪" },
-  { country: "France", flag: "🇫🇷" },
-  { country: "Spain", flag: "🇪🇸" },
-  { country: "Belgium", flag: "🇧🇪" },
-  { country: "Luxembourg", flag: "🇱🇺" },
-  { country: "Switzerland", flag: "🇨🇭" },
-  { country: "Russia", flag: "🇷🇺" },
-  { country: "India", flag: "🇮🇳" },
-  { country: "China", flag: "🇨🇳" },
-  { country: "Singapore", flag: "🇸🇬" },
-  { country: "Brazil", flag: "🇧🇷" },
 ];
 
 export const EXPO_PHOTOS = [

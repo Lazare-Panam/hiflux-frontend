@@ -24,13 +24,19 @@ import FormatQuoteRoundedIcon from "@mui/icons-material/FormatQuoteRounded";
 import FactoryOutlinedIcon from "@mui/icons-material/FactoryOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
+import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
+import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
+import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
+import PhoneInTalkOutlinedIcon from "@mui/icons-material/PhoneInTalkOutlined";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { COMPANY } from "@/app/Common/company";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import { BLUE, BLUE_DARK, GREY_BG, LINE, PANEL_BLUE } from "@/app/Landing/ui";
 import SectionHeader from "@/app/products/components/sections/SectionHeader";
 import Wide from "@/app/products/components/sections/Wide";
 import SwipeRail from "@/app/products/components/sections/SwipeRail";
 import { EYEBROW } from "@/app/products/components/sections/PageHero";
-import { B, CEO_QUOTE, CLIENTS, CORE_VALUES, EQUIPMENT, EXPOS, EXPO_PHOTOS, FACTORY_PHOTOS, HERO_FACTS, LAB_PHOTOS, NETWORK, PATENTS, PROCESS, PROFILE, SOURCE, TIMELINE } from "./data";
+import { B, CEO_QUOTE, CLIENTS, CORE_VALUES, EQUIPMENT, EXPOS, EXPO_PHOTOS, FACTORY_PHOTOS, HERO_FACTS, LAB_PHOTOS, PATENTS, PROCESS, PROFILE, SOURCE, TIMELINE } from "./data";
 
 const CARD = {
   bgcolor: "#fff",
@@ -178,7 +184,7 @@ export function TwoCompanies() {
     {
       tag: "The UK Distributor",
       name: "Hiflux UK",
-      place: "United Kingdom",
+      place: "Bicester, Oxfordshire, UK",
       points: ["Technical answers in UK hours, from enquiry to delivery", "Part numbers, prices and quotes against your specification", "Catalogues and certificates when you need them"],
       photo: {
         src: "https://pblol2.blob.core.windows.net/hiflux/Homepage/consulting-headset.jpg",
@@ -594,8 +600,8 @@ export function Timeline() {
       <Wide>
         <SectionHeader
           eyebrow="Our History"
-          title="15 Years Of High Pressure"
-          sub="From a Daejeon start-up to a certified hydrogen company: milestones from HIFLUX's own history."
+          title="16 Years Of High Pressure"
+          sub="From a Daejeon start-up to a certified hydrogen company with a UK arm: milestones from HIFLUX's history."
           aside={
             <Box sx={{ display: "flex", gap: 1 }}>
               <Box component="button" type="button" aria-label="Earlier" disabled={active === 0} onClick={() => goTo(active - 1)} sx={arrowSx}>
@@ -1144,402 +1150,193 @@ export function Research() {
 /* --------------------------------------------------- Clients & network */
 
 const CLIENT_ICONS = [FactoryOutlinedIcon, ScienceOutlinedIcon, SchoolOutlinedIcon];
-const PANEL = {
-  bgcolor: "#fff",
-  borderRadius: "10px",
-  border: `1px solid ${LINE}`,
-  boxShadow: "0 16px 40px rgba(0,40,90,0.07)",
-  p: { xs: 2.5, md: 4 },
-} as const;
 
-/** HIFLUX in Daejeon at the centre, its partner countries on a ring; the UK on top. */
-function NetworkMap() {
-  const ring = [...NETWORK.filter((n) => n.us), ...NETWORK.filter((n) => !n.us)];
-  const R = 39; // ring radius, % of the box
-  const at = (i: number) => {
-    const a = (-90 + (360 / ring.length) * i) * (Math.PI / 180);
-    // Rounded so the server and browser render identical coordinates.
-    const r = (v: number) => Math.round(v * 1000) / 1000;
-    return { x: r(50 + R * Math.cos(a)), y: r(50 + R * Math.sin(a)) };
-  };
+/** One group of HIFLUX customers as a slow, endless row of names (paused on
+ *  hover; a plain wrapped list for people who turn motion off). */
+function ClientRow({ names, reverse, seconds }: { names: string[]; reverse?: boolean; seconds: number }) {
+  // One "half" is the list repeated until it is wider than a wide screen; the
+  // row is two halves and slides by one half, so the loop has no seam.
+  const times = Math.max(1, Math.ceil(14 / names.length));
+  const half = Array.from({ length: times }, () => names).flat();
+  const loop = [...half, ...half];
+  const chip = (n: string, k: string) => (
+    <Box
+      key={k}
+      component="li"
+      sx={{
+        flexShrink: 0,
+        px: { xs: 2, md: 2.5 },
+        py: { xs: 1, md: 1.25 },
+        borderRadius: "999px",
+        bgcolor: "#fff",
+        border: `1px solid ${LINE}`,
+        boxShadow: "0 4px 12px rgba(0,40,90,0.05)",
+        fontWeight: 600,
+        fontSize: { xs: "0.9rem", md: "1rem" },
+        whiteSpace: "nowrap",
+      }}
+    >
+      {n}
+    </Box>
+  );
   return (
     <Box
-      role="img"
-      aria-label={`HIFLUX partners in ${ring.map((n) => n.country).join(", ")}; Hiflux UK is the authorised UK distributor`}
       sx={{
-        position: "relative",
-        width: "100%",
-        maxWidth: 520,
-        mx: "auto",
-        mt: { xs: 5, sm: 6 },
-        aspectRatio: "1 / 1",
-        "@keyframes ukPulse": {
-          "0%": { transform: "scale(1)", opacity: 0.55 },
-          "100%": { transform: "scale(1.9)", opacity: 0 },
-        },
-        "@keyframes ukFlow": { to: { strokeDashoffset: -6 } },
-        "@media (prefers-reduced-motion: reduce)": {
-          "& .uk-anim": { animation: "none !important" },
-        },
+        overflow: "hidden",
+        maskImage: "linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%)",
+        "&:hover ul": { animationPlayState: "paused" },
       }}
     >
       <Box
-        component="svg"
-        viewBox="0 0 100 100"
+        component="ul"
+        sx={{
+          listStyle: "none",
+          m: 0,
+          p: 0,
+          py: 0.75,
+          display: "flex",
+          gap: 1.5,
+          width: "max-content",
+          "@keyframes aboutMarquee": { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
+          animation: `aboutMarquee ${seconds}s linear infinite ${reverse ? "reverse" : "normal"}`,
+          "@media (prefers-reduced-motion: reduce)": { animation: "none", width: "auto", flexWrap: "wrap" },
+        }}
+      >
+        {names.map((n) => chip(n, n))}
+        {/* Repeats for the loop (short lists repeated so the row stays full); hidden from screen readers. */}
+        {Array.from({ length: loop.length - names.length }, (_, i) => (
+          <Box key={`dup-${i}`} aria-hidden component="span" sx={{ display: "contents", "@media (prefers-reduced-motion: reduce)": { display: "none" } }}>
+            {chip(loop[names.length + i], `d-${i}`)}
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
+/** A flag in a ring with a name under it: one end of the Korea to UK band. */
+function FlagEnd({ flag, name, place, big }: { flag: string; name: string; place: string; big?: boolean }) {
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", minWidth: 0 }}>
+      <Box
         aria-hidden
         sx={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          overflow: "visible",
-        }}
-      >
-        <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(0,114,188,0.14)" strokeWidth="0.3" />
-        <circle cx="50" cy="50" r={R * 0.55} fill="rgba(0,114,188,0.04)" stroke="rgba(0,114,188,0.1)" strokeWidth="0.3" />
-        {ring.map((n, i) => {
-          const p = at(i);
-          if (n.us) return null;
-          return <line key={n.country} x1="50" y1="50" x2={p.x} y2={p.y} stroke="rgba(0,114,188,0.28)" strokeWidth={0.3} strokeDasharray="1 1" />;
-        })}
-        {/* UK link: soft wide band plus a blue line that flows towards the UK. */}
-        <line x1="50" y1="50" x2={at(0).x} y2={at(0).y} stroke="rgba(0,114,188,0.12)" strokeWidth={3} strokeLinecap="round" />
-        <Box component="line" className="uk-anim" x1="50" y1="50" x2={at(0).x} y2={at(0).y} stroke={BLUE} strokeWidth={0.9} strokeLinecap="round" strokeDasharray="3 3" sx={{ animation: "ukFlow 1.2s linear infinite" }} />
-      </Box>
-
-      {/* Centre: HIFLUX HQ */}
-      <Box
-        sx={{
-          position: "absolute",
-          left: "50%",
-          top: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "26%",
-          aspectRatio: "1 / 1",
+          width: big ? { xs: 72, md: 96 } : { xs: 56, md: 72 },
+          height: big ? { xs: 72, md: 96 } : { xs: 56, md: 72 },
           borderRadius: "50%",
-          bgcolor: "#fff",
-          border: `3px solid ${BLUE}`,
-          boxShadow: "0 12px 30px rgba(0,60,120,0.18)",
           display: "grid",
           placeItems: "center",
-          textAlign: "center",
+          fontSize: big ? { xs: "2.2rem", md: "3rem" } : { xs: "1.7rem", md: "2.2rem" },
+          bgcolor: "#fff",
+          border: `${big ? 3 : 2}px solid ${big ? BLUE : LINE}`,
+          boxShadow: big ? "0 0 0 8px rgba(0,114,188,0.10)" : "none",
         }}
       >
-        <Box>
-          <Box
-            sx={{
-              fontWeight: 900,
-              fontSize: { xs: "0.9rem", sm: "1.15rem" },
-              color: BLUE,
-              letterSpacing: "0.04em",
-              lineHeight: 1,
-            }}
-          >
-            HIFLUX
-          </Box>
-          <Box
-            sx={{
-              mt: 0.5,
-              fontSize: { xs: "0.6rem", sm: "0.72rem" },
-              fontWeight: 600,
-              color: "text.secondary",
-              lineHeight: 1.2,
-            }}
-          >
-            Daejeon, Korea
-          </Box>
-        </Box>
+        {flag}
       </Box>
-
-      {ring.map((n, i) => {
-        const p = at(i);
-        const size = n.us ? { xs: 46, sm: 60 } : { xs: 32, sm: 42 };
-        return (
-          <Box
-            key={n.country}
-            sx={{
-              position: "absolute",
-              left: `${p.x}%`,
-              top: `${p.y}%`,
-              transform: "translate(-50%, -50%)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              zIndex: n.us ? 2 : 1,
-            }}
-          >
-            {n.us &&
-              [0, 1].map((k) => (
-                <Box
-                  key={k}
-                  aria-hidden
-                  className="uk-anim"
-                  sx={{
-                    position: "absolute",
-                    width: size,
-                    height: size,
-                    borderRadius: "50%",
-                    border: `2px solid ${BLUE}`,
-                    animation: "ukPulse 2.4s ease-out infinite",
-                    animationDelay: `${k * 1.2}s`,
-                  }}
-                />
-              ))}
-            <Box
-              sx={{
-                position: "relative",
-                width: size,
-                height: size,
-                borderRadius: "50%",
-                bgcolor: "#fff",
-                border: n.us ? `3px solid ${BLUE}` : `1px solid ${LINE}`,
-                boxShadow: n.us ? "0 0 0 6px rgba(0,114,188,0.14), 0 10px 24px rgba(0,60,120,0.25)" : "0 6px 14px rgba(0,40,90,0.1)",
-                display: "grid",
-                placeItems: "center",
-                fontSize: n.us ? { xs: "1.35rem", sm: "1.8rem" } : { xs: "0.95rem", sm: "1.25rem" },
-                lineHeight: 1,
-              }}
-            >
-              {n.flag}
-            </Box>
-            {n.us ? (
-              <Box
-                sx={{
-                  position: "absolute",
-                  bottom: "100%",
-                  mb: 1.25,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <Box
-                  sx={{
-                    px: { xs: 1.25, sm: 1.75 },
-                    py: { xs: 0.5, sm: 0.75 },
-                    borderRadius: "999px",
-                    bgcolor: BLUE,
-                    color: "#fff",
-                    whiteSpace: "nowrap",
-                    textAlign: "center",
-                    boxShadow: "0 8px 20px rgba(0,80,160,0.3)",
-                    lineHeight: 1.15,
-                  }}
-                >
-                  <Box
-                    sx={{
-                      fontWeight: 800,
-                      fontSize: { xs: "0.75rem", sm: "0.92rem" },
-                    }}
-                  >
-                    Hiflux UK
-                  </Box>
-                  <Box
-                    sx={{
-                      fontWeight: 600,
-                      fontSize: { xs: "0.58rem", sm: "0.68rem" },
-                      opacity: 0.9,
-                      letterSpacing: "0.04em",
-                    }}
-                  >
-                    Authorised Distributor
-                  </Box>
-                </Box>
-                <Box
-                  aria-hidden
-                  sx={{
-                    width: 0,
-                    height: 0,
-                    borderLeft: "6px solid transparent",
-                    borderRight: "6px solid transparent",
-                    borderTop: `6px solid ${BLUE}`,
-                  }}
-                />
-              </Box>
-            ) : (
-              <Box
-                sx={{
-                  position: "absolute",
-                  top: "100%",
-                  mt: 0.5,
-                  px: 0.5,
-                  borderRadius: "4px",
-                  bgcolor: "rgba(255,255,255,0.92)",
-                  whiteSpace: "nowrap",
-                  textAlign: "center",
-                  fontSize: { xs: "0.6rem", sm: "0.74rem" },
-                  fontWeight: 600,
-                  color: "text.primary",
-                  lineHeight: 1.2,
-                }}
-              >
-                {n.country}
-              </Box>
-            )}
-          </Box>
-        );
-      })}
+      <Typography sx={{ mt: 1.25, fontWeight: 800, fontSize: big ? { xs: "1.05rem", md: "1.25rem" } : { xs: "0.95rem", md: "1.05rem" }, color: big ? BLUE : "text.primary" }}>{name}</Typography>
+      <Typography sx={{ fontSize: "0.82rem", color: "text.secondary" }}>{place}</Typography>
     </Box>
   );
 }
 
 export function ClientsNetwork() {
   const total = CLIENTS.reduce((t, g) => t + g.names.length, 0);
+  const facts = ["UK & EU Customers", `${COMPANY.legalName}, No. ${COMPANY.companyNumber}`, "Office In Bicester, Oxfordshire", "HEA & Hydrogen Scotland Member"];
   return (
-    <Box component="section" sx={{ bgcolor: PANEL_BLUE, py: { xs: 6, md: 10 } }}>
+    <Box component="section" sx={{ bgcolor: PANEL_BLUE, py: { xs: 6, md: 10 }, overflow: "hidden" }}>
       <Wide>
+        <SectionHeader eyebrow="Trusted By" title="Who Uses HIFLUX" sub={`${total} of the companies, research institutes and universities HIFLUX lists as customers in Korea.`} />
+      </Wide>
+
+      {/* Customer names, one moving row per group, edge to edge */}
+      <Box sx={{ display: "grid", gap: { xs: 2, md: 1.5 }, maxWidth: 1600, mx: "auto", px: { xs: 2, md: 4 } }}>
+        {CLIENTS.map((g, gi) => {
+          const Icon = CLIENT_ICONS[gi];
+          return (
+            <Box key={g.group} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "230px minmax(0, 1fr)" }, alignItems: "center", gap: { xs: 0.75, md: 2 } }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+                <Box sx={iconBox(40)}><Icon sx={{ fontSize: 21 }} /></Box>
+                <Box sx={{ fontWeight: 800, fontSize: "1.5rem", color: BLUE, lineHeight: 1 }}>{g.names.length}</Box>
+                <Box sx={{ fontWeight: 700, fontSize: "0.9rem", color: "text.secondary", letterSpacing: "0.04em" }}>{g.group}</Box>
+              </Box>
+              <ClientRow names={g.names} reverse={gi === 1} seconds={34 + gi * 6} />
+            </Box>
+          );
+        })}
+      </Box>
+
+      {/* Same parts, supplied locally: the Korea to UK band */}
+      <Wide sx={{ mt: { xs: 5, md: 7 } }}>
         <Box
           sx={{
+            ...CARD,
+            position: "relative",
+            overflow: "hidden",
+            p: { xs: 3, md: 5 },
+            boxShadow: "0 18px 44px rgba(0,40,90,0.10)",
+            background: "radial-gradient(90% 140% at 100% 0%, #E3EEF8 0%, #FFFFFF 60%)",
             display: "grid",
-            gap: { xs: 3, md: 4 },
-            gridTemplateColumns: {
-              xs: "1fr",
-              lg: "minmax(0, 1.25fr) minmax(0, 1fr)",
-            },
-            alignItems: "stretch",
+            gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1.1fr) minmax(0, 1fr)" },
+            gap: { xs: 4, md: 6 },
+            alignItems: "center",
           }}
         >
-          <Box sx={{ ...PANEL, display: "flex", flexDirection: "column" }}>
-            <SectionHeader eyebrow="Trusted By" title="Who Uses HIFLUX" sub={`${total} of the companies, research institutes and universities HIFLUX lists as customers in Korea.`} />
-            <Box
-              sx={{
-                display: "grid",
-                columnGap: 3,
-                rowGap: 3.5,
-                gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
-              }}
-            >
-              {CLIENTS.map((g, gi) => {
-                const Icon = CLIENT_ICONS[gi];
-                return (
-                  <Box key={g.group}>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 1.5,
-                        pb: 1.5,
-                        mb: 1,
-                        borderBottom: `2px solid ${BLUE}`,
-                      }}
-                    >
-                      <Box sx={iconBox(44)}>
-                        <Icon sx={{ fontSize: 24 }} />
-                      </Box>
-                      <Box>
-                        <Box
-                          sx={{
-                            fontWeight: 800,
-                            fontSize: "1.5rem",
-                            lineHeight: 1,
-                            color: BLUE,
-                          }}
-                        >
-                          {g.names.length}
-                        </Box>
-                        <Box
-                          sx={{
-                            mt: 0.25,
-                            fontSize: "0.75rem",
-                            fontWeight: 800,
-                            letterSpacing: "0.08em",
-                            color: "text.secondary",
-                          }}
-                        >
-                          {g.group}
-                        </Box>
-                      </Box>
-                    </Box>
-                    <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
-                      {g.names.map((n) => (
-                        <Box
-                          component="li"
-                          key={n}
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 1.25,
-                            py: 0.8,
-                            fontWeight: 600,
-                            fontSize: "0.93rem",
-                            color: "#0B2540",
-                          }}
-                        >
-                          <Box
-                            aria-hidden
-                            sx={{
-                              width: 5,
-                              height: 5,
-                              borderRadius: "50%",
-                              bgcolor: BLUE,
-                              opacity: 0.5,
-                              flexShrink: 0,
-                            }}
-                          />
-                          {n}
-                        </Box>
-                      ))}
-                    </Box>
-                  </Box>
-                );
-              })}
-            </Box>
-            {/* Fills the rest of the panel so it ends level with the network map:
-                turns the customer list into a next step for UK and EU buyers. */}
-            <Box
-              sx={{
-                flex: 1,
-                mt: 4,
-                p: { xs: 2.5, md: 3.5 },
-                borderRadius: "8px",
-                border: `1px solid ${LINE}`,
-                background: "radial-gradient(120% 140% at 100% 0%, #E3EEF8 0%, #F3F7FB 55%, #FFFFFF 100%)",
-                display: "flex",
-                flexDirection: { xs: "column", md: "row" },
-                alignItems: { md: "center" },
-                gap: { xs: 2.5, md: 4 },
-              }}
-            >
-              <Box sx={{ flex: 1 }}>
-                <Typography sx={{ ...EYEBROW, color: BLUE }}>Same Parts, Supplied Locally</Typography>
-                <Typography sx={{ mt: 1, fontWeight: 800, fontSize: { xs: "1.15rem", md: "1.35rem" }, lineHeight: 1.3, color: "#0B2540" }}>
-                  Working On A Similar Project In The UK Or EU?
-                </Typography>
-                <Typography sx={{ mt: 1, fontSize: "0.93rem", color: "text.secondary", lineHeight: 1.65 }}>
-                  We supply the same HIFLUX valves, fittings and tubing these labs and plants use, with quotes, delivery and engineering support from the UK.
-                </Typography>
+          <Box>
+            <Typography sx={{ ...EYEBROW, color: BLUE }}>Same Parts, Supplied Locally</Typography>
+            <Typography sx={{ mt: 1, fontWeight: 800, fontSize: { xs: "1.5rem", md: "2.1rem" }, lineHeight: 1.15, color: "#0B2540" }}>
+              Working On A Similar Project In The UK Or EU?
+            </Typography>
+            <Typography sx={{ mt: 1.5, fontSize: { xs: "0.95rem", md: "1.02rem" }, color: "text.secondary", lineHeight: 1.7, maxWidth: 560 }}>
+              HIFLUX makes every part in Korea. Hiflux UK supplies the same valves, fittings and tubing these labs and plants use, with quotes, delivery and engineering support from the UK.
+            </Typography>
+            <Box sx={{ mt: 3, display: "flex", flexWrap: "wrap", gap: 1.25 }}>
+              <Box
+                component={Link}
+                href="/contact"
+                sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 2.75, py: 1.35, borderRadius: "6px", bgcolor: BLUE, color: "#fff", fontWeight: 700, fontSize: "0.95rem", textDecoration: "none", whiteSpace: "nowrap", transition: "background-color 0.2s ease", "&:hover": { bgcolor: BLUE_DARK } }}
+              >
+                Talk To An Engineer <ArrowForwardIcon sx={{ fontSize: 18 }} />
               </Box>
-              <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "column" }, gap: 1.25, flexShrink: 0 }}>
-                <Box
-                  component={Link}
-                  href="/contact"
-                  sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 1, px: 2.5, py: 1.25, borderRadius: "6px", bgcolor: BLUE, color: "#fff", fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", whiteSpace: "nowrap", transition: "background-color 0.2s ease", "&:hover": { bgcolor: BLUE_DARK } }}
-                >
-                  Talk To An Engineer <ArrowForwardIcon sx={{ fontSize: 18 }} />
-                </Box>
-                <Box
-                  component={Link}
-                  href="/products"
-                  sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", px: 2.5, py: 1.25, borderRadius: "6px", border: `1px solid ${BLUE}`, color: BLUE, bgcolor: "#fff", fontWeight: 700, fontSize: "0.92rem", textDecoration: "none", whiteSpace: "nowrap", "&:hover": { bgcolor: "#F3F7FB" } }}
-                >
-                  Browse Products
-                </Box>
+              <Box
+                component={Link}
+                href="/products"
+                sx={{ display: "inline-flex", alignItems: "center", justifyContent: "center", px: 2.75, py: 1.35, borderRadius: "6px", border: `1px solid ${BLUE}`, color: BLUE, bgcolor: "#fff", fontWeight: 700, fontSize: "0.95rem", textDecoration: "none", whiteSpace: "nowrap", "&:hover": { bgcolor: "#F3F7FB" } }}
+              >
+                Browse Products
               </Box>
             </Box>
           </Box>
 
-          <Box sx={{ ...PANEL, display: "flex", flexDirection: "column" }}>
-            <SectionHeader eyebrow="Global Network" title="HIFLUX Around The World" sub="HIFLUX works with partners in 12 countries. In the UK, that's us." />
-            <Box
-              sx={{
-                flex: 1,
-                display: "grid",
-                placeItems: "center",
-                px: { xs: 1.5, sm: 3 },
-                pb: 2,
-              }}
-            >
-              <NetworkMap />
+          <Box>
+            {/* Korea -> UK, with a dot travelling along the line */}
+            <Box sx={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto", alignItems: "center", gap: { xs: 1.5, md: 2 } }}>
+              <FlagEnd flag="🇰🇷" name="HIFLUX" place="Makes · Daejeon" />
+              <Box aria-hidden sx={{ position: "relative", height: 2, mb: 6, background: `repeating-linear-gradient(90deg, ${BLUE} 0 8px, transparent 8px 14px)`, opacity: 0.7 }}>
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: -4,
+                    width: 10,
+                    height: 10,
+                    borderRadius: "50%",
+                    bgcolor: BLUE,
+                    boxShadow: "0 0 0 4px rgba(0,114,188,0.18)",
+                    "@keyframes aboutShip": { from: { left: 0 }, to: { left: "calc(100% - 10px)" } },
+                    animation: "aboutShip 3.2s ease-in-out infinite",
+                    "@media (prefers-reduced-motion: reduce)": { animation: "none", left: "calc(50% - 5px)" },
+                  }}
+                />
+              </Box>
+              <FlagEnd flag="🇬🇧" name="Hiflux UK" place="Supplies · Bicester" big />
+            </Box>
+            <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0, mt: 3, display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))" }, gap: 1 }}>
+              {facts.map((f) => (
+                <Box key={f} component="li" sx={{ display: "flex", gap: 1, alignItems: "flex-start", fontSize: "0.9rem", fontWeight: 600, lineHeight: 1.45 }}>
+                  <CheckCircleIcon sx={{ fontSize: 18, color: BLUE, mt: "1px", flexShrink: 0 }} />
+                  {f}
+                </Box>
+              ))}
             </Box>
           </Box>
         </Box>
@@ -1628,6 +1425,117 @@ export function Exhibitions() {
 
 /* ----------------------------------------------------- Our role in the UK */
 
+/* ------------------------------------------------------ Hiflux UK proof */
+
+type Proof = { title: string; text: React.ReactNode; link?: { label: string; href: string; external?: boolean } } & ({ icon: typeof PlaceOutlinedIcon; logo?: never } | { logo: string; icon?: never });
+
+/** Things anyone can check about Hiflux UK: the company record, VAT,
+ *  office, memberships and how to reach us. Only facts already stated
+ *  elsewhere on the site (footer, contact, memberships pages). */
+const UK_PROOF: Proof[] = [
+  {
+    icon: AccountBalanceOutlinedIcon,
+    title: "Registered In England & Wales",
+    text: `${COMPANY.legalName}, company number ${COMPANY.companyNumber}. Look us up on the public register.`,
+    link: { label: "Check On Companies House", href: `https://find-and-update.company-information.service.gov.uk/company/${COMPANY.companyNumber}`, external: true },
+  },
+  {
+    icon: ReceiptLongOutlinedIcon,
+    title: "UK VAT Registered",
+    text: `VAT number ${COMPANY.vatDisplay}. Prices are shown online in pounds for every model.`,
+    link: { label: "Browse Prices", href: "/products" },
+  },
+  {
+    icon: PlaceOutlinedIcon,
+    title: "Office In Bicester, Oxfordshire",
+    text: `${COMPANY.office.street}, ${COMPANY.office.locality} ${COMPANY.office.postcode}. Registered office: ${COMPANY.registeredOffice}.`,
+    link: { label: "Contact Us", href: "/contact" },
+  },
+  {
+    logo: "https://pblol2.blob.core.windows.net/hiflux/logos/hea-logo.png",
+    title: "Hydrogen Energy Association Member",
+    text: "Listed in the HEA member directory for 2026–27, and welcomed by the HEA as a new member.",
+    link: { label: "See Our HEA Membership", href: "/memberships/hea" },
+  },
+  {
+    logo: "https://pblol2.blob.core.windows.net/hiflux/logos/hydrogen-scotland-logo.png",
+    title: "Hydrogen Scotland Member",
+    text: "A member for 2026–27 of the membership body for Scotland's hydrogen sector.",
+    link: { label: "See Our Membership", href: "/memberships/hydrogen-scotland" },
+  },
+  {
+    icon: PhoneInTalkOutlinedIcon,
+    title: "A UK Number That Answers",
+    text: (
+      <>
+        Call +44 7369 243459 or email <span className="no-caps">sales@hiflux.uk.com</span>. We usually reply within one working day.
+      </>
+    ),
+    link: { label: "Send An Enquiry", href: "/contact" },
+  },
+];
+
+export function UkProof() {
+  return (
+    <Box component="section" sx={{ bgcolor: "#fff", py: { xs: 6, md: 10 } }}>
+      <Wide>
+        <SectionHeader
+          eyebrow="Hiflux UK"
+          title="A UK Company You Can Check"
+          sub="HIFLUX makes the products in Korea. Hiflux UK is the British company that sells and supports them here, and everything below can be checked."
+        />
+        <SwipeRail cardWidth="80%" sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" } }}>
+          {UK_PROOF.map((p) => (
+            <Box
+              key={p.title}
+              sx={{
+                ...CARD,
+                p: 3,
+                display: "flex",
+                flexDirection: "column",
+                transition: "box-shadow 0.2s ease, transform 0.2s ease",
+                "&:hover": { transform: "translateY(-3px)", boxShadow: "0 14px 32px rgba(0,40,90,0.10)" },
+              }}
+            >
+              <Box sx={{ height: 48, display: "flex", alignItems: "center" }}>
+                {p.logo ? (
+                  <Image src={p.logo} alt="" width={120} height={48} style={{ objectFit: "contain", objectPosition: "left center", height: 44, width: "auto" }} />
+                ) : (
+                  p.icon && <Box sx={iconBox(48)}><p.icon /></Box>
+                )}
+              </Box>
+              <Typography sx={{ mt: 2, fontWeight: 800, fontSize: "1.08rem" }}>{p.title}</Typography>
+              <Typography sx={{ mt: 0.75, color: "text.secondary", fontSize: "0.93rem", lineHeight: 1.6, flex: 1 }}>{p.text}</Typography>
+              {p.link && (
+                <Box
+                  component={p.link.external ? "a" : Link}
+                  href={p.link.href}
+                  {...(p.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  sx={{
+                    mt: 2,
+                    alignSelf: "flex-start",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.6,
+                    fontWeight: 700,
+                    fontSize: "0.92rem",
+                    color: BLUE,
+                    textDecoration: "none",
+                    "&:hover .arr": { transform: "translateX(3px)" },
+                  }}
+                >
+                  {p.link.label}
+                  {p.link.external ? <OpenInNewIcon sx={{ fontSize: 16 }} /> : <ArrowForwardIcon className="arr" sx={{ fontSize: 17, transition: "transform 0.2s ease" }} />}
+                </Box>
+              )}
+            </Box>
+          ))}
+        </SwipeRail>
+      </Wide>
+    </Box>
+  );
+}
+
 const ROLE = [
   {
     icon: SupportAgentOutlinedIcon,
@@ -1663,7 +1571,7 @@ const ROLE = [
 
 export function RoleInUk() {
   return (
-    <Box component="section" sx={{ bgcolor: "#fff", py: { xs: 6, md: 10 } }}>
+    <Box component="section" sx={{ bgcolor: GREY_BG, py: { xs: 6, md: 10 } }}>
       <Wide>
         <SectionHeader
           eyebrow="Why Work With Us"

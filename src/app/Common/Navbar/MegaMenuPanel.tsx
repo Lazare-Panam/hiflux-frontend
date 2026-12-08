@@ -347,7 +347,7 @@ function ShopByPanel({ column, onNavigate }: { column: MegaMenuColumn; onNavigat
           >
             <Box sx={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", height: 170, background: "radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EEF4FA 70%, #E3ECF5 100%)" }}>
               {entry?.image ? (
-                <Image src={entry.image} alt={item.label} width={150} height={150} style={{ objectFit: "contain", width: "auto", height: "85%", mixBlendMode: "multiply" }} />
+                <Image src={entry.image} alt={item.label} width={150} height={150} style={{ objectFit: "contain", width: "auto", height: "auto", maxWidth: "88%", maxHeight: "85%", mixBlendMode: "multiply" }} />
               ) : (
                 <Box sx={{ width: 110, height: 110, borderRadius: "50%", bgcolor: "rgba(0,114,188,0.06)" }} />
               )}

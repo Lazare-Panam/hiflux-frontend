@@ -93,7 +93,14 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
       description:
         "High pressure unions, male and female adapters, bulkhead unions and LOK adapters rated to 60,000 psi for joining tube sizes and pressure classes.",
     },
+    bannerTitle: "High pressure unions and adapters for joining pressure classes",
     canonical: "https://www.hiflux.uk.com/products/union-adapters",
+    above: {
+      paragraphs: [
+        `Unions join two tubes of the same or different sizes. Adapters connect one pressure class or thread to another: 15,000, 20,000, 30,000 and 60,000 psi cone and thread, NPT pipe thread and LOK tube fittings.`,
+      ],
+      ctas: [REQUEST_QUOTE, DOWNLOAD_CATALOGUE],
+    },
   },
 
   "high-pressure-fittings": {

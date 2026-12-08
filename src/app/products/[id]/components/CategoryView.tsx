@@ -34,7 +34,9 @@ const psi = (n: number) => `${n.toLocaleString("en-GB")} psi`;
 export default async function CategoryView({ data, id }: { data: ProductCatalog; id: string }) {
   const editorial = getCategoryEditorial(id);
   const copy = copyFor(id);
-  const { products, cards, totalModels, maxPsi } = await getCategoryCards(data, id);
+  const built = await getCategoryCards(data, id);
+  const { products, totalModels, maxPsi } = built;
+  const cards = copy.types ? built.cards.map((c) => ({ ...c, type: copy.types?.[c.key] ?? c.type })) : built.cards;
 
   // One entry per type: a type with one series opens it; a type spread over
   // several (Safety Valve) opens the grid filtered to it.

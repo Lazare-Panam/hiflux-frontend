@@ -41,6 +41,8 @@ function chipLabel(p: { name: string; tag?: string }, all: { tag?: string }[]) {
   return shared ? p.name.replace(/^High Pressure\s+/i, "") : p.tag!;
 }
 
+const NIPPLES = "https://pblol2.blob.core.windows.net/hiflux/Products/01-hiflux-products/high-pressure-nipples.webp";
+
 export default async function ProductsPage() {
   const groups = await Promise.all(
     CATEGORIES.map(async (cat) => {
@@ -66,7 +68,9 @@ export default async function ProductsPage() {
     description: g.description,
     maxPsi: Number((g.facts?.[1] ?? "").replace(/[^0-9]/g, "")) || 0,
     tag: g.facts?.[1],
-    image: CATALOGUE_SHOTS[g.id]?.[0] ?? g.image,
+    // The banner shelf: one part per category. Long thin tube reads as a few
+    // lines next to the valves, so tubing shows its compact nipples instead.
+    image: g.id === "high-pressure-tubing" ? NIPPLES : (CATALOGUE_SHOTS[g.id]?.[0] ?? g.image),
     shots: shots(g),
     series: g.products.map((p) => ({
       label: chipLabel(p, g.products),

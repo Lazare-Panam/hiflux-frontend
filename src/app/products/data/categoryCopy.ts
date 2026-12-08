@@ -13,6 +13,8 @@ export type CategoryCopy = {
   typesLabel: string;
   /** Manufacturer certificates shown (ids from certifications/data.ts). */
   certs: string[];
+  /** Type name per series id, where the API's tag is too broad (every adapter is tagged "Adapter"). */
+  types?: Record<string, string>;
   /** One line per type in the "Shop By Type" index, keyed by series tag. */
   taglines?: Record<string, string>;
   /** Text under the connections table. */
@@ -78,6 +80,40 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
         { label: "Chemical & Petrochemical", slug: "chemical-processing", text: "Cold-worked 316 stainless steel tube" },
         { label: "Research & Testing", slug: "research-and-testing", text: "Tube to 100,000 psi, cut and coned to the length you need" },
         { label: "Power Generation", slug: "power-generation", text: "Metal-to-metal cone & thread joints, no elastomers" },
+      ],
+    },
+  },
+  // Options per series from the product API (sides, ports and sizes);
+  // wording from the HIFLUX catalogue's union and adapter pages.
+  "union-adapters": {
+    noun: "Adapter",
+    question: "Union Or Adapter?",
+    industriesTitle: "Where HIFLUX Unions & Adapters Are Used",
+    typesLabel: "Product Types",
+    certs: ["iso-9001", "iso-14001", "iso-45001"],
+    types: {
+      "unn-ff-60k": "Union",
+      "adp-mm-60k": "Male To Male Adapter",
+      "adp-mf-60k": "Male To Female Adapter",
+      "adp-bulkhead-60k": "Bulkhead Union",
+      "adp-lokf-f-20k": "LOK To Female Adapter",
+    },
+    taglines: {
+      Union: "Female Ports Both Ends, Joins Two Tubes Of Any Size Or Class",
+      "Male To Male Adapter": "Male Ends Both Sides, Joins Two Female Ports",
+      "Male To Female Adapter": "Changes Size, Pressure Class Or Thread At A Port",
+      "Bulkhead Union": "Takes A Tube Line Through A Panel Or Wall",
+      "LOK To Female Adapter": "Joins LOK Tube Fittings To 20,000 Psi Cone & Thread",
+    },
+    connectionsSub: "Each side of a union or adapter is one connection from this table, or an NPT pipe thread. Pick each side to match what it screws into: the port codes are part of the part number.",
+    industries: {
+      text: "HIFLUX unions and adapters join tube, valves and instruments of different sizes and pressure classes, in 316 stainless steel up to 60,000 psi.",
+      industries: [
+        { label: "Hydrogen Refuelling", slug: "hydrogen-refuelling", text: "Joins station piping to valves and instruments" },
+        { label: "Oil & Gas / Wellhead", slug: "wellhead-pressure-control", text: "Adapters to 60,000 psi cone and thread" },
+        { label: "Chemical & Petrochemical", slug: "chemical-processing", text: "NPT to cone and thread on process skids" },
+        { label: "Research & Testing", slug: "research-and-testing", text: "Connects test rigs across pressure classes" },
+        { label: "Power Generation", slug: "power-generation", text: "Bulkhead unions through panels and enclosures" },
       ],
     },
   },

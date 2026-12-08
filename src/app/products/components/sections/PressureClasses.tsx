@@ -22,12 +22,14 @@ const maxPsi = (rating: string) => Math.max(...(rating.match(/[\d,]+/g) ?? ["0"]
  * parts of the joint, a line on how it works and the port codes with tube size
  * and thread. Rows line up across the cards (CSS subgrid). Data in data/technical.ts.
  */
+const COUNT: Record<number, string> = { 2: "Two", 3: "Three", 4: "Four" };
+
 export default function PressureClasses({ classes, sub, bg = GREY_BG }: { classes: PressureClass[]; sub?: React.ReactNode; bg?: string }) {
   return (
     <Box component="section" sx={{ bgcolor: bg, py: { xs: 6, md: 9 } }}>
       <Wide>
-        <SectionHeader eyebrow="Connections" title="Four Pressure Classes, Four Connections" sub={sub} />
-        <SwipeRail sx={{ display: "grid", columnGap: 2, rowGap: { xs: 2, lg: 0 }, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" } }}>
+        <SectionHeader eyebrow="Connections" title={`${COUNT[classes.length] ?? classes.length} Pressure Classes, ${COUNT[classes.length] ?? classes.length} Connections`} sub={sub} />
+        <SwipeRail sx={{ display: "grid", columnGap: 2, rowGap: { xs: 2, lg: 0 }, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: `repeat(${classes.length}, 1fr)` } }}>
           {classes.map((c, i) => {
             const t = TINTS[i] ?? TINTS[TINTS.length - 1];
             const pct = Math.max(6, Math.round((maxPsi(c.rating) / TOP_PSI) * 100));

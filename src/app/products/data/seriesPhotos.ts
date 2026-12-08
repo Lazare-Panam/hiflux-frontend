@@ -29,6 +29,12 @@ export const SERIES_PHOTOS: Record<string, SeriesPhotos> = {
       },
     },
   },
+  // Unions & adapters: HIFLUX e-catalogue shots (matched by eye to each series).
+  "unn-ff-60k": { photo: `${HP}/adapter-4.webp` },
+  "adp-mm-60k": { photo: `${HP}/adapter-2.webp` },
+  "adp-mf-60k": { photo: `${HP}/adapter-1.webp` },
+  "adp-bulkhead-60k": { photo: `${HP}/adapter-bulkhead-union.webp` },
+  "adp-lokf-f-20k": { photo: `${HP}/adapter-3.webp` },
   "sup-3line": {
     photo: `${HP}/tube-support-3-line.webp`,
     byOption: {

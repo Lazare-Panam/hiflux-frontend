@@ -5,7 +5,7 @@ import AboutFaq from "./AboutFaq";
 import HifluxVideos from "@/app/applications/HifluxVideos";
 import { GREY_BG } from "@/app/Landing/ui";
 import CertificationsStrip from "@/app/products/components/sections/CertificationsStrip";
-import { AboutHero, ClientsNetwork, Exhibitions, Factory, Manufacturer, Research, RoleInUk, Timeline, TwoCompanies } from "./AboutSections";
+import { AboutHero, ClientsNetwork, Exhibitions, Factory, Manufacturer, Research, RoleInUk, Timeline, TwoCompanies, UkProof } from "./AboutSections";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "About Hiflux UK | UK High-Pressure Flow Control Distributor";
@@ -27,6 +27,8 @@ export default function AboutPage() {
     <Box component="main">
       <AboutHero />
       <TwoCompanies />
+      <UkProof />
+      <RoleInUk />
       <Manufacturer />
       <HifluxVideos bg={GREY_BG} />
       <Timeline />
@@ -38,7 +40,6 @@ export default function AboutPage() {
       />
       <ClientsNetwork />
       <Exhibitions />
-      <RoleInUk />
       <ProductIndexSection />
       <AboutFaq />
     </Box>

@@ -25,13 +25,41 @@ export type MenuGroup = { name: string; href: string; summary: string; links: Na
 
 function summaryOf(name: string, labels: string[]): string {
   if (!labels.length) return "";
-  if (isPressure(name) && labels.length > 1) return `${labels[0].replace(" psi", "")} – ${labels[labels.length - 1]}`;
+  const psis = labels.map(specNumber).filter((n): n is number => !!n);
+  if (isPressure(name) && psis.length > 1) return `${Math.min(...psis).toLocaleString("en-GB")} – ${psiLabel(Math.max(...psis))}`;
   return labels.length <= 3 ? labels.join(", ") : `${labels.slice(0, 2).join(", ")} +${labels.length - 2} more`;
 }
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const psiLabel = (psi: number) => `${psi.toLocaleString("en-GB")} psi`;
 const isPressure = (name: string) => /pressure/i.test(name);
+
+/** "By Pressure" for a union or adapter: one link per class on side A (15,000 / 20,000 / 30,000 / 60,000 psi, then NPT). */
+function sideClasses(path: string, option: string, values: string[]): MenuGroup {
+  // "20,000 psi, 1/4\" (H2004)" -> "20,000 psi"; "NPT, 1/2\"" -> "NPT".
+  const classOf = (v: string) => v.match(/^[\d,]+\s*psi/i)?.[0] ?? v.split(",")[0].trim();
+  const classes = [...new Set(values.map(classOf))].sort((a, b) => (specNumber(a) ?? Infinity) - (specNumber(b) ?? Infinity));
+  const label = (c: string) => (specNumber(c) ? psiLabel(specNumber(c)!) : `${c} Thread`);
+  const href = (c: string) => `${path}?${new URLSearchParams({ [`opt.${option}`]: values.find((v) => classOf(v) === c)! })}`;
+  const psis = classes.map(specNumber).filter((n): n is number => !!n);
+  const range = psis.length > 1 ? `${psis[0].toLocaleString("en-GB")} – ${psiLabel(psis[psis.length - 1])}` : psis.length ? psiLabel(psis[0]) : "";
+  const other = classes.filter((c) => !specNumber(c));
+  return {
+    name: "Pressure",
+    href: href(classes[0]),
+    summary: [range, ...other].filter(Boolean).join(" + "),
+    links: classes.map((c) => ({ label: label(c), href: href(c) })),
+  };
+}
+
+/** "By Size" for a union or adapter: one link per tube or pipe size on side A, each opening the configurator on its first port. */
+function sideSizes(path: string, option: string, values: string[]): MenuGroup {
+  // "20,000 psi, 1/4\" (H2004)" -> 1/4"; "NPT, 1/2\"" -> 1/2".
+  const sizeOf = (v: string) => v.match(/(\d+(?:\/\d+)?)"/)?.[0] ?? v;
+  const sizes = [...new Set(values.map(sizeOf))].sort((a, b) => (specNumber(a) ?? Infinity) - (specNumber(b) ?? Infinity));
+  const href = (s: string) => `${path}?${new URLSearchParams({ [`opt.${option}`]: values.find((v) => sizeOf(v) === s)! })}`;
+  return { name: "Size", href: href(sizes[0]), summary: summaryOf("Size", sizes), links: sizes.map((s) => ({ label: s, href: href(s) })) };
+}
 
 async function seriesGroups(path: string, series: string, ids: Map<string, number>): Promise<MenuGroup[]> {
   const id = ids.get(SERIES_BRIDGE[series]?.name ?? "");
@@ -40,13 +68,25 @@ async function seriesGroups(path: string, series: string, ids: Map<string, numbe
   // Three ways in, like HIFLUX's shop: pressure, the valve's type option
   // (Body Type, Valve Type, Sealing Type...) and its size. Nothing else.
   const pick = (re: RegExp) => [...state.options].sort((a, b) => a.sortOrder - b.sortOrder).find((o) => re.test(o.name) && o.values.length > 1);
+  // Unions and adapters have no pressure option: each side is a port
+  // ("20,000 psi, 1/4\" (H2004)" or "NPT, 1/2\""). Like HIFLUX's shop, list
+  // the classes of side A, each opening the configurator on its first port.
+  if (!pick(/pressure/i)) {
+    const side = pick(/^side a/i);
+    if (side) {
+      const values = sortOptionValues(side.values).map((v) => v.value);
+      return [sideClasses(path, side.name, values), sideSizes(path, side.name, values)];
+    }
+  }
   // Series without a type option use their other choice in its place: ways
   // (manifold blocks), lines (tube support) or length (tube, nipples).
   return [pick(/pressure/i), pick(/type/i) ?? pick(/^(ways|lines|length)$/i), pick(/size/i)]
     .filter((o): o is NonNullable<typeof o> => !!o)
     .map((o) => {
       const values = sortOptionValues(o.values).map((v) => v.value);
-      const labels = values.map((v) => (isPressure(o.name) && specNumber(v) ? psiLabel(specNumber(v)!) : v));
+      // "15,000 psi NPT" keeps its NPT so it doesn't read like plain 15,000 psi.
+      const label = (v: string) => (isPressure(o.name) && /^[\d,]+\s*psi$/i.test(v.trim()) ? psiLabel(specNumber(v)!) : v);
+      const labels = values.map(label);
       return {
         name: o.name,
         // Opens the configurator with this option's first value already chosen
@@ -54,7 +94,7 @@ async function seriesGroups(path: string, series: string, ids: Map<string, numbe
         href: `${path}?${new URLSearchParams({ [`opt.${o.name}`]: values[0] })}`,
         summary: summaryOf(o.name, labels),
         links: values.map((v) => ({
-          label: isPressure(o.name) && specNumber(v) ? psiLabel(specNumber(v)!) : v,
+          label: label(v),
           href: `${path}?${new URLSearchParams({ [`opt.${o.name}`]: v })}`,
         })),
       };

@@ -128,11 +128,12 @@ export const BEND_RADIUS: BendRow[] = [
 export const nm = (kgfcm: number) => Math.round(kgfcm * 0.0980665 * 10) / 10;
 
 /** Which categories show the connection classes and torque tables. */
-const TECHNICAL_CATEGORIES = new Set(["high-pressure-valves", "high-pressure-fittings", "high-pressure-tubing"]);
+const TECHNICAL_CATEGORIES = new Set(["high-pressure-valves", "high-pressure-fittings", "high-pressure-tubing", "union-adapters"]);
 export const technicalFor = (category: string) =>
   TECHNICAL_CATEGORIES.has(category)
     ? {
-        classes: PRESSURE_CLASSES,
+        // Unions and adapters stop at 60,000 psi: no ultra high pressure class.
+        classes: category === "union-adapters" ? PRESSURE_CLASSES.filter((c) => !/^Ultra/.test(c.name)) : PRESSURE_CLASSES,
         torque: [
           { title: "Tube Tightening Torque", hexLabel: "Gland Hex", rows: TUBE_TORQUE },
           { title: "Needle Valve Assembly: Minimum Torque", hexLabel: "Stem Gland Hex", rows: NEEDLE_TORQUE },

@@ -61,6 +61,17 @@ export const DOWNLOADS: Record<string, CategoryDownloads> = {
       },
     ],
   },
+  "union-adapters": {
+    featured: FULL_CATALOGUE,
+    items: [
+      {
+        title: "Hydrogen Valves & Fittings",
+        note: "Valves, Fittings And Adapters For H2 Refuelling Stations",
+        href: `${NET}/hiflux_hydrogenvalve_en.pdf`,
+        size: "0.8 MB",
+      },
+    ],
+  },
   "high-pressure-tubing": {
     featured: FULL_CATALOGUE,
     items: [

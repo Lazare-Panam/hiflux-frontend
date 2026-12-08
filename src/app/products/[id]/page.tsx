@@ -6,7 +6,7 @@ import CategoryView from "./components/CategoryView";
 
 // Categories already moved to the /products design (CategoryView). The rest
 // keep the older CatalogView until they are switched over one by one.
-const NEW_DESIGN = new Set(["high-pressure-valves", "high-pressure-fittings", "high-pressure-tubing"]);
+const NEW_DESIGN = new Set(["high-pressure-valves", "high-pressure-fittings", "high-pressure-tubing", "union-adapters"]);
 import ProductDetailContent from "../components/ProductDetailContent";
 import { getCategoryEditorial } from "../data/editorial";
 import JsonLd from "@/app/seo/JsonLd";
