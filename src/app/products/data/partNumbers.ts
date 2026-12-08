@@ -1,3 +1,4 @@
+// Not shown on any page right now; kept for later (see docs/REMOVED-COMPONENTS.md).
 // How a HIFLUX part number is built, from the "Catalog Numbering System" page
 // of the HIFLUX catalogue (hiflux.net/pdf/needlevalve_en.pdf, p. 3). Only the
 // codes that apply to each category are listed.

@@ -8,8 +8,8 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import { BLUE, GREY_BG } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import { CARD, iconBox } from "./styles";
 
 /**

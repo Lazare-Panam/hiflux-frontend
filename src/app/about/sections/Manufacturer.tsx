@@ -7,11 +7,11 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
 import FormatQuoteRoundedIcon from "@mui/icons-material/FormatQuoteRounded";
 import { BLUE, LINE, PANEL_BLUE } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import { B, CEO_QUOTE, CORE_VALUES, PROFILE } from "../data";
 import { CARD, iconBox } from "./styles";
-import { EYEBROW } from "@/app/products/components/sections/PageHero";
+import { EYEBROW } from "@/app/products/components/shared/PageHero";
 
 /**
  * "The Manufacturer": who HIFLUX Co., Ltd. is, with the company profile

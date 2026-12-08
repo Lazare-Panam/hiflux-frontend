@@ -6,11 +6,11 @@ import { Box, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { BLUE, BLUE_DARK, LINE, PANEL_BLUE } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import { B, SOURCE } from "../data";
 import { CARD } from "./styles";
-import { EYEBROW } from "@/app/products/components/sections/PageHero";
+import { EYEBROW } from "@/app/products/components/shared/PageHero";
 
 /**
  * "Two Companies, One Range": HIFLUX (the Korean manufacturer) and

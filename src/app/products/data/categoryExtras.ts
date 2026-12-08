@@ -10,6 +10,9 @@
 //
 // 2. SUBGROUPS: splits one type into named groups on the page, e.g. the Safety
 //    Valve type into "Relief Valve" and "Safety Head & Rupture Disc".
+//
+// 3. HIDE_SERIES_APPLICATIONS: categories whose series pages leave out the
+//    "Where this series is used" band.
 
 const IMG = "https://pblol2.blob.core.windows.net/hiflux";
 
@@ -81,3 +84,9 @@ export const SUBGROUPS: Record<string, Record<string, string>> = {
     "safety-head-rupture-disc": "Safety Head & Rupture Disc",
   },
 };
+
+// The API's "applications" text for these series is a generic blurb copied
+// from other products (e.g. "5,500–150,000psi" on a 3,000 psi regulator), so
+// the band is left out until the backend text is corrected. The category
+// page has its own, correct "Where HIFLUX ... Are Used" section.
+export const HIDE_SERIES_APPLICATIONS = new Set(["high-pressure-regulators"]);

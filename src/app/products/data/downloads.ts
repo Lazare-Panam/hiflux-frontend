@@ -83,6 +83,17 @@ export const DOWNLOADS: Record<string, CategoryDownloads> = {
       },
     ],
   },
+  "high-pressure-regulators": {
+    featured: FULL_CATALOGUE,
+    items: [
+      {
+        title: "Regulators",
+        note: "GPR, HPR & BPR Ratings And Dimensions",
+        href: `${NET}/regulator_en.pdf`,
+        size: "1.6 MB",
+      },
+    ],
+  },
 };
 
 export const downloadsFor = (category: string): CategoryDownloads | undefined => DOWNLOADS[category];

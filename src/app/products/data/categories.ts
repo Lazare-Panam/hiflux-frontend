@@ -67,3 +67,10 @@ export const CATEGORIES = [
     href: "/products/pressure-temp-flow",
   },
 ];
+
+/** "high-pressure-valves" -> "High Pressure Valves" (any slug, by its words). */
+export const humanizeCategory = (slug: string) =>
+  slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+/** A category's proper name ("LOK Fittings & Valves"), or its slug in words if unknown. */
+export const categoryLabel = (slug: string) => CATEGORIES.find((c) => c.id === slug)?.label ?? humanizeCategory(slug);

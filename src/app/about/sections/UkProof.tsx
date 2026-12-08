@@ -11,9 +11,9 @@ import PhoneInTalkOutlinedIcon from "@mui/icons-material/PhoneInTalkOutlined";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { COMPANY } from "@/app/Common/company";
 import { BLUE } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
-import SwipeRail from "@/app/products/components/sections/SwipeRail";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
+import SwipeRail from "@/app/products/components/shared/SwipeRail";
 import { CARD, iconBox } from "./styles";
 
 /**

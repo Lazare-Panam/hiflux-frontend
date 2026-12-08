@@ -8,8 +8,8 @@ import PrecisionManufacturingOutlinedIcon from "@mui/icons-material/PrecisionMan
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import HandshakeOutlinedIcon from "@mui/icons-material/HandshakeOutlined";
 import { BLUE, GREY_BG, LINE } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import { EQUIPMENT, FACTORY_PHOTOS, PROCESS } from "../data";
 import { CARD } from "./styles";
 

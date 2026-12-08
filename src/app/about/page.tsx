@@ -14,7 +14,7 @@ import type { Metadata } from "next";
 import { Box } from "@mui/material";
 import HifluxVideos from "@/app/applications/HifluxVideos";
 import { GREY_BG } from "@/app/Common/ui";
-import CertificationsStrip from "@/app/products/components/sections/CertificationsStrip";
+import CertificationsStrip from "@/app/products/components/shared/CertificationsStrip";
 import { AboutHero } from "./sections/AboutHero";
 import { TwoCompanies } from "./sections/TwoCompanies";
 import { UkProof } from "./sections/UkProof";

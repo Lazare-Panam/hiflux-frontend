@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import { BLUE, CONTENT_MAX, LINE, RADIUS } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 
 // "See HIFLUX at work": HIFLUX's own English introduction video (from the
 // Video page on hiflux.net, hosted on HIFLUX's YouTube channel) beside two

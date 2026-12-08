@@ -3,12 +3,12 @@ import { getCatalog } from "@/api/useProductCatalog";
 import { fetchConfiguratorState, fetchSeriesCategories } from "@/api/useSeriesCatalog";
 import { SERIES_BRIDGE } from "@/api/seriesBridge";
 import { LEFT_NAV, type NavSubItem } from "@/app/Common/Navbar/navData";
-import { summarise, summariseSubset } from "@/app/products/[id]/components/seriesSummary";
-import { sortOptionValues } from "@/app/products/_series/optionSort";
+import { summarise, summariseSubset } from "@/app/products/data/seriesSummary";
+import { sortOptionValues } from "@/app/products/components/3-series/configurator/optionSort";
 import { EXTRA_CARDS, SUBGROUPS } from "@/app/products/data/categoryExtras";
 import { seriesPhoto } from "@/app/products/data/seriesPhotos";
 import { getProductVariants, type ProductVariant } from "@/api/useProductVariants";
-import { specNumber } from "@/app/products/[id]/[productId]/variants/components/specSort";
+import { specNumber } from "@/app/products/components/4-all-models/specSort";
 
 // Mega menu "shop by" choices: menu item href -> groups of links (By Pressure,
 // By Body Type, By Tube Size...). Read from the product API, never hardcoded,

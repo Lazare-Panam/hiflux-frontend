@@ -9,11 +9,11 @@ import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import { COMPANY } from "@/app/Common/company";
 import { BLUE, BLUE_DARK, LINE, PANEL_BLUE } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import { CLIENTS } from "../data";
 import { CARD, iconBox } from "./styles";
-import { EYEBROW } from "@/app/products/components/sections/PageHero";
+import { EYEBROW } from "@/app/products/components/shared/PageHero";
 
 /**
  * "Who Uses HIFLUX": HIFLUX's customers in Korea as slowly moving rows of

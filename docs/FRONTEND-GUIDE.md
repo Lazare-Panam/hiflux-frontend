@@ -66,10 +66,10 @@ A file named `page.tsx` makes that folder a page:
 | `src/app/page.tsx`                           | `/`                                  |
 | `src/app/about/page.tsx`                     | `/about`                             |
 | `src/app/products/page.tsx`                  | `/products`                          |
-| `src/app/products/[id]/page.tsx`             | `/products/union-adapters`, `/products/high-pressure-valves`, ... |
-| `src/app/products/[id]/[productId]/page.tsx` | `/products/union-adapters/adp-mm-60k`, ... |
+| `src/app/products/[category]/page.tsx`             | `/products/union-adapters`, `/products/high-pressure-valves`, ... |
+| `src/app/products/[category]/[series]/page.tsx` | `/products/union-adapters/adp-mm-60k`, ... |
 
-A folder name in **square brackets** like `[id]` is a *placeholder*: one file
+A folder name in **square brackets** like `[category]` is a *placeholder*: one file
 serves many addresses. The page receives the real value (`"union-adapters"`)
 and uses it to fetch the right data from the API.
 
@@ -108,7 +108,7 @@ code). Its name starts with a capital letter, and you use it like a tag:
 `<SectionHeader />`.
 
 Components take **props** (inputs), like a function's arguments. Here is the
-real `SectionHeader` (`src/app/products/components/sections/SectionHeader.tsx`),
+real `SectionHeader` (`src/app/products/components/shared/SectionHeader.tsx`),
 shortened:
 
 ```tsx
@@ -299,9 +299,9 @@ The functions in `src/api/` call the Hiflux API with **axios**
 **In a server component** you simply `await` them:
 
 ```tsx
-// src/app/products/[id]/page.tsx (simplified)
+// src/app/products/[category]/page.tsx (simplified)
 export default async function ProductCatalogPage({ params }) {
-  const { id } = await params;              // e.g. "union-adapters"
+  const { category: id } = await params;              // e.g. "union-adapters"
   const data = await getCatalog(id);        // JSON from the API
   return <CategoryView data={data} id={id} />;
 }
@@ -336,6 +336,39 @@ before the page even runs.
 - Types are a promise, not a check: if the API ever sends a different
   shape, TypeScript can't know. That's why the code uses `?.` and `??`
   (e.g. `data?.variants ?? []`) wherever API data might be missing.
+
+### Map of the product pages
+
+The product pages are five levels deep. **Address folders** (in square
+brackets) only hold the `page.tsx` that fetches the data and puts sections in
+order. **All the pieces** for a page sit in one numbered folder in
+`products/components/`, numbered in the order a visitor clicks through.
+Wording and settings sit in `products/data/`. The rules (sorting, prices, SEO
+text) are plain `.ts` files with tests in `tests/unit/`.
+
+| # | Address | Page file (in `products/`) | Its pieces (in `products/components/`) |
+| --- | --- | --- | --- |
+| 1 | `/products` | `page.tsx` | `1-all-products/`: `ProductsExplorer` (pressure finder + tiles, pieces in `explorer/`), `cutaway/` ("A closer look inside"), `ProductsFaq`, `MadeByHiflux`, `ResourcesSection` |
+| 2 | `/products/high-pressure-valves` (a category) | `[category]/page.tsx` | `2-category/`: `new-design/` (`CategoryView` + its `sections/`), `old-design/` (`CatalogView`), `series-grid/` (the series cards both designs use), `editorial/` (written blocks), `grid-design/` (categories the API marks as a single product) |
+| 3 | `/products/<category>/<series>` | `[category]/[series]/page.tsx` | `3-series/`: page sections and `seriesMetadata.ts` (title, description); `configurator/` for series with option buttons |
+| 4 | `/products/<category>/<series>/variants` (all models) | `[category]/[series]/variants/page.tsx` | `4-all-models/`: `VariantsBrowser` (filters + search, rules in `browserLogic.ts`), `VariantsTable` + pieces in `table/`, rules in `table/tableLogic.ts` |
+| 5 | `/products/<category>/<series>/variants/<SKU>` (one model) | `[category]/[series]/variants/[sku]/page.tsx` | `5-one-model/`: `variantData.ts` (rules), `variantSeo.ts` (title/H1/description), sections |
+| – | Used by several pages (and About) | – | `shared/`: `Wide`, `SectionHeader`, `PageHero`, `SwipeRail`, `CertificationsStrip` |
+
+**Which design a category uses:** `NEW_DESIGN` in `[category]/page.tsx`.
+Listed categories use `2-category/new-design/`; the rest use `old-design/`.
+Categories don't get their own folders: a category's wording lives in
+`products/data/` (`categoryCopy.ts`, `editorial.ts`, `downloads.ts`,
+`categoryFaqs.tsx`), so adding one is a matter of adding entries there.
+
+**The configurator** (option buttons that build a part number) is
+`3-series/configurator/SeriesConfigurator.tsx`. It keeps the state; its rules
+are in `configuratorLogic.ts` next to it.
+
+**`products/data/`** holds our own wording and settings. `categories.ts` has
+`categoryLabel()` to turn `"high-pressure-valves"` into its proper name, and
+`seriesSummary.ts` works out each series' models, prices and ratings for many
+pages.
 
 ---
 

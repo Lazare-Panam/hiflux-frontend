@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { compareSpec, specNumber } from "@/app/products/[id]/[productId]/variants/components/specSort";
+import { compareSpec, specNumber } from "@/app/products/components/4-all-models/specSort";
 
 describe("specSort", () => {
   it("reads leading numbers, fractions and mixed fractions", () => {

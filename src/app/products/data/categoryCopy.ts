@@ -117,6 +117,25 @@ export const CATEGORY_COPY: Record<string, CategoryCopy> = {
       ],
     },
   },
+  "high-pressure-regulators": {
+    noun: "Regulator",
+    typesLabel: "Regulator Types",
+    certs: ["iso-9001", "iso-14001", "iso-45001"],
+    taglines: {
+      "General Pressure Regulator": "Steady Outlet Pressure From Supplies Up To 3,000 Psi, Normal Or Panel Body",
+      "High Pressure Regulator": "Steady Outlet Pressure From High-Pressure Supplies, With A NACE Option",
+      "Back Pressure Regulator": "Holds The Pressure Upstream At A Set Value, Bubble-Tight Shut-Off",
+      "Air Operated Back Pressure Regulator": "Back Pressure Set Remotely With A Small Air Signal",
+    },
+    // Only the two application pages that list regulators (applications/data.ts).
+    industries: {
+      text: "HIFLUX pressure and back pressure regulators set and hold pressure on test rigs and process lines, from 500 to 20,000 psi.",
+      industries: [
+        { label: "Research & Testing", slug: "research-and-testing", text: "Setting and holding rig pressure" },
+        { label: "Chemical Processing", slug: "chemical-processing", text: "Setting and holding line pressure" },
+      ],
+    },
+  },
 };
 
 export const copyFor = (id: string): CategoryCopy => CATEGORY_COPY[id] ?? { noun: "Product", typesLabel: "Product Types", certs: ["iso-9001"] };

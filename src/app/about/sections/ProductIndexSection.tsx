@@ -1,8 +1,8 @@
 import { Box, Typography } from "@mui/material";
-import Wide from "@/app/products/components/sections/Wide";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
 import { getCatalog } from "@/api/useProductCatalog";
-import { getSeriesSummaries } from "@/app/products/[id]/components/seriesSummary";
+import { getSeriesSummaries } from "@/app/products/data/seriesSummary";
 
 // Top-level categories, matching next-sitemap.config.js. Kept in sync manually
 // because they change rarely.

@@ -4,11 +4,11 @@ import Image from "next/image";
 import { Box, Typography } from "@mui/material";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import { BLUE, LINE, PANEL_BLUE } from "@/app/Common/ui";
-import SectionHeader from "@/app/products/components/sections/SectionHeader";
-import Wide from "@/app/products/components/sections/Wide";
-import SwipeRail from "@/app/products/components/sections/SwipeRail";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
+import SwipeRail from "@/app/products/components/shared/SwipeRail";
 import { LAB_PHOTOS, PATENTS } from "../data";
-import { EYEBROW } from "@/app/products/components/sections/PageHero";
+import { EYEBROW } from "@/app/products/components/shared/PageHero";
 
 /**
  * "R&D Centre": HIFLUX's test equipment (as cards) and its patents.

@@ -4,15 +4,15 @@ import { sectionFont } from "@/app/Common/ui";
 import { getCatalog } from "@/api/useProductCatalog";
 import { CATEGORIES } from "./data/categories";
 import { CATALOGUE_SHOTS } from "./data/catalogueShots";
-import ProductsExplorer, { type ExplorerCategory } from "./components/ProductsExplorer";
-import ProductsFaq from "./components/ProductsFaq";
-import CutawayViewer from "./components/CutawayViewer";
-import ResourcesSection from "./components/sections/ResourcesSection";
+import ProductsExplorer, { type ExplorerCategory } from "./components/1-all-products/ProductsExplorer";
+import ProductsFaq from "./components/1-all-products/ProductsFaq";
+import CutawayViewer from "./components/1-all-products/cutaway/CutawayViewer";
+import ResourcesSection from "./components/1-all-products/ResourcesSection";
 import { CUTAWAYS } from "./data/cutaways";
-import MadeByHiflux from "./components/MadeByHiflux";
+import MadeByHiflux from "./components/1-all-products/MadeByHiflux";
 
 
-import { getSeriesSummaries } from "./[id]/components/seriesSummary";
+import { getSeriesSummaries } from "@/app/products/data/seriesSummary";
 
 const TITLE = "High-Pressure Valves, Fittings, Tubing & Regulators | Hiflux UK";
 const DESCRIPTION =

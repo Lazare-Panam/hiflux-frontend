@@ -3,10 +3,10 @@
 import { Box, Typography } from "@mui/material";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
 import { BLUE, LINE } from "@/app/Common/ui";
-import Wide from "@/app/products/components/sections/Wide";
+import Wide from "@/app/products/components/shared/Wide";
 import { HERO_FACTS } from "../data";
 import { CARD } from "./styles";
-import { EYEBROW } from "@/app/products/components/sections/PageHero";
+import { EYEBROW } from "@/app/products/components/shared/PageHero";
 
 /**
  * The top of the About page: the HIFLUX film, the page title and the row of

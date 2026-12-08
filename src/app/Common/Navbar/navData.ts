@@ -202,6 +202,7 @@ export const LEFT_NAV: NavItem[] = [
         heading: "High Pressure Regulators",
         href: "/products/high-pressure-regulators",
         applications: [APP.chemical, APP.research],
+        pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All High Pressure Regulators", href: "/products/high-pressure-regulators" }] },
           { heading: "Guides", links: [{ label: "Regulator Selection Guide", href: "/news/high-pressure-regulators-gpr-hpr-bpr-selection-guide" }] },

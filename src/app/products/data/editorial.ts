@@ -84,7 +84,14 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
       description:
         "High pressure regulators from 500 to 20,000 psi: general, high pressure (HPR), back pressure and air operated back pressure regulators. UK supply.",
     },
+    bannerTitle: "High pressure regulators and back pressure regulators",
     canonical: "https://www.hiflux.uk.com/products/high-pressure-regulators",
+    above: {
+      paragraphs: [
+        `A pressure-reducing regulator (GPR or HPR) keeps the pressure after it steady, whatever the supply does. A back pressure regulator (BPR or ABPR) works the other way round: it keeps the pressure before it at the set value and opens only to let off what rises above it.`,
+      ],
+      ctas: [],
+    },
   },
 
   "union-adapters": {
