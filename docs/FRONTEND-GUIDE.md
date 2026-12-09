@@ -375,8 +375,11 @@ the same questions as FAQPage schema. Corners come from `CARD_RADIUS` (8px,
 cards) and `CONTROL_RADIUS` (the site's 3px, buttons and chips) in
 `configurator/styles.ts`; the product photo column is sticky on desktop. The product area uses the
 category hero's look (light gradient, 700-weight title with a short blue bar,
-blue stat figures), and `SectionNav.tsx` is the sticky "on this page" menu
-built from the same section list (anchors such as `#dimensions`). Each section is
+blue stat figures), and `SectionNav.tsx` is the sticky brand-blue "on this page" menu
+built from the same section list (anchors such as `#dimensions`). On phones the
+Body Types cards show one at a time and slide on by themselves
+(`useCardSlider.ts`, reusable for any sideways row, with `SliderDots.tsx`);
+each card's `FlowThumb.tsx` opens its flow pattern in `ZoomDialog`. Each section is
 wrapped in `DetailSection.tsx`, which uses the site's shared `Wide` width and
 `SectionHeader` (eyebrow + heading + intro), so the page looks like the
 category pages. The whole series page uses `Wide`, not its own width. Components there only lay things out; the

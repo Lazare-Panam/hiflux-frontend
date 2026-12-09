@@ -1,33 +1,42 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
 import type { TypeCards as Cards } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
-import { BRAND, CARD_RADIUS, LINE, MONO, TINT } from "../configurator/styles";
+import FlowThumb from "./FlowThumb";
+import SliderDots from "./SliderDots";
+import { useCardSlider } from "./useCardSlider";
+import ZoomDialog from "../configurator/ZoomDialog";
+import { BRAND, CARD_RADIUS, LINE, MONO } from "../configurator/styles";
 
 /**
  * A photo card per body type (or other variant). "Configure" picks that value
  * in the configurator above, so the visitor goes straight to its models.
+ * On phones the cards are a one-at-a-time row that slides on by itself, with
+ * dots; the flow-pattern tile on each photo opens the drawing big.
  */
 export default function TypeCards({ cards, bg, onPick }: { cards: Cards; bg: string; onPick?: (option: string, value: string) => void }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { shown, goTo } = useCardSlider(rowRef);
+  // The card whose flow pattern is open in the pop-up.
+  const [flowCard, setFlowCard] = useState<Cards["items"][number] | null>(null);
   return (
     <DetailSection bg={bg} eyebrow="Shop By Type" title={cards.title} sub={cards.sub}>
       <Box
+        ref={rowRef}
         sx={{
           display: "grid",
-          gap: { xs: 1.5, md: 2.5 },
-          // Phones: a sideways-swiping row; larger screens: a grid.
+          gap: { xs: 2, md: 2.5 },
+          // Phones: one full-width card at a time in a sideways row; larger screens: a grid.
           gridAutoFlow: { xs: "column", sm: "row" },
-          gridAutoColumns: { xs: "78%", sm: "auto" },
+          gridAutoColumns: { xs: "100%", sm: "auto" },
           gridTemplateColumns: { sm: "repeat(2, minmax(0, 1fr))", md: "repeat(3, minmax(0, 1fr))", lg: "repeat(5, minmax(0, 1fr))" },
           overflowX: { xs: "auto", sm: "visible" },
           scrollSnapType: { xs: "x mandatory", sm: "none" },
-          // Bleed to the screen edge on phones (Wide's 16px gutter).
-          mx: { xs: -2, sm: 0 },
-          px: { xs: 2, sm: 0 },
-          pb: { xs: 2, sm: 0 },
-          scrollPaddingLeft: { xs: 16 },
+          scrollbarWidth: "none",
+          "&::-webkit-scrollbar": { display: "none" },
         }}
       >
         {cards.items.map((t) => (
@@ -49,15 +58,7 @@ export default function TypeCards({ cards, bg, onPick }: { cards: Cards; bg: str
           >
             <Box sx={{ position: "relative", aspectRatio: "1 / 1", bgcolor: "#fff", borderBottom: `1px solid ${LINE}` }}>
               <Box component="img" src={t.image} alt={`${t.name} ${cards.noun}`} loading="lazy" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", p: 2 }} />
-              {t.flowImage && (
-                <Box
-                  component="img"
-                  src={t.flowImage}
-                  alt={`${t.name} flow pattern`}
-                  loading="lazy"
-                  sx={{ position: "absolute", right: 10, bottom: 10, width: 64, height: 64, objectFit: "contain", bgcolor: TINT, borderRadius: "6px", border: `1px solid ${LINE}`, p: 0.5 }}
-                />
-              )}
+              {t.flowImage && <FlowThumb src={t.flowImage} name={t.name} onOpen={() => setFlowCard(t)} />}
             </Box>
             <Box sx={{ p: 2.25, display: "flex", flexDirection: "column", gap: 1, flex: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
@@ -84,6 +85,14 @@ export default function TypeCards({ cards, bg, onPick }: { cards: Cards; bg: str
           </Box>
         ))}
       </Box>
+      <SliderDots labels={cards.items.map((t) => t.name)} shown={shown} onPick={goTo} />
+      <ZoomDialog
+        open={!!flowCard}
+        onClose={() => setFlowCard(null)}
+        image={flowCard?.flowImage}
+        alt={flowCard ? `${flowCard.name} flow pattern` : ""}
+        caption={flowCard ? `${flowCard.name} (${flowCard.code}) Flow Pattern` : undefined}
+      />
     </DetailSection>
   );
 }
