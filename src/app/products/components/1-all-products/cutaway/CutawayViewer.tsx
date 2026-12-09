@@ -12,8 +12,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
-import { CONTENT_MAX, RADIUS, SectionTitle, StudioBackdrop, type Palette } from "@/app/Common/ui";
-import { columnLayout, type Cutaway } from "./cutawayLayout";
+import { CONTENT_MAX, RADIUS, SectionTitle, StudioBackdrop } from "@/app/Common/ui";
+import { TONES, columnLayout, type Cutaway } from "./cutawayLayout";
 import PartList from "./PartList";
 import ColumnLabels from "./ColumnLabels";
 import PartMarkers from "./PartMarkers";
@@ -23,8 +23,6 @@ import PartsCaption from "./PartsCaption";
 
 export type { Cutaway };
 
-// One studio colour per part, cycling like the category tiles above.
-const TONES: Palette[] = ["blue", "warm", "lavender", "warmBlue"];
 
 export default function CutawayViewer({ items }: { items: Cutaway[] }) {
   const [i, setI] = useState(0); // which drawing

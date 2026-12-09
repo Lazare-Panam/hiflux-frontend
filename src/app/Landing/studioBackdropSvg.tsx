@@ -4,7 +4,7 @@ import { useId } from "react";
 import { Box } from "@mui/material";
 
 // SOURCE for the studio backdrop images in /public/studio. The live site shows
-// those pre-rendered images (StudioBackdrop in ui.tsx), because drawing these
+// those pre-rendered images (StudioBackdrop in Common/studio.tsx), because drawing these
 // large SVG blurs in the browser made scrolling stutter. To change the look,
 // edit this file, then re-render the images (render each palette x horizon at
 // 1200x750 and save as /public/studio/<palette>-<horizon>.webp).
@@ -12,12 +12,13 @@ import { Box } from "@mui/material";
 // Hiflux palette). Drawn as blurred SVG shapes: one dominant colour, a soft
 // out-of-focus silk fold behind the parts, a bright light bloom, and a glossy
 // floor with a soft horizon the parts stand on.
-export type Palette = "warm" | "blue" | "lavender" | "warmBlue";
+export type Palette = "warm" | "blue" | "lavender" | "green";
 const PALETTES: Record<Palette, { top: string; mid: string; left: string; right: string; silk: string }> = {
   warm: { top: "#F7D5B4", mid: "#FDF1E6", left: "#F0A869", right: "#F8D7B6", silk: "#FBE3CB" },
   blue: { top: "#C3DAF2", mid: "#F0F6FC", left: "#A9C9EC", right: "#86B2E3", silk: "#DCEAF8" },
   lavender: { top: "#D7D2F3", mid: "#F5F4FC", left: "#C3BBEF", right: "#B6C7EF", silk: "#E8E5F8" },
-  warmBlue: { top: "#F1DCC8", mid: "#F9F5F2", left: "#F0A869", right: "#86B2E3", silk: "#F9E0C8" },
+  // Soft sage (the HEA / hydrogen green), with a cool teal light on the right
+  green: { top: "#D2E6CB", mid: "#F3F9F0", left: "#B3D6A3", right: "#9FCDBE", silk: "#E2F0DB" },
 };
 
 export function StudioBackdropSvg({ palette, horizon = 60 }: { palette: Palette; horizon?: number }) {

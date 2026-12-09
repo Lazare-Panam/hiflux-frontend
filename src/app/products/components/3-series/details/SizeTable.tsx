@@ -26,7 +26,7 @@ export default function SizeTable({ group, sizeOption, isPicked, canPick, onPick
         <Typography sx={{ fontSize: "0.82rem", color: "text.secondary", mb: -1 }}>Click A Part Number To Configure That Model.</Typography>
       )}
       <Box sx={{ overflowX: "auto", border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS }}>
-        <Box component="table" sx={{ borderCollapse: "collapse", width: "100%", fontSize: "0.82rem", whiteSpace: "nowrap", "& th, & td": { px: 1.1, py: 1, textAlign: "center", borderBottom: `1px solid ${LINE}` }, "& th": { bgcolor: TINT, fontWeight: 700, color: "text.secondary", fontSize: "0.76rem" } }}>
+        <Box component="table" sx={{ borderCollapse: "collapse", width: "100%", fontSize: "0.82rem", whiteSpace: "nowrap", "& th, & td": { px: 1.1, py: 1, textAlign: "center", borderBottom: `1px solid ${LINE}` }, "& th": { bgcolor: TINT, fontWeight: 700, color: BRAND, fontSize: "0.76rem" } }}>
           <thead>
             <tr>
               {["Part No.", sizeOption, "Port", ...(group.hasCv ? ["Cv"] : []), "Orifice"].map((c) => (

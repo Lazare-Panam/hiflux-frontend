@@ -1,29 +1,48 @@
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import type { SeriesCategory } from "@/api/useSeriesCatalog";
 import DetailSection from "../details/DetailSection";
-import { BRAND, CARD_RADIUS, LINE } from "./styles";
+import { BRAND, LINE, innerCardSx } from "./styles";
 
 /**
- * "About This Range": the series' overview text as the intro line, then its
- * key features as one row of equal tiles (both from the API).
+ * "About This Range" under the specification table, styled like the panel's
+ * other sections: eyebrow and heading, the overview text, then the key
+ * features as rows in one card (both from the API).
  */
-export default function OverviewAndFeatures({ category, bg }: { category: SeriesCategory; bg: string }) {
+export default function OverviewAndFeatures({ category }: { category: SeriesCategory }) {
   const features = category.keyFeatures ?? [];
+  if (!category.description && features.length === 0) return null;
   return (
-    <DetailSection bg={bg} eyebrow="Overview" title="About This Range" sub={category.description}>
-      {features.length > 0 && (
-        <Box component="ul" aria-label="Key features" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: { xs: 1.25, md: 2 }, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", md: `repeat(${Math.min(features.length, 5)}, minmax(0, 1fr))` } }}>
-          {features.map((feat) => (
-            <Box component="li" key={feat} sx={{ display: "flex", alignItems: "center", gap: 1.5, p: { xs: 1.75, md: 2.25 }, bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS, borderTop: `3px solid ${BRAND}` }}>
-              <Box sx={{ width: 28, height: 28, borderRadius: "50%", bgcolor: BRAND, display: "grid", placeItems: "center", flexShrink: 0 }}>
-                <CheckIcon sx={{ fontSize: 16, color: "#fff" }} />
+    <Box sx={{ mt: { xs: 4, md: 5 }, pt: { xs: 4, md: 5 }, borderTop: `1px solid ${LINE}` }}>
+      <DetailSection eyebrow="Overview" title="About This Range" sub={category.description}>
+        {features.length > 0 && (
+          <Box component="ul" aria-label="Key features" sx={{ ...innerCardSx, listStyle: "none", m: 0, p: 0, display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))" } }}>
+            {features.map((feat, i) => (
+              <Box
+                component="li"
+                key={feat}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.25,
+                  px: { xs: 2, md: 2.5 },
+                  py: 1.6,
+                  fontSize: "0.88rem",
+                  fontWeight: 600,
+                  // Lines between rows; on two columns, a line between the columns too.
+                  borderTop: { xs: i > 0 ? `1px solid ${LINE}` : "none", sm: i > 1 ? `1px solid ${LINE}` : "none" },
+                  borderLeft: { sm: i % 2 ? `1px solid ${LINE}` : "none" },
+                  // An odd last feature fills the row instead of leaving a half-empty cell.
+                  gridColumn: { sm: i === features.length - 1 && i % 2 === 0 ? "1 / -1" : "auto" },
+                }}
+              >
+                <CheckIcon sx={{ fontSize: 18, color: BRAND, flexShrink: 0 }} />
+                {feat}
               </Box>
-              <Typography sx={{ fontSize: "0.95rem", fontWeight: 700, lineHeight: 1.35 }}>{feat}</Typography>
-            </Box>
-          ))}
-        </Box>
-      )}
-    </DetailSection>
+            ))}
+          </Box>
+        )}
+      </DetailSection>
+    </Box>
   );
 }

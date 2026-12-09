@@ -4,6 +4,9 @@
  */
 import type { ConfiguratorOption, SeriesCategory } from "@/api/useSeriesCatalog";
 import { sortOptionValues } from "./optionSort";
+import type { TypeCards } from "@/app/products/data/seriesDetails";
+import { valueLabel } from "../details/dimensionsLogic";
+import { paletteAt, type Palette } from "@/app/Common/studio";
 
 /** "Configure your ..." per category. */
 export const CONFIGURE_NOUN: Record<string, string> = {
@@ -105,4 +108,47 @@ export function quoteHref(seriesName: string, partNumber: string | null, choices
     .join("\n");
   const params = new URLSearchParams({ part: partNumber ?? seriesName, spec });
   return `/contact?${params.toString()}`;
+}
+
+/** Extra words for an option's values: each body type's part-number code, what it does and its flow drawing. */
+export type OptionNotes = Record<string, Record<string, { code: string; text: string; image?: string }>>;
+
+/** Each type's part-number code and description, keyed by option and value, for the configurator chips. */
+export function typeNotes(types: TypeCards | undefined): OptionNotes {
+  if (!types) return {};
+  return { [types.option]: Object.fromEntries(types.items.map((t) => [t.value, { code: t.code, text: t.description, image: t.flowImage }])) };
+}
+
+/** Each type's flow-pattern drawing by its part-number code (e.g. "-S"), for the part-number guide. */
+export function typeImagesByCode(types: TypeCards | undefined): Record<string, string> {
+  if (!types) return {};
+  return Object.fromEntries(types.items.flatMap((t) => (t.flowImage ? [[t.code, t.flowImage]] : [])));
+}
+
+/**
+ * A line for the picked type's photo when the pressure stamped on that valve
+ * isn't the pressure chosen (HIFLUX has no photo at every rating), so the
+ * stamp doesn't read as the visitor's model.
+ */
+export function typePhotoNote(types: TypeCards | undefined, choices: Selection, pressureOption: string): string | undefined {
+  const picked = types && types.items.find((t) => t.value === choices[types.option]);
+  const chosen = choices[pressureOption];
+  if (!picked?.imageRating || !chosen || chosen === picked.imageRating) return undefined;
+  return `Photo shows the ${valueLabel(picked.imageRating)} model; yours is ${valueLabel(chosen)}.`;
+}
+
+/** The photo of the picked type (e.g. the angle valve once "Angle" is chosen), if there is one. */
+export function typePhoto(types: TypeCards | undefined, choices: Selection): string | undefined {
+  const picked = types && choices[types.option];
+  return picked ? types.items.find((t) => t.value === picked)?.image : undefined;
+}
+
+/**
+ * The studio colour behind the main photo: one colour per body type, in the
+ * site-wide studio order (1st type blue, 2nd green, 3rd warm, 4th lavender, 5th blue…),
+ * so the same body type always gets the same colour. `order` is the types in
+ * their usual order; an unknown or unpicked type gets the first colour.
+ */
+export function photoPalette(order: string[], value: string | undefined): Palette {
+  return paletteAt(Math.max(0, value ? order.indexOf(value) : 0));
 }

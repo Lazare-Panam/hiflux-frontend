@@ -67,48 +67,45 @@ export const NEEDLE_VALVE: SeriesDetails = {
   },
   types: {
     option: "Body Type",
-    title: "Body types",
-    sub: "Five body patterns, each with its own code at the end of the part number.",
-    noun: "needle valve",
     items: [
       {
         value: "Straight",
         code: "-S",
-        name: "Straight",
         description: "Inlet and outlet in line, for simple shut-off or flow control on a straight run.",
         image: `${PHOTO}/needle-valve-60k.jpg`,
+        imageRating: "60000psi",
         flowImage: `${FLOW}/needle-valve-flow-pattern-straight.webp`,
       },
       {
         value: "Angle",
         code: "-A",
-        name: "Angle",
         description: "Flow turns 90° inside the body, saving an elbow where the line changes direction.",
         image: `${PHOTO}/needle-valve-angle-60k.jpg`,
+        imageRating: "60000psi",
         flowImage: `${FLOW}/needle-valve-flow-pattern-angle.webp`,
       },
       {
         value: "3-Way 1 on Pressure",
         code: "-O",
-        name: "3-Way, 1 On Pressure",
         description: "One port is on pressure; opening the stem feeds it to both outlets at once.",
         image: `${PHOTO}/needle-valve-3way-1on-20k.jpg`,
+        imageRating: "20000psi",
         flowImage: `${FLOW}/needle-valve-flow-pattern-3-way-1-on.webp`,
       },
       {
         value: "3-Way 2 on Pressure",
         code: "-T",
-        name: "3-Way, 2 On Pressure",
         description: "Two ports stay connected; the stem opens or shuts the third.",
         image: `${PHOTO}/needle-valve-3way-2on-60k.jpg`,
+        imageRating: "60000psi",
         flowImage: `${FLOW}/needle-valve-flow-pattern-3-way-2-on.webp`,
       },
       {
         value: "3-Way 2 Stem",
         code: "-D",
-        name: "3-Way, 2 Stems",
         description: "One inlet, two outlets, each with its own stem: run one line and switch to the by-pass for maintenance.",
         image: `${PHOTO}/needle-valve-3way-2stem-15k.jpg`,
+        imageRating: "15000psi",
         // Cutaway from HIFLUX's needle valve catalogue (p. 11), labels removed.
         flowImage: `${FLOW}/needle-valve-flow-pattern-3-way-2-stem.webp`,
       },
@@ -126,6 +123,8 @@ export const NEEDLE_VALVE: SeriesDetails = {
       { value: "3-Way 2 Stem", label: "3-Way, 2 Stems" },
     ],
     filterOption: "Pressure Rating",
+    // Opens on 20,000 psi Straight: its photo is stamped with its own rating (the 10,000 psi one is stamped 7,500).
+    start: { "Body Type": "Straight", "Pressure Rating": "20000psi" },
     sizeOption: "Tube Size",
     legend: [
       "G: Mounting hole size using the stem gland",

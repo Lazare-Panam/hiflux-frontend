@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { Box, Typography } from "@mui/material";
-import { BLUE, BLUE_DARK, LINE, RADIUS } from "@/app/Common/ui";
-import type { Cutaway } from "./cutawayLayout";
+import { BLUE, BLUE_DARK, LINE, RADIUS, StudioBackdrop } from "@/app/Common/ui";
+import { TONES, type Cutaway } from "./cutawayLayout";
 
 /**
  * The list of parts to look inside. Desktop: a column on the left (hovering
@@ -75,7 +75,9 @@ export default function PartList({
               "&:hover": { borderColor: BLUE },
             }}
           >
-            <Box sx={{ position: "relative", width: { xs: 48, md: 44 }, height: { xs: 48, md: 44 }, flexShrink: 0, borderRadius: RADIUS, overflow: "hidden", background: ["#E6F0FA", "#FCEBDD", "#EEECFA", "#F6EEE6"][n % 4] }}>
+            <Box sx={{ position: "relative", width: { xs: 48, md: 44 }, height: { xs: 48, md: 44 }, flexShrink: 0, borderRadius: RADIUS, overflow: "hidden" }}>
+              {/* Same studio colour as the part's big backdrop */}
+              <StudioBackdrop palette={TONES[n % TONES.length]} horizon={62} />
               <Image src={c.photo ?? c.img} alt="" fill sizes="48px" style={{ objectFit: "contain", padding: 4, mixBlendMode: "multiply" }} />
             </Box>
             <Box sx={{ minWidth: 0 }}>

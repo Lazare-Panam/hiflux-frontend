@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import type { PartNumberGuide as Guide } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
-import { BRAND, LINE, MONO, TINT, cardSx } from "../configurator/styles";
+import { BRAND, LINE, MONO, TINT, innerCardSx } from "../configurator/styles";
 
 type Segment = Guide["segments"][number];
 
@@ -24,19 +24,18 @@ function Num({ n, on }: { n: number; on: boolean }) {
 /**
  * "How to read the part number", laid out like HIFLUX's Numbering page: the
  * example in large numbered boxes, then one column per position listing every
- * code. Hover or tap a box or a column to highlight the pair.
+ * code. Hover or tap a box or a column to highlight the pair. Codes with an
+ * image (the body types' flow patterns) show it under their meaning.
  */
-export default function PartNumberGuide({ guide, bg }: { guide: Guide; bg: string }) {
+export default function PartNumberGuide({ guide, images = {} }: { guide: Guide; images?: Record<string, string> }) {
   const [active, setActive] = useState<number | null>(null);
   const columnsRef = useRef<HTMLDivElement>(null);
 
-  // Tapping a code box highlights it and slides its column into view (the
-  // columns scroll sideways on phones; on desktop they all fit, so nothing moves).
+  // Tapping a code box highlights it and brings its column into view (the
+  // columns wrap onto more rows in a narrow panel).
   const pick = (i: number) => {
     setActive(i);
-    const row = columnsRef.current;
-    const col = row?.querySelector<HTMLElement>(`[data-col="${i}"]`);
-    if (row && col) row.scrollTo({ left: col.offsetLeft - (row.clientWidth - col.offsetWidth) / 2, behavior: "smooth" });
+    columnsRef.current?.querySelector<HTMLElement>(`[data-col="${i}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
   const { segments, example } = guide;
   const hover = (i: number) => ({ onMouseEnter: () => setActive(i), onMouseLeave: () => setActive(null) });
@@ -52,14 +51,14 @@ export default function PartNumberGuide({ guide, bg }: { guide: Guide; bg: strin
   );
 
   return (
-    <DetailSection bg={bg} eyebrow="Ordering" title="How To Read The Part Number" sub={intro}>
-      <Box sx={{ ...cardSx, p: { xs: 2, md: 4 } }}>
+    <DetailSection eyebrow="Ordering" title="How To Read The Part Number" sub={intro}>
+      <Box sx={{ ...innerCardSx, p: { xs: 2, md: 3 } }}>
         {/* The example number, one large box per position */}
-        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: { xs: 0.75, sm: 1, md: 1.75 }, pb: { xs: 4, md: 5 } }}>
+        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: { xs: 0.75, sm: 1, md: 1.25 }, pb: { xs: 4, md: 5 } }}>
           {segments.map((s, i) => (
-            <Box key={s.label} sx={{ display: "flex", alignItems: "center", gap: { xs: 0.75, sm: 1, md: 1.75 } }}>
+            <Box key={s.label} sx={{ display: "flex", alignItems: "center", gap: { xs: 0.75, sm: 1, md: 1.25 } }}>
               {s.code.startsWith("-") && (
-                <Box aria-hidden sx={{ fontSize: { xs: "1.3rem", md: "3rem" }, fontWeight: 700, color: "text.secondary" }}>
+                <Box aria-hidden sx={{ fontSize: { xs: "1.3rem", md: "2.2rem" }, fontWeight: 700, color: "text.secondary" }}>
                   -
                 </Box>
               )}
@@ -73,8 +72,8 @@ export default function PartNumberGuide({ guide, bg }: { guide: Guide; bg: strin
                 onBlur={() => setActive(null)}
                 sx={{
                   position: "relative",
-                  minWidth: { xs: 40, sm: 64, md: 96 },
-                  px: { xs: 0.75, md: 2 },
+                  minWidth: { xs: 40, sm: 64, md: 76 },
+                  px: { xs: 0.75, md: 1.5 },
                   pt: { xs: 1.5, md: 2.5 },
                   pb: { xs: 2.5, md: 3.5 },
                   cursor: "pointer",
@@ -85,7 +84,7 @@ export default function PartNumberGuide({ guide, bg }: { guide: Guide; bg: strin
                   transition: "border-color 0.15s ease, background-color 0.15s ease",
                 }}
               >
-                <Box component="span" className="no-caps" sx={{ display: "block", fontFamily: MONO, fontWeight: 700, lineHeight: 1, fontSize: { xs: "1.3rem", sm: "2.4rem", md: "3.6rem" }, color: "text.primary" }}>
+                <Box component="span" className="no-caps" sx={{ display: "block", fontFamily: MONO, fontWeight: 700, lineHeight: 1, fontSize: { xs: "1.3rem", sm: "2.2rem", md: "2.6rem" }, color: "text.primary" }}>
                   {bare(s.code)}
                 </Box>
                 <Box component="span" sx={{ position: "absolute", left: "50%", bottom: 0, transform: "translate(-50%, 50%)", display: "flex" }}>
@@ -96,13 +95,13 @@ export default function PartNumberGuide({ guide, bg }: { guide: Guide; bg: strin
           ))}
         </Box>
 
-        {/* Every code for every position, one column each (scrolls sideways on phones) */}
-        <Box ref={columnsRef} sx={{ position: "relative", overflowX: "auto", mx: { xs: -2, md: 0 }, px: { xs: 2, md: 0 } }}>
-          <Box sx={{ display: "grid", gridTemplateColumns: `repeat(${segments.length}, minmax(150px, 1fr))`, gap: 1.5, alignItems: "start" }}>
+        {/* Every code for every position, one column each; they wrap onto more rows when the panel is narrow, so none is hidden */}
+        <Box ref={columnsRef}>
+          <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(112px, 1fr))", gap: 1.25, alignItems: "start" }}>
             {segments.map((s, i) => (
               <Box key={s.label} data-col={i} {...hover(i)} sx={{ border: `1px solid ${active === i ? BRAND : LINE}`, borderRadius: "6px", overflow: "hidden", transition: "border-color 0.15s ease" }}>
-                <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1, py: 1.25, bgcolor: BRAND, color: "#fff", fontWeight: 700, fontSize: "0.95rem" }}>
-                  <Box component="span" sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: "#fff", color: BRAND, display: "grid", placeItems: "center", fontSize: "0.75rem", fontWeight: 800 }}>
+                <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 0.75, py: 1.1, px: 1, bgcolor: TINT, color: BRAND, fontWeight: 700, fontSize: "0.86rem" }}>
+                  <Box component="span" sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: BRAND, color: "#fff", display: "grid", placeItems: "center", fontSize: "0.75rem", fontWeight: 800 }}>
                     {i + 1}
                   </Box>
                   {s.label}
@@ -110,11 +109,16 @@ export default function PartNumberGuide({ guide, bg }: { guide: Guide; bg: strin
                 {s.options.map((o) => {
                   const inExample = o.code === s.code;
                   return (
-                    <Box key={o.code} sx={{ display: "flex", gap: 1, px: 1.75, py: 1.1, fontSize: "0.9rem", borderTop: `1px solid ${LINE}`, bgcolor: inExample ? TINT : "#fff", fontWeight: inExample ? 700 : 400 }}>
-                      <Box component="span" className="no-caps" sx={{ fontFamily: MONO, fontWeight: 700, color: BRAND, minWidth: 28 }}>
+                    <Box key={o.code} sx={{ display: "flex", gap: 1, px: 1.25, py: 1, fontSize: "0.86rem", borderTop: `1px solid ${LINE}`, bgcolor: inExample ? TINT : "#fff", fontWeight: inExample ? 700 : 400 }}>
+                      <Box component="span" className="no-caps" sx={{ fontFamily: MONO, fontWeight: 700, color: BRAND, minWidth: 26 }}>
                         {bare(o.code)}
                       </Box>
-                      <Box component="span">{o.meaning}</Box>
+                      <Box component="span" sx={{ display: "grid", gap: 0.75 }}>
+                        {o.meaning}
+                        {images[o.code] && (
+                          <Box component="img" src={images[o.code]} alt={`${o.meaning} flow pattern`} loading="lazy" sx={{ width: 44, height: 44, objectFit: "contain", bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: "4px", p: 0.25 }} />
+                        )}
+                      </Box>
                     </Box>
                   );
                 })}

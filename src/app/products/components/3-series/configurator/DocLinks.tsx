@@ -6,15 +6,17 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import type { SeriesCategory } from "@/api/useSeriesCatalog";
 import { BRAND, CARD_RADIUS, CONTROL_RADIUS, LINE, docLinkSx } from "./styles";
 
+/** Whether the series has any document to link (so an empty footer isn't drawn). */
+export const hasDocs = (category: SeriesCategory) => Boolean(category.datasheetUrl || category.cadUrl || category.certificates?.length);
+
 /**
- * Under the result box: the datasheet as a clear download card (a plain link
+ * At the foot of the detail panel: the datasheet as a clear download card (a plain link
  * was easy to miss), then CAD and certificate links. Only what the series has.
  */
 export default function DocLinks({ category }: { category: SeriesCategory }) {
   const certificates = category.certificates ?? [];
-  if (!(category.datasheetUrl || category.cadUrl || certificates.length > 0)) return null;
   return (
-    <Box sx={{ mt: 2.5, display: "grid", gap: 2 }}>
+    <Box sx={{ display: "grid", gap: 1.5 }}>
       {category.datasheetUrl && (
         <Box
           component="a"
@@ -30,8 +32,9 @@ export default function DocLinks({ category }: { category: SeriesCategory }) {
             <Typography sx={{ fontWeight: 800, fontSize: "0.98rem" }}>Datasheet (PDF)</Typography>
             <Typography sx={{ color: "text.secondary", fontSize: "0.84rem", lineHeight: 1.5 }}>Full specifications, dimensions and port details from HIFLUX.</Typography>
           </Box>
-          <Box sx={{ flexShrink: 0, display: { xs: "none", sm: "inline-flex" }, alignItems: "center", gap: 0.5, px: 1.75, py: 0.9, borderRadius: CONTROL_RADIUS, bgcolor: BRAND, color: "#fff", fontWeight: 700, fontSize: "0.84rem" }}>
-            <FileDownloadOutlinedIcon sx={{ fontSize: 18 }} /> Download
+          <Box sx={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 0.5, px: { xs: 1.1, sm: 1.75 }, py: 0.9, borderRadius: CONTROL_RADIUS, bgcolor: BRAND, color: "#fff", fontWeight: 700, fontSize: "0.84rem" }}>
+            <FileDownloadOutlinedIcon sx={{ fontSize: 18 }} />
+            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>Download</Box>
           </Box>
         </Box>
       )}

@@ -9,6 +9,11 @@ import {
   tidyPsi,
   technicalAttributes,
   quoteHref,
+  typeNotes,
+  typePhoto,
+  typeImagesByCode,
+  typePhotoNote,
+  photoPalette,
 } from "@/app/products/components/3-series/configurator/configuratorLogic";
 
 const opt = (name: string, values: string[]): ConfiguratorOption => ({
@@ -128,5 +133,53 @@ describe("quoteHref", () => {
     const q = read(quoteHref("Needle Valves", null, {}));
     expect(q.get("part")).toBe("Needle Valves");
     expect(q.get("spec")).not.toContain("Specification");
+  });
+});
+
+describe("body type notes and photos", () => {
+  const types = {
+    option: "Body Type",
+    items: [
+      { value: "Straight", code: "-S", description: "Inlet and outlet in line.", image: "straight.jpg" },
+      { value: "Angle", code: "-A", description: "Flow turns 90°.", image: "angle.jpg", imageRating: "60000psi", flowImage: "angle-flow.webp" },
+    ],
+  };
+
+  it("keys each type's code and description by option and value", () => {
+    expect(typeNotes(types)).toEqual({
+      "Body Type": { Straight: { code: "-S", text: "Inlet and outlet in line." }, Angle: { code: "-A", text: "Flow turns 90°.", image: "angle-flow.webp" } },
+    });
+    expect(typeNotes(undefined)).toEqual({});
+  });
+
+  it("shows the picked type's photo, and none before a pick", () => {
+    expect(typePhoto(types, { "Body Type": "Angle" })).toBe("angle.jpg");
+    expect(typePhoto(types, {})).toBeUndefined();
+    expect(typePhoto(types, { "Body Type": "Unknown" })).toBeUndefined();
+    expect(typePhoto(undefined, { "Body Type": "Angle" })).toBeUndefined();
+  });
+
+  it("maps flow-pattern images by part-number code, skipping types without one", () => {
+    expect(typeImagesByCode(types)).toEqual({ "-A": "angle-flow.webp" });
+    expect(typeImagesByCode(undefined)).toEqual({});
+  });
+
+  it("notes when the type's photo is a different rating from the one chosen", () => {
+    expect(typePhotoNote(types, { "Body Type": "Angle", "Pressure Rating": "10000psi" }, "Pressure Rating")).toBe("Photo shows the 60,000 psi model; yours is 10,000 psi.");
+    expect(typePhotoNote(types, { "Body Type": "Angle", "Pressure Rating": "60000psi" }, "Pressure Rating")).toBeUndefined();
+    expect(typePhotoNote(types, { "Body Type": "Angle" }, "Pressure Rating")).toBeUndefined();
+    expect(typePhotoNote(types, { "Body Type": "Straight", "Pressure Rating": "10000psi" }, "Pressure Rating")).toBeUndefined();
+  });
+});
+
+describe("photo backdrop colour", () => {
+  const order = ["Straight", "Angle", "3-Way 1", "3-Way 2", "3-Way Stems"];
+  it("gives each body type its own colour in the studio order, the same every time", () => {
+    expect(order.map((v) => photoPalette(order, v))).toEqual(["blue", "green", "warm", "lavender", "blue"]);
+    expect(photoPalette(order, "Angle")).toBe(photoPalette(order, "Angle"));
+  });
+  it("uses the first colour when no type is picked or it is unknown", () => {
+    expect(photoPalette(order, undefined)).toBe("blue");
+    expect(photoPalette(order, "Other")).toBe("blue");
   });
 });

@@ -52,3 +52,12 @@ with a different design. It is not in git. Kept outside the repo:
   `~/Downloads/needle-valve-connections/needleValveConnections.reference.ts`
 - the four assembly pictures cropped from the catalogue (Port Type pages,
   PDF pages 13-16 / printed 58-61): same folder, `connection-*-pressure.webp`
+
+## Series page Body Types cards (removed 9 Dec 2026)
+
+The Body Types photo cards (one-at-a-time slider with dots on phones, and a
+clickable flow-pattern tile per card) were replaced by part-number codes and a
+description on the configurator's Body Type chips, with the main photo
+switching to the picked type. To bring the cards back:
+
+git checkout a1a1dd2 -- src/app/products/components/3-series/details/TypeCards.tsx src/app/products/components/3-series/details/FlowThumb.tsx src/app/products/components/3-series/details/SliderDots.tsx src/app/products/components/3-series/details/useCardSlider.ts

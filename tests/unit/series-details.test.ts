@@ -71,8 +71,14 @@ describe("series details: which dimensions are shown", () => {
     expect(valueLabel('1/4"')).toBe('1/4"');
   });
 
-  it("starts on the first tab and lowest pressure with nothing chosen", () => {
+  it("starts on the series' starting model with nothing chosen", () => {
     const v = dimensionsView(d, {}, {});
+    expect(v.tab).toBe("Straight");
+    expect(v.filter).toBe("20000psi");
+  });
+
+  it("starts on the first tab and lowest pressure when the series sets no start", () => {
+    const v = dimensionsView({ ...d, start: undefined }, {}, {});
     expect(v.tab).toBe("Straight");
     expect(v.filter).toBe("10000psi");
   });
@@ -85,7 +91,7 @@ describe("series details: which dimensions are shown", () => {
 
   it("ignores a pick the tab doesn't offer", () => {
     const v = dimensionsView(d, {}, { tab: "Straight", filter: "999psi" });
-    expect(v.filter).toBe("10000psi");
+    expect(v.filter).toBe("20000psi");
   });
 
   it("splits tube and NPT female models into a switch, one shown at a time", () => {

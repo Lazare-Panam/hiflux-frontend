@@ -5,18 +5,19 @@ import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import type { Dimensions } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
-import { BRAND, CARD_RADIUS, CONTROL_RADIUS, LINE, MONO, TINT, cardSx } from "../configurator/styles";
+import { BRAND, CARD_RADIUS, CONTROL_RADIUS, LINE, MONO, TINT, innerCardSx } from "../configurator/styles";
 import { dimensionsView, isPickedRow, valueLabel, type LocalPicks } from "./dimensionsLogic";
 import SizeTable from "./SizeTable";
 import UnderlineTabs from "./UnderlineTabs";
 
-/** White framed box that fits a photo or drawing inside it. */
-const imageBoxSx = { border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS, bgcolor: "#fff", height: { xs: 240, md: 300 }, display: "flex", alignItems: "center", justifyContent: "center", p: 1.5 } as const;
-const imageSx = { maxWidth: "100%", maxHeight: "100%", objectFit: "contain" } as const;
+// White framed box for the dimension drawing. Every drawing gets the same height, so single drawings and the wider
+// "normal + panel" pairs come out the same scale (HIFLUX's GIFs are small,
+// so this height is about as far as they enlarge before blurring).
+const imageBoxSx = { border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS, bgcolor: "#fff", display: "flex", justifyContent: "center", p: { xs: 2, md: 3 } } as const;
+const imageSx = { height: { xs: 220, md: 290 }, width: "auto", maxWidth: "100%", objectFit: "contain" } as const;
 
 type Props = {
-  /** Band colour, set by SeriesDetails. */
-  bg: string;
+  /** The family's dimension data. */
   dims: Dimensions;
   /** The configurator's current choices. */
   selection: Record<string, string>;
@@ -34,7 +35,7 @@ type Props = {
  * maker publishes no sizes for show "Dimensions on request".
  * Which tab, chip and drawing to show is decided in dimensionsLogic.ts.
  */
-export default function DimensionsTable({ dims, bg, selection, onSelect, onPickModel }: Props) {
+export default function DimensionsTable({ dims, selection, onSelect, onPickModel }: Props) {
   const { tabOption, filterOption, sizeOption } = dims;
   const [local, setLocal] = useState<LocalPicks>({});
   const { tab, filters, filter, groups, shown, onRequest } = dimensionsView(dims, selection, local);
@@ -52,15 +53,14 @@ export default function DimensionsTable({ dims, bg, selection, onSelect, onPickM
   };
 
   return (
-    <DetailSection bg={bg} eyebrow="Sizes" title={dims.title} sub={dims.sub}>
-
-      <Box sx={cardSx}>
+    <DetailSection eyebrow="Sizes" title={dims.title} sub={dims.sub}>
+      <Box sx={innerCardSx}>
         <UnderlineTabs label={tabOption} items={dims.tabs} value={tab} onChange={pickTab} />
 
         <Box sx={{ p: { xs: 2, md: 3.5 } }}>
           {/* Pressure chips */}
           <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1, mb: 3 }}>
-            <Typography sx={{ fontSize: "0.8rem", fontWeight: 700, color: "text.secondary", mr: 0.5 }}>{filterOption}</Typography>
+            <Typography sx={{ fontSize: "0.8rem", fontWeight: 700, color: "text.secondary", mr: 0.5, width: { xs: "100%", sm: "auto" } }}>{filterOption}</Typography>
             {filters.map((f) => {
               const on = f === filter;
               return (
@@ -79,7 +79,7 @@ export default function DimensionsTable({ dims, bg, selection, onSelect, onPickM
           </Box>
 
           {groups.length > 1 && (
-            <Box role="tablist" aria-label="Connection" sx={{ display: "inline-flex", flexWrap: "wrap", gap: 0.5, p: 0.5, mb: 2.5, borderRadius: "6px", bgcolor: TINT, border: `1px solid ${LINE}` }}>
+            <Box role="tablist" aria-label="Connection" sx={{ display: { xs: "grid", sm: "inline-flex" }, flexWrap: "wrap", gap: 0.5, p: 0.5, mb: 2.5, borderRadius: "6px", bgcolor: TINT, border: `1px solid ${LINE}` }}>
               {groups.map((g) => {
                 const on = g === shown;
                 return (
@@ -90,7 +90,7 @@ export default function DimensionsTable({ dims, bg, selection, onSelect, onPickM
                     role="tab"
                     aria-selected={on}
                     onClick={() => setLocal((l) => ({ ...l, group: g.key }))}
-                    sx={{ border: 0, borderRadius: "4px", px: 1.75, py: 0.9, cursor: "pointer", fontFamily: "inherit", fontWeight: 700, fontSize: "0.86rem", bgcolor: on ? "#fff" : "transparent", color: on ? BRAND : "text.secondary", boxShadow: on ? "0 2px 8px rgba(0,0,0,0.08)" : "none" }}
+                    sx={{ border: 0, borderRadius: "4px", px: 1.75, py: 0.9, cursor: "pointer", fontFamily: "inherit", fontWeight: 700, fontSize: "0.86rem", textAlign: "left", bgcolor: on ? "#fff" : "transparent", color: on ? BRAND : "text.secondary", boxShadow: on ? "0 2px 8px rgba(0,0,0,0.08)" : "none" }}
                   >
                     {g.label}
                   </Box>
@@ -102,16 +102,9 @@ export default function DimensionsTable({ dims, bg, selection, onSelect, onPickM
           <Box sx={{ display: "grid", gap: 4 }}>
             {shown && (
               <Box sx={{ display: "grid", gap: 2 }}>
-                {/* Photo and drawing side by side (as on HIFLUX's spec pages); the drawing fills the row when there is no photo. */}
-                <Box sx={{ display: "grid", gap: { xs: 1.5, md: 2.5 }, gridTemplateColumns: { xs: "1fr", sm: shown.photo ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)" } }}>
-                  {shown.photo && (
-                    <Box sx={imageBoxSx}>
-                      <Box component="img" src={shown.photo} alt={shown.drawing.alt.replace(" dimension drawing", "")} loading="lazy" sx={imageSx} />
-                    </Box>
-                  )}
-                  <Box sx={imageBoxSx}>
-                    <Box component="img" src={shown.drawing.src} alt={shown.drawing.alt} loading="lazy" sx={imageSx} />
-                  </Box>
+                {/* Only the dimension drawing: the model's photo is the page's main photo, on the left. */}
+                <Box sx={imageBoxSx}>
+                  <Box component="img" src={shown.drawing.src} alt={shown.drawing.alt} loading="lazy" sx={imageSx} />
                 </Box>
                 {shown.drawing.notes && (
                   <Box component="ul" sx={{ m: 0, pl: 2.25, color: "text.secondary", fontSize: "0.86rem", lineHeight: 1.7 }}>
@@ -140,14 +133,20 @@ export default function DimensionsTable({ dims, bg, selection, onSelect, onPickM
             )}
           </Box>
 
-          {/* What the letters mean, once for every drawing. */}
-          <Box sx={{ mt: 3, pt: 2.5, borderTop: `1px solid ${LINE}`, color: "text.secondary", fontSize: "0.8rem", lineHeight: 1.7 }}>
-            <Box sx={{ display: "flex", flexWrap: "wrap", columnGap: 3, rowGap: 0.5 }}>
-              {dims.legend.map((n) => (
-                <span key={n}>{n}</span>
-              ))}
+          {/* What the letters mean, once for every drawing: a tinted key so it reads as part of the drawing. */}
+          <Box sx={{ mt: 3, p: { xs: 2, md: 2.5 }, bgcolor: TINT, border: `1px solid ${LINE}`, borderLeft: `3px solid ${BRAND}`, borderRadius: CONTROL_RADIUS, fontSize: "0.82rem", lineHeight: 1.6 }}>
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(auto-fit, minmax(220px, 1fr))" }, gap: 1.25 }}>
+              {dims.legend.map((n) => {
+                const [key, ...rest] = n.split(":");
+                return (
+                  <Box key={n} sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
+                    <Box component="span" sx={{ flexShrink: 0, minWidth: 30, textAlign: "center", px: 0.75, py: 0.1, bgcolor: BRAND, color: "#fff", fontFamily: MONO, fontWeight: 700, fontSize: "0.75rem", borderRadius: CONTROL_RADIUS }}>{key.trim()}</Box>
+                    <Box component="span" sx={{ color: "text.primary" }}>{rest.join(":").trim()}</Box>
+                  </Box>
+                );
+              })}
             </Box>
-            <Box sx={{ mt: 0.75 }}>{dims.notes.join(" ")}</Box>
+            <Box sx={{ mt: 1.75, pt: 1.5, borderTop: `1px dashed ${LINE}`, color: "text.secondary", fontSize: "0.78rem" }}>{dims.notes.join(" ")}</Box>
           </Box>
         </Box>
       </Box>

@@ -33,28 +33,24 @@ export type PartNumberGuide = {
   segments: PartNumberSegment[];
 };
 
-/** One body type (or other variant) shown as a photo card. */
+/** One body type (or other variant): its code, what it does, its photo and flow drawing. */
 export type TypeCard = {
   /** The configurator value it stands for, e.g. "Straight" (picks it when clicked). */
   value: string;
   /** Part number code, e.g. "-S". */
   code: string;
-  name: string;
   description: string;
   image: string;
-  /** Optional flow diagram drawn next to the photo. */
+  /** The pressure stamped on the valve in `image`, as a configurator value (e.g. "60000psi"). */
+  imageRating?: string;
+  /** Flow-pattern drawing, shown with the picked type's note and in the part-number guide. */
   flowImage?: string;
 };
 
-/** "Body types": a card per type, tied to one configurator option. */
+/** The body types, tied to one configurator option. */
 export type TypeCards = {
   /** The configurator option the cards pick, e.g. "Body Type". */
   option: string;
-  title: string;
-  /** One line under the title. */
-  sub?: string;
-  /** What the product is, for photo alt text, e.g. "needle valve". */
-  noun: string;
   items: TypeCard[];
 };
 
@@ -106,11 +102,17 @@ export type Dimensions = {
   filterOption: string;
   /** The configurator option shown as its own column, e.g. "Tube Size". */
   sizeOption: string;
+  /**
+   * The model shown before the visitor picks anything, in the Dimensions tab
+   * and as the page photo, e.g. { "Body Type": "Straight", "Pressure Rating": "20000psi" }.
+   * Without it, the first tab and lowest pressure.
+   */
+  start?: Record<string, string>;
   /** What the letters mean, e.g. "H: Height when fully closed". */
   legend: string[];
   notes: string[];
   drawings: Record<string, DimensionDrawing>;
-  /** Photo key -> image URL, shown next to the drawing. */
+  /** Photo key -> image URL: the page's main photo for the model the Dimensions tab is on. */
   photos?: Record<string, string>;
   rows: DimensionRow[];
 };
@@ -139,7 +141,6 @@ export type Structure = {
   /** Tabs pick this configurator option, e.g. "Body Type". */
   tabOption: string;
   drawings: StructureDrawing[];
-  notes?: string[];
 };
 
 /** Icon names the FAQ can use (mapped to icons in SeriesFaq.tsx). */

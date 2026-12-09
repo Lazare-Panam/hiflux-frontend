@@ -9,6 +9,7 @@
 import { Box } from "@mui/material";
 import Image from "next/image";
 import { BLUE } from "@/theme/brand";
+import type { Palette } from "@/app/Landing/studioBackdropSvg";
 
 // Studio backdrops (Schwer-style product photography look). Each one is its
 // own "lighting setup": coloured light from a different side, a soft diagonal
@@ -91,17 +92,19 @@ const STUDIO_BG = [
 export type StudioTone = number;
 
 /**
- * Pick a lighting setup by position. Steps by 2 through the six setups so
- * neighbours always differ in colour and light direction, like Schwer's tiles.
+ * THE STUDIO COLOUR RULE, used everywhere (category tiles, home page, cutaways, series photo):
+ * colours go in this fixed order and repeat, so every colour gets an equal share and
+ * two neighbours are never the same colour. Item 1 blue, 2 green, 3 warm, 4 lavender, 5 blue…
  */
-// Blue, warm, blue, warm… (cool setups 1/4/2, warm setups 0/3).
-/** Three-colour cycle (Hiflux palette): blue, warm, lavender, blue, warm, lavender… */
+export const STUDIO_ORDER: Palette[] = ["blue", "green", "warm", "lavender"];
+export const paletteAt = (i: number): Palette => STUDIO_ORDER[i % STUDIO_ORDER.length];
+
+/** The rule above as lighting setups (same colours; repeats of a colour vary the light direction). */
 export const toneAt3 = (i: number): StudioTone => {
-  const sets = [[1, 4, 2], [0, 3], [6, 7]];
-  const set = sets[i % 3];
-  return set[Math.floor(i / 3) % set.length];
+  const sets = [[1, 4, 2], [8], [0, 3], [6, 7]]; // blue, green, warm, lavender
+  const set = sets[i % sets.length];
+  return set[Math.floor(i / sets.length) % set.length];
 };
-export const toneAt = (i: number): StudioTone => (i % 2 === 0 ? [1, 4, 2][(i / 2) % 3] : [0, 3][((i - 1) / 2) % 2]);
 
 /**
  * Product image on a studio backdrop with a soft floor glow and reflection.
@@ -193,9 +196,9 @@ const REFLECT = {
 // brown shadows and warm reflections, cool floors cool ones.
 const FLOOR_TINT: Record<string, { rgb: string; reflect: string }> = {
   warm: { rgb: "125,70,30", reflect: "sepia(0.55) saturate(1.7) hue-rotate(-8deg)" },
-  warmBlue: { rgb: "125,70,30", reflect: "sepia(0.5) saturate(1.6) hue-rotate(-8deg)" },
   blue: { rgb: "35,65,115", reflect: "sepia(0.25) hue-rotate(175deg) saturate(1.3)" },
   lavender: { rgb: "70,60,125", reflect: "sepia(0.25) hue-rotate(205deg) saturate(1.2)" },
+  green: { rgb: "45,95,60", reflect: "sepia(0.25) hue-rotate(60deg) saturate(1.1)" },
 };
 
 function FloorShadow({ left, width, top, tint = "warm" }: { left: string; width: string; top: string; tint?: string }) {
@@ -208,13 +211,14 @@ function FloorShadow({ left, width, top, tint = "warm" }: { left: string; width:
   );
 }
 
-function Placed({ src, slot, sizes, tint = "warm" }: { src: string; slot: (typeof SLOTS)[number]; sizes: string; tint?: string }) {
+/** One part standing on the studio floor: contact shadow, the photo, and its fading reflection. */
+export function Placed({ src, slot, sizes, tint = "warm", alt = "" }: { src: string; slot: (typeof SLOTS)[number]; sizes: string; tint?: string; alt?: string }) {
   const bottom = `calc(${slot.top} + ${slot.height})`;
   return (
     <>
       <FloorShadow left={slot.left} width={slot.width} top={bottom} tint={tint} />
       <Box sx={{ position: "absolute", left: slot.left, width: slot.width, top: slot.top, height: slot.height }}>
-        <Image src={src} alt="" fill quality={90} sizes={sizes} style={{ objectFit: "contain", objectPosition: "center bottom", mixBlendMode: "multiply", filter: CLEAN }} />
+        <Image src={src} alt={alt} fill quality={90} sizes={sizes} style={{ objectFit: "contain", objectPosition: "center bottom", mixBlendMode: "multiply", filter: CLEAN }} />
       </Box>
       <Box aria-hidden sx={{ position: "absolute", left: slot.left, width: slot.width, top: slot.top, height: slot.height }}>
         <Image src={src} alt="" fill sizes={sizes} style={{ objectFit: "contain", objectPosition: "center bottom", mixBlendMode: "multiply", filter: `${CLEAN} blur(1.4px) ${(FLOOR_TINT[tint] ?? FLOOR_TINT.warm).reflect}`, ...REFLECT }} />
@@ -238,7 +242,7 @@ export function StudioGroup({
 }: {
   srcs: string[];
   tone: StudioTone;
-  /** Backdrop override, e.g. "warmBlue" (the /products hero); otherwise from the tone. */
+  /** Backdrop override, e.g. "warm" (the category heroes); otherwise from the tone. */
   palette?: Palette;
   height: number | Record<string, number | string> | string;
   tag?: string;
@@ -282,9 +286,9 @@ export function StudioGroup({
 // Hiflux palette): one dominant colour, a soft silk fold, a light bloom and a
 // glossy floor. Pre-rendered images from Landing/studioBackdropSvg.tsx; drawing the
 // SVG blurs live made scrolling stutter.
-export type Palette = "warm" | "blue" | "lavender" | "warmBlue";
-// Map the older tone numbers (0–7) onto palettes.
-const PALETTE_FOR_TONE: Record<number, Palette> = { 0: "warm", 3: "warm", 5: "warm", 1: "blue", 2: "blue", 4: "blue", 6: "lavender", 7: "lavender" };
+export type { Palette };
+// Map the tone numbers (lighting setups 0–8) onto palettes.
+const PALETTE_FOR_TONE: Record<number, Palette> = { 0: "warm", 3: "warm", 5: "warm", 1: "blue", 2: "blue", 4: "blue", 6: "lavender", 7: "lavender", 8: "green" };
 const HORIZONS = [58, 62, 66];
 
 export function StudioBackdrop({ palette, horizon = 60 }: { palette: Palette; horizon?: number }) {
@@ -312,7 +316,7 @@ export function StudioShowcase({ srcs, children }: { srcs: string[]; children: R
   const parts = Array.from(new Set(srcs.filter(Boolean))).slice(0, SHELF.length);
   return (
     <Box sx={{ position: "relative", overflow: "hidden", bgcolor: "#F6F2EE" }}>
-      <StudioBackdrop palette="warmBlue" horizon={62} />
+      <StudioBackdrop palette="warm" horizon={62} />
       <Box sx={{ position: "relative", zIndex: 1 }}>{children}</Box>
       {/* Shelf (tablet and up) */}
       <Box aria-hidden sx={{ position: "relative", maxWidth: 1240, mx: "auto", height: { sm: 210, md: 270 }, px: 2, display: { xs: "none", sm: "block" } }}>
@@ -323,12 +327,12 @@ export function StudioShowcase({ srcs, children }: { srcs: string[]; children: R
           return (
             <Box key={src}>
               {/* contact shadow where the part meets the table */}
-              <FloorShadow left={`${r.x - 5.5}%`} width="11%" top={`${r.base}%`} tint="warmBlue" />
+              <FloorShadow left={`${r.x - 5.5}%`} width="11%" top={`${r.base}%`} tint="warm" />
               <Box sx={{ ...box, top: `${r.base - r.h}%` }}>
                 <Image src={src} alt="" fill quality={90} sizes="(max-width: 600px) 40vw, 26vw" style={img} />
               </Box>
               <Box sx={{ ...box, top: `${r.base - r.h}%` }}>
-                <Image src={src} alt="" fill quality={75} sizes="(max-width: 600px) 25vw, 13vw" style={{ ...img, ...REFLECT, filter: `${CLEAN} blur(1.6px) ${FLOOR_TINT.warmBlue.reflect}` }} />
+                <Image src={src} alt="" fill quality={75} sizes="(max-width: 600px) 25vw, 13vw" style={{ ...img, ...REFLECT, filter: `${CLEAN} blur(1.6px) ${FLOOR_TINT.warm.reflect}` }} />
               </Box>
             </Box>
           );

@@ -2,22 +2,24 @@
 
 import { useState } from "react";
 import { Box } from "@mui/material";
-import Image from "next/image";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import { PRODUCT_STAGE } from "@/theme/brand";
-import { CARD_RADIUS } from "./styles";
+import { Placed, STUDIO_ORDER, StudioBackdrop, type Palette } from "@/app/Common/studio";
 
 /**
- * The big product photo; hovering zooms in where the mouse is.
+ * The big product photo on a studio backdrop whose colour follows the
+ * visitor's choices (it fades between colours); hovering zooms in where the mouse is.
  * Its own component so the many mouse-move updates re-render only the image.
  */
 export default function ZoomImage({
   src,
   alt,
+  palette,
   onOpen,
 }: {
   src: string;
   alt: string;
+  palette: Palette;
   onOpen: () => void;
 }) {
   const [hovering, setHovering] = useState(false);
@@ -41,33 +43,32 @@ export default function ZoomImage({
       aria-label="Zoom image"
       sx={{
         position: "relative",
-        borderRadius: CARD_RADIUS,
         background: PRODUCT_STAGE,
-        aspectRatio: "1 / 1",
+        aspectRatio: { xs: "4 / 3", md: "2 / 1" },
         overflow: "hidden",
         cursor: "zoom-in",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        p: { xs: 4, md: 7 },
         "&:hover .zoom-hint": { opacity: 1 },
       }}
     >
-      <Image
-        src={src}
-        alt={alt}
-        width={500}
-        height={500}
-        style={{
-          objectFit: "contain",
-          width: "100%",
-          height: "100%",
-          mixBlendMode: "multiply",
+      {/* The part stands on the studio floor (shadow and reflection, as on the category tiles). The whole
+          scene zooms, backdrop included: the photo's white blends away only against a backdrop in the same layer. */}
+      <Box
+        sx={{
+          position: "absolute",
+          inset: 0,
           transformOrigin: origin,
           transform: hovering ? "scale(2)" : "scale(1)",
           transition: hovering ? "transform 0.08s ease-out" : "transform 0.25s ease",
         }}
-      />
+      >
+        {/* Every colour is laid down once and the picked one faded in, so a new choice cross-fades */}
+        {STUDIO_ORDER.map((p) => (
+          <Box key={p} aria-hidden sx={{ position: "absolute", inset: 0, opacity: p === palette ? 1 : 0, transition: "opacity 0.5s ease" }}>
+            <StudioBackdrop palette={p} horizon={62} />
+          </Box>
+        ))}
+        <Placed src={src} alt={alt} slot={{ left: "6%", width: "88%", top: "5%", height: "76%" }} sizes="(max-width: 900px) 90vw, 40vw" tint={palette} />
+      </Box>
       <Box
         className="zoom-hint"
         sx={{

@@ -2,6 +2,10 @@
  * The cutaway drawings' data shape and label-placing maths (no React), so it
  * can be tested (tests/unit/cutaway-layout.test.ts).
  */
+import { STUDIO_ORDER } from "@/app/Common/studio";
+
+/** One studio colour per part (backdrop and its list thumbnail): the site-wide studio colour rule. */
+export const TONES = STUDIO_ORDER;
 
 /** marks: [x%, y%, side] per part (same order as parts), taken from where HIFLUX's own
  *  catalogue callouts point; side 1 = label to the right, -1 = left.

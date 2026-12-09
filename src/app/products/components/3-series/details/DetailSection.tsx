@@ -1,27 +1,22 @@
-import { Box } from "@mui/material";
-import SectionHeader from "@/app/products/components/shared/SectionHeader";
-import Wide from "@/app/products/components/shared/Wide";
+import { Box, Typography } from "@mui/material";
+import { EYEBROW } from "@/app/products/components/shared/PageHero";
+import { BRAND } from "../configurator/styles";
 
 type Props = {
-  /** Band colour; SeriesDetails alternates white and grey. */
-  bg: string;
   eyebrow: string;
   title: React.ReactNode;
   sub?: React.ReactNode;
   children: React.ReactNode;
 };
 
-/**
- * One full-width band on the series page, laid out like the category pages:
- * shared site width, eyebrow + heading + intro line, then the content.
- */
-export default function DetailSection({ bg, eyebrow, title, sub, children }: Props) {
+/** One tab of the series page's detail panel: eyebrow, heading, intro line, then the content. */
+export default function DetailSection({ eyebrow, title, sub, children }: Props) {
   return (
-    <Box component="section" sx={{ bgcolor: bg, py: { xs: 6, md: 8 } }}>
-      <Wide>
-        <SectionHeader eyebrow={eyebrow} title={title} sub={sub} />
-        {children}
-      </Wide>
+    <Box component="section">
+      <Typography sx={{ ...EYEBROW, color: BRAND }}>{eyebrow}</Typography>
+      <Typography component="h2" sx={{ fontWeight: 700, fontSize: { xs: "1.3rem", md: "1.45rem" }, lineHeight: 1.2, mt: 0.5 }}>{title}</Typography>
+      {sub && <Typography sx={{ color: "text.secondary", fontSize: "0.92rem", lineHeight: 1.6, mt: 0.75, maxWidth: 720 }}>{sub}</Typography>}
+      <Box sx={{ mt: { xs: 2.25, md: 2.5 } }}>{children}</Box>
     </Box>
   );
 }

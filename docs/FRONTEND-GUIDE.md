@@ -365,32 +365,43 @@ Categories don't get their own folders: a category's wording lives in
 `3-series/configurator/SeriesConfigurator.tsx`. It keeps the state; its rules
 are in `configuratorLogic.ts` next to it.
 
-**Series detail sections** (under the configurator) are in
-`3-series/details/`. `SeriesDetails.tsx` sets their order (Overview, Body Types,
-Dimensions, Inside The Valve, Technical Attributes, How To Read The Part
-Number, FAQ), alternates the band colour (light blue `PANEL_BLUE`, white...)
-and puts the brand-blue `QuoteBand.tsx` just before the FAQ. The FAQ
-reuses the site-wide `FaqSection`, and `ConfiguratorSeriesPage.tsx` outputs
-the same questions as FAQPage schema. Corners come from `CARD_RADIUS` (8px,
-cards) and `CONTROL_RADIUS` (the site's 3px, buttons and chips) in
-`configurator/styles.ts`; the product photo column is sticky on desktop. The product area uses the
-category hero's look (light gradient, 700-weight title with a short blue bar,
-blue stat figures), and `SectionNav.tsx` is the sticky brand-blue "on this page" menu
-built from the same section list (anchors such as `#dimensions`). On phones the
-Body Types cards show one at a time and slide on by themselves
-(`useCardSlider.ts`, reusable for any sideways row, with `SliderDots.tsx`);
-each card's `FlowThumb.tsx` opens its flow pattern in `ZoomDialog`. Each section is
-wrapped in `DetailSection.tsx`, which uses the site's shared `Wide` width and
-`SectionHeader` (eyebrow + heading + intro), so the page looks like the
-category pages. The whole series page uses `Wide`, not its own width. Components there only lay things out; the
-Dimensions rules (which tab, pressure and drawing to show for the
-configurator's choices) are plain functions in `dimensionsLogic.ts` (the
-size table itself is `SizeTable.tsx`), unit
-tested in `tests/unit/series-details.test.ts`. Their data is per product family, not per series, in
-`products/data/seriesDetails/`: one folder per family (`needleValve/`, its
-dimensions split by body type in `needleValve/dimensions/`),
-`index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)`
-is the only function the page calls. The data is shaped like a future API
+**Series detail tabs** (beside the configurator) are in `3-series/details/`.
+The product area is two columns. Left: title, the photo with the key figures in
+one line under it, then the configurator and price, followed by the trust tiles.
+Right: `DetailPanel.tsx`, a full-height tab panel with the datasheet pinned at its
+foot (`DocLinks.tsx`); the Specification tab also holds "About This Range"
+(`OverviewAndFeatures.tsx`). It stays in view on desktop while
+the left column scrolls (phones see it after the left column). `detailTabs.tsx`
+sets the tabs and their order (Dimensions, Inside The Valve, Specification,
+Part Numbers) and skips tabs without data; hidden tabs stay
+in the page for search engines. Each tab is wrapped in `DetailSection.tsx`
+(eyebrow, heading, intro line). Below both columns come the brand-blue
+`QuoteBand.tsx` and the FAQ (site-wide `FaqSection`; `ConfiguratorSeriesPage.tsx`
+outputs the same questions as FAQPage schema). Corners come from `CARD_RADIUS`
+(8px, cards) and `CONTROL_RADIUS` (the site's 3px, buttons and chips) in
+`configurator/styles.ts`. A family's body types (`types` in its data) are not a
+tab: the configurator's Body Type chips show each type's part-number code, the
+picked type's description appears under them, and the main photo switches to
+that type (`typeNotes` / `typePhoto` in `configuratorLogic.ts`).
+The main photo is the model the Dimensions tab is on (`modelPhoto`; a family's
+`start` sets the model shown before anything is picked). It stands on a studio
+backdrop whose colour follows the body type (`photoPalette`).
+
+**Studio colour rule.** Every studio backdrop (category tiles, home page,
+cutaways, series photo) takes its colour from `STUDIO_ORDER` / `paletteAt` in
+`Common/studio.tsx`: blue, green, warm, lavender, repeating, so each colour gets
+an equal share and neighbours never match. Don't hand-pick colours. The
+backdrops are pre-rendered images in `public/studio/<palette>-<58|62|66>.webp`,
+drawn from `Landing/studioBackdropSvg.tsx`; a new colour needs its three images.
+The whole series page uses the shared `Wide` width. Components there only lay
+things out; the Dimensions rules (which tab, pressure and drawing to show for
+the configurator's choices) are plain functions in `dimensionsLogic.ts` (the
+size table itself is `SizeTable.tsx`), unit tested in
+`tests/unit/series-details.test.ts`. Their data is per product family, not per
+series, in `products/data/seriesDetails/`: one folder per family
+(`needleValve/`, its dimensions split by body type in `needleValve/dimensions/`),
+`index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
+the only function the page calls. The data is shaped like a future API
 response (`types.ts`), so moving it to the backend means changing that one
 function to fetch it.
 
