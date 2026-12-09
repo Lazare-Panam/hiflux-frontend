@@ -1,0 +1,160 @@
+/**
+ * Extra detail sections for a series page (below the configurator), written
+ * to the shape a future backend endpoint will return, e.g.
+ *   GET /api/SeriesProduct/categories/{id}/details  ->  SeriesDetails
+ * Keep everything here plain JSON (strings, numbers, arrays) so the backend
+ * can send the same object and the page components stay unchanged.
+ *
+ * Details belong to a product family (all needle valves share one part
+ * number guide, all check valves another...), not to a single series.
+ */
+
+/** One code that can sit in a position of the part number. */
+export type CodeOption = {
+  /** The characters, e.g. "20" or "-S". */
+  code: string;
+  /** What they mean, e.g. "20,000 psi". */
+  meaning: string;
+};
+
+/** One position of the part number, e.g. "Pressure". */
+export type PartNumberSegment = {
+  label: string;
+  /** The code used in the example part number. */
+  code: string;
+  /** Every code this family uses in this position (the example's included). */
+  options: CodeOption[];
+};
+
+/** "How to read the part number" for a family. */
+export type PartNumberGuide = {
+  /** A real part number from the range, e.g. "NV20VS04-S". */
+  example: string;
+  segments: PartNumberSegment[];
+};
+
+/** One body type (or other variant) shown as a photo card. */
+export type TypeCard = {
+  /** The configurator value it stands for, e.g. "Straight" (picks it when clicked). */
+  value: string;
+  /** Part number code, e.g. "-S". */
+  code: string;
+  name: string;
+  description: string;
+  image: string;
+  /** Optional flow diagram drawn next to the photo. */
+  flowImage?: string;
+};
+
+/** "Body types": a card per type, tied to one configurator option. */
+export type TypeCards = {
+  /** The configurator option the cards pick, e.g. "Body Type". */
+  option: string;
+  title: string;
+  /** One line under the title. */
+  sub?: string;
+  /** What the product is, for photo alt text, e.g. "needle valve". */
+  noun: string;
+  items: TypeCard[];
+};
+
+/** Sizes of one model, as printed in the maker's table (mm). */
+export type DimensionSize = {
+  /** Port type code, e.g. "H1504". */
+  port: string;
+  cv?: string;
+  orifice: string;
+  /** Block thickness. */
+  block: string;
+  /** Letter on the drawing -> size, e.g. { A: "50", H: "118.2" }. */
+  dims: Record<string, string>;
+};
+
+/** One model in the dimensions table. */
+export type DimensionRow = {
+  partNumber: string;
+  /** Its configurator values, e.g. { "Body Type": "Straight", "Tube Size": "1/4\"" }. */
+  match: Record<string, string>;
+  /** Key into Dimensions.drawings; absent with `size` when the maker publishes none. */
+  drawing?: string;
+  /** Key into Dimensions.photos: the maker's photo for this model's group. */
+  photo?: string;
+  size?: DimensionSize;
+  /**
+   * false when the configurator can't build this model yet, so its row isn't
+   * clickable (needle valve NPT female models: docs/BACKEND-HANDOVER.md A7).
+   */
+  configurable?: boolean;
+};
+
+export type DimensionDrawing = {
+  src: string;
+  alt: string;
+  /** Group heading, shown when one choice has several drawings (e.g. "NPT Female Connection"). */
+  label?: string;
+  notes?: string[];
+};
+
+/** "Dimensions": drawings and size tables that follow the configurator. */
+export type Dimensions = {
+  title: string;
+  sub?: string;
+  /** Tabs pick this configurator option, e.g. "Body Type". */
+  tabOption: string;
+  tabs: { value: string; label: string }[];
+  /** Second filter (chips), e.g. "Pressure Rating". */
+  filterOption: string;
+  /** The configurator option shown as its own column, e.g. "Tube Size". */
+  sizeOption: string;
+  /** What the letters mean, e.g. "H: Height when fully closed". */
+  legend: string[];
+  notes: string[];
+  drawings: Record<string, DimensionDrawing>;
+  /** Photo key -> image URL, shown next to the drawing. */
+  photos?: Record<string, string>;
+  rows: DimensionRow[];
+};
+
+/** A labelled part on a structure drawing and what it does. */
+export type StructurePart = {
+  /** As printed on the drawing, so readers can match them. */
+  name: string;
+  text: string;
+};
+
+/** One structure (cutaway) drawing, per value of the tab option. */
+export type StructureDrawing = {
+  /** Configurator value, e.g. "Straight". */
+  value: string;
+  label: string;
+  src: string;
+  alt: string;
+  parts: StructurePart[];
+};
+
+/** "Inside The Valve": labelled cutaway per body type. */
+export type Structure = {
+  title: string;
+  sub?: string;
+  /** Tabs pick this configurator option, e.g. "Body Type". */
+  tabOption: string;
+  drawings: StructureDrawing[];
+  notes?: string[];
+};
+
+/** Icon names the FAQ can use (mapped to icons in SeriesFaq.tsx). */
+export type FaqIcon = "body" | "connection" | "material" | "mount" | "quote" | "certificate" | "help";
+
+/** One question and its plain-text answer. */
+export type FaqEntry = { q: string; a: string; icon: FaqIcon };
+
+/** Questions about the family, shown last on the page and as FAQPage schema. */
+export type SeriesFaq = { title: string; items: FaqEntry[] };
+
+export type SeriesDetails = {
+  partNumber?: PartNumberGuide;
+  types?: TypeCards;
+  dimensions?: Dimensions;
+  structure?: Structure;
+  faq?: SeriesFaq;
+};

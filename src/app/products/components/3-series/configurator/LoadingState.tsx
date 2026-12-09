@@ -1,6 +1,7 @@
 import { Box, CircularProgress, Typography } from "@mui/material";
 import { SERIES_SEO, seriesHeading } from "./seriesSeo";
-import { BRAND, MAXW } from "./styles";
+import { BRAND } from "./styles";
+import Wide from "@/app/products/components/shared/Wide";
 
 /** Full-height centred message (errors, "not found"). */
 export function Centered({ children }: { children: React.ReactNode }) {
@@ -26,7 +27,7 @@ export function Message({ children }: { children: React.ReactNode }) {
  */
 export function LoadingState({ seriesId }: { seriesId: string }) {
   return (
-    <Box sx={{ maxWidth: MAXW, mx: "auto", px: { xs: 2, md: 4 }, pt: { xs: 4, md: 6 } }}>
+    <Wide sx={{ pt: { xs: 4, md: 6 } }}>
       <Typography component="h1" sx={{ fontSize: { xs: "2.3rem", md: "3.2rem" }, fontWeight: 800, lineHeight: 1.02, letterSpacing: "-0.03em" }}>
         {seriesHeading(seriesId)}
       </Typography>
@@ -38,6 +39,6 @@ export function LoadingState({ seriesId }: { seriesId: string }) {
       <Centered>
         <CircularProgress sx={{ color: BRAND }} />
       </Centered>
-    </Box>
+    </Wide>
   );
 }

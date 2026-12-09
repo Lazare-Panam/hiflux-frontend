@@ -1,34 +1,29 @@
 import { Box, Typography } from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import type { SeriesCategory } from "@/api/useSeriesCatalog";
-import SectionTitle from "./SectionTitle";
-import { BRAND } from "./styles";
+import DetailSection from "../details/DetailSection";
+import { BRAND, CARD_RADIUS, LINE } from "./styles";
 
-/** "Overview" text and the ticked "Key features" list, under the photo. */
-export default function OverviewAndFeatures({ category }: { category: SeriesCategory }) {
+/**
+ * "About This Range": the series' overview text as the intro line, then its
+ * key features as one row of equal tiles (both from the API).
+ */
+export default function OverviewAndFeatures({ category, bg }: { category: SeriesCategory; bg: string }) {
+  const features = category.keyFeatures ?? [];
   return (
-    <Box sx={{ mt: { xs: 5, md: 6 } }}>
-      {category.description && (
-        <Box>
-          <SectionTitle>Overview</SectionTitle>
-          <Typography sx={{ color: "text.secondary", fontSize: "1.02rem", lineHeight: 1.8, mb: 4 }}>{category.description}</Typography>
-        </Box>
-      )}
-      {category.keyFeatures && category.keyFeatures.length > 0 && (
-        <Box>
-          <SectionTitle>Key features</SectionTitle>
-          <Box sx={{ display: "grid", gap: 1.25 }}>
-            {category.keyFeatures.map((feat, i) => (
-              <Box key={i} sx={{ display: "flex", gap: 1.5, alignItems: "center" }}>
-                <Box sx={{ width: 26, height: 26, borderRadius: "50%", bgcolor: BRAND, display: "grid", placeItems: "center", flexShrink: 0 }}>
-                  <CheckIcon sx={{ fontSize: 15, color: "#fff" }} />
-                </Box>
-                <Typography sx={{ fontSize: "0.95rem", fontWeight: 500 }}>{feat}</Typography>
+    <DetailSection bg={bg} eyebrow="Overview" title="About This Range" sub={category.description}>
+      {features.length > 0 && (
+        <Box component="ul" aria-label="Key features" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: { xs: 1.25, md: 2 }, gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", md: `repeat(${Math.min(features.length, 5)}, minmax(0, 1fr))` } }}>
+          {features.map((feat) => (
+            <Box component="li" key={feat} sx={{ display: "flex", alignItems: "center", gap: 1.5, p: { xs: 1.75, md: 2.25 }, bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS, borderTop: `3px solid ${BRAND}` }}>
+              <Box sx={{ width: 28, height: 28, borderRadius: "50%", bgcolor: BRAND, display: "grid", placeItems: "center", flexShrink: 0 }}>
+                <CheckIcon sx={{ fontSize: 16, color: "#fff" }} />
               </Box>
-            ))}
-          </Box>
+              <Typography sx={{ fontSize: "0.95rem", fontWeight: 700, lineHeight: 1.35 }}>{feat}</Typography>
+            </Box>
+          ))}
         </Box>
       )}
-    </Box>
+    </DetailSection>
   );
 }

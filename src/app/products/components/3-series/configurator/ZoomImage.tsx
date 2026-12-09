@@ -5,6 +5,7 @@ import { Box } from "@mui/material";
 import Image from "next/image";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import { PRODUCT_STAGE } from "@/theme/brand";
+import { CARD_RADIUS } from "./styles";
 
 /**
  * The big product photo; hovering zooms in where the mouse is.
@@ -40,7 +41,7 @@ export default function ZoomImage({
       aria-label="Zoom image"
       sx={{
         position: "relative",
-        borderRadius: "28px",
+        borderRadius: CARD_RADIUS,
         background: PRODUCT_STAGE,
         aspectRatio: "1 / 1",
         overflow: "hidden",

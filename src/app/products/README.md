@@ -11,12 +11,15 @@ products/
 ├── components/
 │   ├── 1-all-products/   pieces of page 1
 │   ├── 2-category/       pieces of page 2 (new-design/, old-design/, series-grid/ ...)
-│   ├── 3-series/         pieces of page 3 (configurator/ for option-button series)
+│   ├── 3-series/         pieces of page 3 (configurator/ for option-button series, details/ for the sections under it)
 │   ├── 4-all-models/     pieces of page 4
 │   ├── 5-one-model/      pieces of page 5
 │   └── shared/           used by several pages
 │
 └── data/                 our own wording and settings (FAQs, downloads, copy ...)
+    └── seriesDetails/    data for the series detail sections, one folder per family
+                          (needleValve/, its dimensions split by body type), until the
+                          backend serves it (docs/BACKEND-HANDOVER.md B1)
 ```
 
 Folders in `[square brackets]` are addresses: they only hold `page.tsx`.

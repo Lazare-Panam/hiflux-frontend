@@ -22,9 +22,14 @@ import { FRAME_SX } from "./frame";
 import EnquirySent from "./EnquirySent";
 import FormField from "./FormField";
 
-export default function ContactForm({ initialPart }: { initialPart?: string }) {
-  // "Request quote" in the shop links here as /contact?part=XYZ: prefilled.
-  const [fields, setFields] = useState<Fields>({ ...EMPTY, productOrPartNumber: (initialPart ?? "").slice(0, 150) });
+export default function ContactForm({ initialPart, initialMessage }: { initialPart?: string; initialMessage?: string }) {
+  // "Request a quote" buttons link here as /contact?part=XYZ (the shop) or
+  // /contact?part=XYZ&spec=... (series configurator): both prefilled.
+  const [fields, setFields] = useState<Fields>({
+    ...EMPTY,
+    productOrPartNumber: (initialPart ?? "").slice(0, MAX.productOrPartNumber),
+    message: (initialMessage ?? "").slice(0, MAX.message),
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   // Honeypot: real visitors never see or fill this; bots usually do.
   const [website, setWebsite] = useState("");

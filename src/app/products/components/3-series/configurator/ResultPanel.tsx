@@ -5,13 +5,15 @@ import { Box, Button, Skeleton, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCartOutlined";
+import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
 import type { ConfiguratorState } from "@/api/useSeriesCatalog";
-import { BRAND } from "./styles";
+import { BRAND, CARD_RADIUS, CONTROL_RADIUS, TINT } from "./styles";
 import { viewModelsLabel } from "@/app/products/components/shared/modelCount";
 
 /**
  * The light-blue box under the options: the finished part number and price
- * (or how many models still match), plus "Add to cart" and "View all models".
+ * (or how many models still match), "Add to cart" or "Request a quote" (the
+ * enquiry form, filled in with this model), and "View all models".
  */
 export default function ResultPanel({
   config,
@@ -20,6 +22,7 @@ export default function ResultPanel({
   justAdded,
   onAddToCart,
   variantsHref,
+  quoteHref,
 }: {
   config: ConfiguratorState;
   loading: boolean;
@@ -27,10 +30,12 @@ export default function ResultPanel({
   justAdded: boolean;
   onAddToCart: () => void;
   variantsHref: string;
+  /** Enquiry form with this model filled in. */
+  quoteHref: string;
 }) {
   const resolved = config.resolved;
   return (
-    <Box sx={{ mt: 1, p: { xs: 2.5, md: 3 }, borderRadius: "20px", bgcolor: "#F3F8FC" }}>
+    <Box sx={{ mt: 1, p: { xs: 2.5, md: 3 }, borderRadius: CARD_RADIUS, bgcolor: TINT }}>
       {loading ? (
         <Box>
           <Skeleton animation="wave" variant="text" width={110} height={14} />
@@ -44,7 +49,7 @@ export default function ResultPanel({
           </Typography>
           {resolved ? (
             <>
-              <Typography sx={{ fontFamily: "monospace", fontSize: { xs: "1.2rem", md: "1.45rem" }, fontWeight: 700, wordBreak: "break-all" }}>{resolved.partNumber}</Typography>
+              <Typography sx={{ fontFamily: "monospace", fontSize: { xs: "1.2rem", md: "1.45rem" }, fontWeight: 700, color: BRAND, wordBreak: "break-all" }}>{resolved.partNumber}</Typography>
               <Typography sx={{ color: "text.secondary", fontSize: "0.82rem", mt: 0.5 }}>{resolved.specs.map((sp) => sp.value).join(" · ")}</Typography>
               <Typography sx={{ fontWeight: 800, fontSize: "1.5rem", mt: 1.5 }}>
                 {resolved.price != null ? `£${resolved.price.toFixed(2)}` : <Box component="span" sx={{ fontSize: "0.9rem", fontWeight: 500, color: "text.secondary" }}>Price on request</Box>}
@@ -67,20 +72,30 @@ export default function ResultPanel({
           variant="contained"
           disableElevation
           startIcon={justAdded ? <CheckIcon /> : <ShoppingCartIcon />}
-          sx={{ textTransform: "none", fontWeight: 800, borderRadius: "999px", bgcolor: justAdded ? "#2e7d32" : BRAND, py: 1.4, "&:hover": { bgcolor: justAdded ? "#2e7d32" : "#005a94" } }}
+          sx={{ textTransform: "none", fontWeight: 800, borderRadius: CONTROL_RADIUS, bgcolor: justAdded ? "#2e7d32" : BRAND, py: 1.4, "&:hover": { bgcolor: justAdded ? "#2e7d32" : "#005a94" } }}
         >
           {justAdded ? "Added to cart" : "Add to cart"}
         </Button>
         <Button
           component={NextLink}
-          href={variantsHref}
+          href={quoteHref}
           variant="outlined"
-          endIcon={<ArrowForwardIcon />}
-          sx={{ textTransform: "none", fontWeight: 700, borderRadius: "999px", py: 1.4, borderColor: "rgba(0,0,0,0.2)", color: "text.primary", bgcolor: "#fff", "&:hover": { borderColor: BRAND, bgcolor: "#fff" } }}
+          startIcon={<RequestQuoteOutlinedIcon />}
+          sx={{ textTransform: "none", fontWeight: 700, borderRadius: CONTROL_RADIUS, py: 1.4, borderColor: "rgba(0,0,0,0.2)", color: "text.primary", bgcolor: "#fff", "&:hover": { borderColor: BRAND, bgcolor: "#fff" } }}
         >
-          {viewModelsLabel(config.totalCount)}
+          Request A Quote
         </Button>
       </Box>
+      <Button
+        component={NextLink}
+        href={variantsHref}
+        fullWidth
+        variant="outlined"
+        endIcon={<ArrowForwardIcon />}
+        sx={{ mt: 1.25, textTransform: "none", fontWeight: 700, borderRadius: CONTROL_RADIUS, py: 1.4, borderColor: "rgba(0,114,188,0.35)", color: BRAND, bgcolor: "rgba(0,114,188,0.06)", "&:hover": { borderColor: BRAND, bgcolor: "rgba(0,114,188,0.1)" } }}
+      >
+        {viewModelsLabel(config.totalCount)}
+      </Button>
     </Box>
   );
 }

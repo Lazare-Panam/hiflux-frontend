@@ -1,23 +1,20 @@
 import { Box } from "@mui/material";
-import SectionTitle from "./SectionTitle";
-import { MAXW } from "./styles";
+import DetailSection from "../details/DetailSection";
+import { BRAND, LINE, TINT, cardSx } from "./styles";
 
-/** Light-blue band at the bottom: a two-column table of every attribute. */
-export default function TechnicalAttributes({ rows }: { rows: [string, string][] }) {
-  if (rows.length === 0) return null;
+/** Two-column table of every attribute of the series. */
+export default function TechnicalAttributes({ rows, bg }: { rows: [string, string][]; bg: string }) {
   return (
-    <Box sx={{ bgcolor: "#F3F8FC", py: { xs: 7, md: 10 } }}>
-      <Box sx={{ maxWidth: MAXW, mx: "auto", px: { xs: 3, md: 6 } }}>
-        <SectionTitle>Technical attributes</SectionTitle>
-        <Box sx={{ borderRadius: "20px", overflow: "hidden", bgcolor: "#fff", boxShadow: "0 12px 40px rgba(0,0,0,0.06)", display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: 4, px: { xs: 0, md: 2 } }}>
-          {rows.map(([label, value]) => (
-            <Box key={label} sx={{ display: "flex", gap: 2, px: { xs: 2.5, md: 1.5 }, py: 1.75, borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
-              <Box sx={{ width: { xs: 120, sm: 190 }, flexShrink: 0, fontSize: "0.85rem", color: "text.secondary" }}>{label}</Box>
-              <Box sx={{ fontSize: "0.88rem", fontWeight: 600 }}>{value}</Box>
-            </Box>
-          ))}
-        </Box>
+    <DetailSection bg={bg} eyebrow="Specification" title="Technical Attributes" sub="Everything this series covers, across all its models.">
+      <Box sx={{ ...cardSx, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
+        {rows.map(([label, value], i) => (
+          // Light blue on every other pair of cells, so the two columns read as rows.
+          <Box key={label} sx={{ display: "flex", gap: 2, px: { xs: 2.5, md: 3 }, py: 1.75, borderBottom: { xs: i === rows.length - 1 ? "none" : `1px solid ${LINE}`, md: i >= rows.length - (rows.length % 2 || 2) ? "none" : `1px solid ${LINE}` }, borderLeft: { md: i % 2 ? `1px solid ${LINE}` : "none" }, bgcolor: { xs: i % 2 ? TINT : "#fff", md: Math.floor(i / 2) % 2 ? TINT : "#fff" } }}>
+            <Box sx={{ width: { xs: 120, sm: 190 }, flexShrink: 0, fontSize: "0.85rem", fontWeight: 700, color: BRAND }}>{label}</Box>
+            <Box sx={{ fontSize: "0.88rem", fontWeight: 600 }}>{value}</Box>
+          </Box>
+        ))}
       </Box>
-    </Box>
+    </DetailSection>
   );
 }

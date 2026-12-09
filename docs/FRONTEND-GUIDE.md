@@ -365,6 +365,36 @@ Categories don't get their own folders: a category's wording lives in
 `3-series/configurator/SeriesConfigurator.tsx`. It keeps the state; its rules
 are in `configuratorLogic.ts` next to it.
 
+**Series detail sections** (under the configurator) are in
+`3-series/details/`. `SeriesDetails.tsx` sets their order (Overview, Body Types,
+Dimensions, Inside The Valve, Technical Attributes, How To Read The Part
+Number, FAQ), alternates the band colour (light blue `PANEL_BLUE`, white...)
+and puts the brand-blue `QuoteBand.tsx` just before the FAQ. The FAQ
+reuses the site-wide `FaqSection`, and `ConfiguratorSeriesPage.tsx` outputs
+the same questions as FAQPage schema. Corners come from `CARD_RADIUS` (8px,
+cards) and `CONTROL_RADIUS` (the site's 3px, buttons and chips) in
+`configurator/styles.ts`; the product photo column is sticky on desktop. The product area uses the
+category hero's look (light gradient, 700-weight title with a short blue bar,
+blue stat figures), and `SectionNav.tsx` is the sticky "on this page" menu
+built from the same section list (anchors such as `#dimensions`). Each section is
+wrapped in `DetailSection.tsx`, which uses the site's shared `Wide` width and
+`SectionHeader` (eyebrow + heading + intro), so the page looks like the
+category pages. The whole series page uses `Wide`, not its own width. Components there only lay things out; the
+Dimensions rules (which tab, pressure and drawing to show for the
+configurator's choices) are plain functions in `dimensionsLogic.ts` (the
+size table itself is `SizeTable.tsx`), unit
+tested in `tests/unit/series-details.test.ts`. Their data is per product family, not per series, in
+`products/data/seriesDetails/`: one folder per family (`needleValve/`, its
+dimensions split by body type in `needleValve/dimensions/`),
+`index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)`
+is the only function the page calls. The data is shaped like a future API
+response (`types.ts`), so moving it to the backend means changing that one
+function to fetch it.
+
+**Data held for the backend:** everything the website keeps in its own files
+until the backend has it (and every fix over wrong API data) is listed in
+`docs/BACKEND-HANDOVER.md`. Add to it whenever you add such data.
+
 **`products/data/`** holds our own wording and settings. `categories.ts` has
 `categoryLabel()` to turn `"high-pressure-valves"` into its proper name, and
 `seriesSummary.ts` works out each series' models, prices and ratings for many

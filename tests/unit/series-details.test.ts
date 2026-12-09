@@ -1,0 +1,161 @@
+import { describe, expect, it } from "vitest";
+import { seriesDetailsFor } from "@/app/products/data/seriesDetails";
+import { dimensionsView, isPickedRow, valueLabel } from "@/app/products/components/3-series/details/dimensionsLogic";
+
+// Every series with a part number guide: the example must be made of its
+// segments' codes, and each segment's code must be one of its options.
+const SERIES = ["ndl-ultra-100k"];
+
+describe("series details: part number guide", () => {
+  for (const id of SERIES) {
+    const guide = seriesDetailsFor(id)?.partNumber;
+    it(`${id} has a guide`, () => expect(guide).toBeDefined());
+    if (!guide) continue;
+    it(`${id}: example is the segments' codes joined`, () => {
+      expect(guide.segments.map((s) => s.code).join("")).toBe(guide.example);
+    });
+    it(`${id}: each code is one of its options, with no repeats`, () => {
+      for (const s of guide.segments) {
+        const codes = s.options.map((o) => o.code);
+        expect(codes).toContain(s.code);
+        expect(new Set(codes).size).toBe(codes.length);
+      }
+    });
+  }
+  it("unknown series has no details", () => expect(seriesDetailsFor("no-such-series")).toBeUndefined());
+});
+
+describe("series details: type cards", () => {
+  it("ndl-ultra-100k: each card's code is a Body option of the part number guide", () => {
+    const d = seriesDetailsFor("ndl-ultra-100k");
+    const bodyCodes = d?.partNumber?.segments.find((s) => s.label === "Body")?.options.map((o) => o.code) ?? [];
+    for (const t of d?.types?.items ?? []) expect(bodyCodes).toContain(t.code);
+    expect(d?.types?.items.length).toBe(bodyCodes.length);
+  });
+});
+
+describe("series details: dimensions", () => {
+  const d = seriesDetailsFor("ndl-ultra-100k")?.dimensions;
+  it("ndl-ultra-100k has dimensions", () => expect(d).toBeDefined());
+  if (!d) return;
+  it("every model is listed once", () => {
+    const ids = d.rows.map((r) => r.partNumber);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+  it("every drawing a row uses exists, and rows with sizes have one", () => {
+    for (const r of d.rows) {
+      if (r.size) expect(r.drawing).toBeDefined();
+      if (r.drawing) expect(d.drawings[r.drawing]).toBeDefined();
+    }
+  });
+  it("every row has a tab, a filter value and a size value", () => {
+    const tabs = d.tabs.map((t) => t.value);
+    for (const r of d.rows) {
+      expect(tabs).toContain(r.match[d.tabOption]);
+      expect(r.match[d.filterOption]).toBeTruthy();
+      expect(r.match[d.sizeOption]).toBeTruthy();
+    }
+  });
+  it("each part number's body code matches its body type", () => {
+    const codeOf = Object.fromEntries((seriesDetailsFor("ndl-ultra-100k")?.types?.items ?? []).map((t) => [t.value, t.code]));
+    for (const r of d.rows) expect(r.partNumber.endsWith(codeOf[r.match[d.tabOption]])).toBe(true);
+  });
+});
+
+describe("series details: which dimensions are shown", () => {
+  const d = seriesDetailsFor("ndl-ultra-100k")!.dimensions!;
+  const ids = (rows: { partNumber: string }[]) => rows.map((r) => r.partNumber);
+
+  it("formats pressures for the chips", () => {
+    expect(valueLabel("15000psi")).toBe("15,000 psi");
+    expect(valueLabel('1/4"')).toBe('1/4"');
+  });
+
+  it("starts on the first tab and lowest pressure with nothing chosen", () => {
+    const v = dimensionsView(d, {}, {});
+    expect(v.tab).toBe("Straight");
+    expect(v.filter).toBe("10000psi");
+  });
+
+  it("follows the configurator over the visitor's own picks", () => {
+    const v = dimensionsView(d, { "Body Type": "Angle", "Pressure Rating": "30000psi" }, { tab: "Straight", filter: "60000psi" });
+    expect(v.tab).toBe("Angle");
+    expect(v.filter).toBe("30000psi");
+  });
+
+  it("ignores a pick the tab doesn't offer", () => {
+    const v = dimensionsView(d, {}, { tab: "Straight", filter: "999psi" });
+    expect(v.filter).toBe("10000psi");
+  });
+
+  it("splits tube and NPT female models into a switch, one shown at a time", () => {
+    const v = dimensionsView(d, { "Body Type": "Straight", "Pressure Rating": "15000psi" }, {});
+    expect(v.groups.map((g) => g.label)).toEqual(['Tube Connection, 1/8" – 3/8"', 'NPT Female Connection, 1/8" – 1/2"']);
+    expect(v.shown?.key).toBe(v.groups[0].key);
+    expect(ids(v.shown!.rows).every((p) => p.startsWith("NV15"))).toBe(true);
+  });
+
+  it("opens the group holding the picked size, else the visitor's choice", () => {
+    const sel = { "Body Type": "Straight", "Pressure Rating": "15000psi" };
+    const npt = dimensionsView(d, sel, {}).groups[1].key;
+    expect(dimensionsView(d, sel, { group: npt }).shown?.key).toBe(npt);
+    expect(ids(dimensionsView(d, { ...sel, "Tube Size": '1/2"' }, {}).shown!.rows)).toContain("NVNVS08-S");
+  });
+
+  it("lists models without sizes as on request, not in a table", () => {
+    const v = dimensionsView(d, { "Body Type": "Straight", "Pressure Rating": "30000psi" }, {});
+    expect(ids(v.onRequest)).toEqual(["NV30VS16-S"]);
+    expect(v.groups.flatMap((g) => ids(g.rows))).not.toContain("NV30VS16-S");
+  });
+
+  it("marks only the NPT female models (not in the configurator yet) as not clickable", () => {
+    const off = d.rows.filter((r) => r.configurable === false).map((r) => r.partNumber);
+    expect(off).toHaveLength(12);
+    expect(off.every((p) => p.startsWith("NVN"))).toBe(true);
+  });
+
+  it("highlights a row only once a size is chosen, and only the matching one", () => {
+    const row = d.rows.find((r) => r.partNumber === "NV15VS04-S")!;
+    expect(isPickedRow(d, row, { "Body Type": "Straight", "Pressure Rating": "15000psi" })).toBe(false);
+    expect(isPickedRow(d, row, { "Body Type": "Straight", "Pressure Rating": "15000psi", "Tube Size": '1/4"' })).toBe(true);
+    expect(isPickedRow(d, row, { "Body Type": "Angle", "Tube Size": '1/4"' })).toBe(false);
+  });
+});
+
+
+describe("series details: inside the valve", () => {
+  const details = seriesDetailsFor("ndl-ultra-100k")!;
+  const s = details.structure!;
+
+  it("has one drawing per body type, using the configurator's values", () => {
+    const bodies = details.types!.items.map((t) => t.value);
+    expect(s.tabOption).toBe(details.types!.option);
+    expect(s.drawings.map((d) => d.value)).toEqual(bodies);
+  });
+
+  it("names every part once per drawing, each with an explanation", () => {
+    for (const d of s.drawings) {
+      const names = d.parts.map((p) => p.name);
+      expect(new Set(names).size, d.value).toBe(names.length);
+      expect(d.parts.every((p) => p.text.length > 20), d.value).toBe(true);
+    }
+  });
+});
+
+describe("series details: faq", () => {
+  const faq = seriesDetailsFor("ndl-ultra-100k")!.faq!;
+
+  it("has unique questions, each answered", () => {
+    const qs = faq.items.map((f) => f.q);
+    expect(new Set(qs).size).toBe(qs.length);
+    expect(faq.items.every((f) => f.a.length > 30)).toBe(true);
+  });
+
+  it("follows the copy rules: no unconfirmed temperatures, certificates on request, no regulating stem", () => {
+    const text = faq.items.map((f) => `${f.q} ${f.a}`).join(" ");
+    expect(text).not.toMatch(/°C|°F|temperature/i);
+    expect(text).not.toMatch(/regulating/i);
+    expect(text).not.toMatch(/certificates? (are )?(included|supplied) with/i);
+    expect(faq.items.find((f) => f.icon === "certificate")!.a).toMatch(/on request/i);
+  });
+});

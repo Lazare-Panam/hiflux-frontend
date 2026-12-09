@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import axiosClient from "./axiosClient";
+import { withCategoryFixes } from "./seriesCategoryFixes";
 
 // Re-exported for existing importers; defined in a plain module so server
 // components (the product-page redirect) can use it too.
@@ -64,7 +65,7 @@ export const fetchSeriesCategories = async (): Promise<SeriesCategory[]> => {
   const { data } = await axiosClient.get<SeriesCategory[]>(
     `/api/SeriesProduct/categories`,
   );
-  return data;
+  return data.map(withCategoryFixes);
 };
 
 // Resolve a series by its stable Category.Name (the id is whatever the DB

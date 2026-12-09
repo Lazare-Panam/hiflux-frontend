@@ -2,10 +2,13 @@ import { describe, it, expect } from "vitest";
 import type { ConfiguratorOption, SeriesCategory } from "@/api/useSeriesCatalog";
 import {
   choicesFromQuery,
+  shownSelection,
   toggleChoice,
   optionRange,
   specStats,
+  tidyPsi,
   technicalAttributes,
+  quoteHref,
 } from "@/app/products/components/3-series/configurator/configuratorLogic";
 
 const opt = (name: string, values: string[]): ConfiguratorOption => ({
@@ -52,6 +55,17 @@ describe("optionRange", () => {
   });
 });
 
+describe("tidyPsi", () => {
+  it("writes a psi range once, with thousands separators", () => {
+    expect(tidyPsi("10000psi – 150000psi")).toBe("10,000 – 150,000 psi");
+    expect(tidyPsi("60,000 psi")).toBe("60,000 psi");
+  });
+  it("leaves other text and null alone", () => {
+    expect(tidyPsi('1/8" – 1"')).toBe('1/8" – 1"');
+    expect(tidyPsi(null)).toBeNull();
+  });
+});
+
 describe("specStats and technicalAttributes", () => {
   const options = [opt("Pressure Rating", ["60,000 psi"])];
   it("only keeps boxes that have a value", () => {
@@ -65,5 +79,54 @@ describe("specStats and technicalAttributes", () => {
       ["Design", "Rising stem"],
       ["Pressure Rating", "60,000 psi"],
     ]);
+  });
+});
+
+describe("shownSelection", () => {
+  const withAvailable = (name: string, values: [string, boolean][]): ConfiguratorOption => ({
+    ...opt(name, []),
+    values: values.map(([value, available]) => ({ value, available })),
+  });
+  const options = [
+    withAvailable("Pressure Rating", [["15000psi", false], ["150000psi", true]]),
+    withAvailable("Stem", [["Vee", true]]),
+    withAvailable("Tube Size", [['1/4"', false], ['3/8"', true]]),
+    withAvailable("Body Type", [["Straight", true], ["3-Way 2 Stem", true]]),
+  ];
+
+  it("adds options left with one possible value", () => {
+    expect(shownSelection(options, { "Pressure Rating": "150000psi" })).toEqual({
+      "Pressure Rating": "150000psi",
+      Stem: "Vee",
+      "Tube Size": '3/8"',
+    });
+  });
+
+  it("never overrides the visitor's own pick", () => {
+    expect(shownSelection(options, { "Tube Size": '1/4"' })["Tube Size"]).toBe('1/4"');
+  });
+
+  it("leaves options with several possible values open", () => {
+    expect(shownSelection(options, {})["Body Type"]).toBeUndefined();
+  });
+});
+
+describe("quoteHref", () => {
+  const read = (href: string) => new URLSearchParams(href.split("?")[1]);
+
+  it("fills the part number and the full specification for a finished model", () => {
+    const href = quoteHref("Ultra High Pressure Needle Valves", "NV10VS08-T", { "Pressure Rating": "10000psi", "Tube Size": '1/2"' });
+    expect(href.startsWith("/contact?")).toBe(true);
+    const q = read(href);
+    expect(q.get("part")).toBe("NV10VS08-T");
+    expect(q.get("spec")).toContain("Please quote NV10VS08-T (Ultra High Pressure Needle Valves).");
+    expect(q.get("spec")).toContain('Specification: Pressure Rating: 10000psi, Tube Size: 1/2".');
+    expect(q.get("spec")).toContain("Quantity: ");
+  });
+
+  it("uses the series name while no model is finished", () => {
+    const q = read(quoteHref("Needle Valves", null, {}));
+    expect(q.get("part")).toBe("Needle Valves");
+    expect(q.get("spec")).not.toContain("Specification");
   });
 });

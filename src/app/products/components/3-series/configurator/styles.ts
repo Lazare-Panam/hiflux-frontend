@@ -1,7 +1,7 @@
+import { LINE, RADIUS } from "@/app/Common/ui";
+
 /** Shared look for the series configurator pieces. */
 export const BRAND = "#0072BC";
-/** Widest the page content gets. */
-export const MAXW = 1280;
 
 /** Datasheet / CAD / certificate links under the result box. */
 export const docLinkSx = {
@@ -15,3 +15,17 @@ export const docLinkSx = {
   "& svg": { color: BRAND },
   "&:hover": { color: BRAND },
 } as const;
+
+/** Corners: cards and panels, and buttons / chips (the site's square-ish 3px). */
+export const CARD_RADIUS = "8px";
+export const CONTROL_RADIUS = RADIUS;
+
+/** Part numbers and codes. */
+export const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
+/** Hairline borders and dividers (the site-wide one). */
+export { LINE };
+/** Light blue fill for table headers and switches. */
+export const TINT = "#F3F8FC";
+
+/** White card holding a section's content, as on the category pages. */
+export const cardSx = { borderRadius: CARD_RADIUS, border: `1px solid ${LINE}`, bgcolor: "#fff", boxShadow: "0 8px 24px rgba(0,40,90,0.06)", overflow: "hidden" } as const;

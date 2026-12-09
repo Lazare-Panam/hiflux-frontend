@@ -27,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ part?: string | string[] }> }) {
-  const { part } = await searchParams;
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ part?: string | string[]; spec?: string | string[] }> }) {
+  const { part, spec } = await searchParams;
   return (
     <Box sx={{ bgcolor: "background.default" }}>
       {/* ContactPage structured data — page-type signal for search engines.
@@ -52,7 +52,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             sub="Tell us what you need and we'll come back with HIFLUX part numbers, documentation and a price, usually within one working day."
           />
           <Box sx={{ display: "grid", gap: { xs: 3, md: 4 }, gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) 420px" }, alignItems: "stretch" }}>
-            <ContactForm initialPart={typeof part === "string" ? part : undefined} />
+            <ContactForm initialPart={typeof part === "string" ? part : undefined} initialMessage={typeof spec === "string" ? spec : undefined} />
             <ContactPanel />
           </Box>
         </Wide>

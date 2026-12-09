@@ -1,14 +1,18 @@
-import { Box, Typography } from "@mui/material";
+import { Box } from "@mui/material";
+import { BRAND, CARD_RADIUS, LINE } from "./styles";
 
-/** Row of boxes under the title: Pressure, Tube size, Body, Seat. */
+/**
+ * Key figures under the title (pressure, tube size, body, seat), styled like
+ * the stat card on the category pages: big blue value, grey label below.
+ */
 export default function SpecStrip({ stats }: { stats: [string, string][] }) {
   if (stats.length === 0) return null;
   return (
-    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: `repeat(${stats.length}, 1fr)` }, mt: 3.5, border: "1px solid rgba(0,0,0,0.09)", borderRadius: "16px", overflow: "hidden" }}>
-      {stats.map(([k, v], i) => (
-        <Box key={k} sx={{ px: 2, py: 1.75, borderLeft: { sm: i === 0 ? "none" : "1px solid rgba(0,0,0,0.09)" }, borderTop: { xs: i > 1 ? "1px solid rgba(0,0,0,0.09)" : "none", sm: "none" } }}>
-          <Typography sx={{ fontSize: "0.68rem", fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "text.secondary" }}>{k}</Typography>
-          <Typography sx={{ fontWeight: 800, fontSize: "0.98rem", mt: 0.25 }}>{v}</Typography>
+    <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", sm: `repeat(${stats.length}, auto)` }, mt: 3.5, bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS, boxShadow: "0 12px 32px rgba(0,40,90,0.08)", overflow: "hidden" }}>
+      {stats.map(([label, value], i) => (
+        <Box key={label} sx={{ px: { xs: 1.75, md: 2.25 }, py: { xs: 1.75, md: 2 }, borderLeft: { sm: i === 0 ? "none" : `1px solid ${LINE}` }, borderTop: { xs: i > 1 ? `1px solid ${LINE}` : "none", sm: "none" } }}>
+          <Box sx={{ fontWeight: 800, fontSize: { xs: "1.02rem", md: "1.12rem" }, color: BRAND, lineHeight: 1.2, whiteSpace: { sm: "nowrap" } }}>{value}</Box>
+          <Box sx={{ mt: 0.5, fontSize: "0.8rem", color: "text.secondary" }}>{label}</Box>
         </Box>
       ))}
     </Box>

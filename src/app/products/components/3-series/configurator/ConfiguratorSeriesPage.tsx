@@ -12,6 +12,7 @@ import { SITE_URL, seriesProductGroupLd, breadcrumbLd } from "@/app/seo/schema";
 import { categoryLabel } from "../../../data/categories";
 import SeriesConfigurator from "./SeriesConfigurator";
 import { SERIES_SEO, seriesHeading } from "./seriesSeo";
+import { seriesDetailsFor } from "@/app/products/data/seriesDetails";
 import { variantsForSchema } from "../seriesMetadata";
 
 export default async function ConfiguratorSeriesPage({ id, productId }: { id: string; productId: string }) {
@@ -42,9 +43,17 @@ export default async function ConfiguratorSeriesPage({ id, productId }: { id: st
     variants,
     variesBy: initialConfig?.options.map((o) => o.name),
   });
+  // FAQPage markup, kept identical to the visible FAQ at the bottom.
+  const faq = seriesDetailsFor(productId)?.faq;
+  const faqSchema = faq && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
   return (
     <>
       {groupSchema && <JsonLd data={groupSchema} />}
+      {faqSchema && <JsonLd data={faqSchema} />}
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", url: `${SITE_URL}/` },

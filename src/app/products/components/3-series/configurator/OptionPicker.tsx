@@ -4,7 +4,7 @@ import { Box, ButtonBase, Typography } from "@mui/material";
 import type { ConfiguratorOption } from "@/api/useSeriesCatalog";
 import { sortOptionValues } from "./optionSort";
 import type { Selection } from "./configuratorLogic";
-import { BRAND } from "./styles";
+import { BRAND, CONTROL_RADIUS } from "./styles";
 
 /**
  * "Configure your valve": a progress bar, then one row of round buttons per
@@ -56,7 +56,7 @@ export default function OptionPicker({
                     minWidth: 64,
                     px: 2.25,
                     py: 1.15,
-                    borderRadius: "999px",
+                    borderRadius: CONTROL_RADIUS,
                     fontSize: "0.9rem",
                     fontWeight: 600,
                     border: "1.5px solid",
