@@ -9,6 +9,7 @@ import { downloadsFor } from "@/app/products/data/downloads";
 import SplitHero from "@/app/products/components/2-category/new-design/sections/SplitHero";
 import SectionHeader from "@/app/products/components/shared/SectionHeader";
 import TypeIndex, { type TypeIndexItem } from "@/app/products/components/2-category/new-design/sections/TypeIndex";
+import GuideCallout from "@/app/products/components/2-category/new-design/sections/GuideCallout";
 import DownloadsSection from "@/app/products/components/2-category/new-design/sections/DownloadsSection";
 import CertificationsStrip from "@/app/products/components/shared/CertificationsStrip";
 import CategoryFaq from "@/app/products/components/2-category/new-design/sections/CategoryFaq";
@@ -106,6 +107,7 @@ export default async function CategoryView({ data, id }: { data: ProductCatalog;
               {p}
             </Typography>
           ))}
+          {editorial?.guide && <GuideCallout guide={editorial.guide} />}
           <SeriesGrid cards={cards} toned wide />
         </Wide>
       </Box>

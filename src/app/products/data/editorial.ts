@@ -37,6 +37,9 @@ export type CategoryEditorial = {
   bannerTitle?: string;
   canonical?: string;
   above?: { paragraphs: string[]; ctas: CTA[] };
+  // A guide or article worth reading before choosing, shown as a callout
+  // under the intro on the category page (internal link for SEO).
+  guide?: { eyebrow: string; title: string; text: string; cta: CTA };
   below?: EditorialBlock[];
 };
 
@@ -136,6 +139,12 @@ export const CATEGORY_EDITORIAL: Record<string, CategoryEditorial> = {
         `Cone and thread fittings in cold-formed stainless steel 316, rated from 10,000 psi to 150,000 psi, in elbow, tee and cross bodies with matched glands, collars and sleeves. Operating range −423°F (−252°C) to 1200°F (649°C).`,
       ],
       ctas: [REQUEST_QUOTE, DOWNLOAD_CATALOGUE],
+    },
+    guide: {
+      eyebrow: "Selection Guide",
+      title: "New To High Pressure Cone And Thread Fittings?",
+      text: "How the metal-to-metal seal works, how to choose glands, collars and sleeves from 10,000 to 150,000 psi, and the assembly mistakes to avoid.",
+      cta: { label: "Read The Cone And Thread Fittings Guide", href: "/news/high-pressure-cone-and-thread-fittings-guide" },
     },
   },
 
