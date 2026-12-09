@@ -366,11 +366,13 @@ Categories don't get their own folders: a category's wording lives in
 are in `configuratorLogic.ts` next to it.
 
 **Series detail tabs** (beside the configurator) are in `3-series/details/`.
-The product area is one white panel with two columns and no cards between them,
-so it reads as one piece. Left: the photo with the key figures under it, the
-configurator and price. Right: the detail tabs, then the datasheet
-(`DocLinks.tsx`); the Specification tab also holds "About This Range"
-(`OverviewAndFeatures.tsx`) and the trust tiles. The tab panel (`DetailPanel.tsx`) scrolls with the page (no scroll box of its own)
+The title sits on a studio band in the body type's colour (the photo's colour),
+which fades slowly into white with no line under it. Below, the product area is
+one white panel with two columns and no cards between them, so it reads as one
+piece. Left: the photo with the key figures under it, the configurator and
+price. Right: the detail tabs, then the datasheet (`DocLinks.tsx`) and the trust
+tiles; the Specification tab also holds "About This Range"
+(`OverviewAndFeatures.tsx`). The tab panel (`DetailPanel.tsx`) scrolls with the page (no scroll box of its own)
 and its tab row stays pinned under the header. Choices are made only in the
 configurator: the Dimensions and Inside The Valve tabs show the configured model,
 with a "Showing: Straight · 20,000 Psi" line (`ShowingFor.tsx`) linking back to it.

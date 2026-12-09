@@ -184,6 +184,8 @@ export default function SeriesConfigurator({
                 <StudioBackdrop palette={p} horizon={66} />
               </Box>
             ))}
+            {/* Melts slowly into the white below, so there is no edge between the band and the panel */}
+            <Box sx={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.6) 70%, #fff 100%)" }} />
           </Box>
           <Box sx={{ position: "relative" }}>
             <Breadcrumb category={familyLabel} categoryHref={`/products/${catalogId}`} name={heading} />
@@ -203,8 +205,8 @@ export default function SeriesConfigurator({
           </Wide>
         </Box>
 
-        {/* The panel: white, edge to edge, with a soft shadow along its top edge */}
-        <Box sx={{ bgcolor: "#fff", borderTop: `1px solid ${LINE}`, boxShadow: "0 -10px 24px -18px rgba(0,40,90,0.25)" }}>
+        {/* The panel: white, carrying on from the band's faded foot with no line between them */}
+        <Box sx={{ bgcolor: "#fff" }}>
           <Wide sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 6, md: 8 } }}>
             {/* Photo and configurator on the left, the detail tabs on the right, with no cards between them */}
             <Box
