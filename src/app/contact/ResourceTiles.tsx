@@ -6,6 +6,7 @@ import PictureAsPdfOutlinedIcon from "@mui/icons-material/PictureAsPdfOutlined";
 import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SpeedOutlinedIcon from "@mui/icons-material/SpeedOutlined";
+import { GREY_BG, LINE, RADIUS } from "@/app/Common/ui";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 const CATALOG_PDF = "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf";
@@ -53,7 +54,6 @@ export default function ResourceTiles() {
         display: "grid",
         gap: 2,
         gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" },
-        "& .MuiTypography-root": { textTransform: "none" },
       }}
     >
       {RESOURCES.map((r) => (
@@ -68,9 +68,9 @@ export default function ResourceTiles() {
               flexDirection: "column",
               gap: 1.25,
               p: 2.5,
-              borderRadius: "12px",
-              border: "1px solid rgba(15,40,70,0.08)",
-              bgcolor: "#fff",
+              borderRadius: RADIUS,
+              border: `1px solid ${LINE}`,
+              bgcolor: GREY_BG,
               textDecoration: "none",
               color: "inherit",
               transition: "transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease",
@@ -88,8 +88,8 @@ export default function ResourceTiles() {
               sx={{
                 width: 44,
                 height: 44,
-                borderRadius: "10px",
-                bgcolor: "rgba(0,114,188,0.1)",
+                borderRadius: RADIUS,
+                bgcolor: "#fff",
                 color: "primary.main",
                 display: "flex",
                 alignItems: "center",

@@ -29,7 +29,6 @@ export default function CertificationsGallery() {
           overflow: "hidden",
           bgcolor: "#fff",
           maxWidth: 820,
-          mx: "auto",
         }}
       >
         {CERT_GROUPS.map((g, i) => {

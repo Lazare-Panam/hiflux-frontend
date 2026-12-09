@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Box, Typography } from "@mui/material";
-import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
+import { Box } from "@mui/material";
+import { GREY_BG } from "@/app/Common/ui";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import ContactForm from "./ContactForm";
+import ContactHero from "./ContactHero";
+import ContactPanel from "./ContactPanel";
 import ResourceTiles from "./ResourceTiles";
-import { BLUE_BG } from "@/theme/brand";
 import JsonLd from "@/app/seo/JsonLd";
 import { contactPageLd } from "@/app/seo/schema";
 
@@ -24,27 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// What a useful enquiry covers, so the team can quote without a back-and-forth.
-const ENQUIRY_CHECKLIST = [
-  "Product type and part number, if known (e.g. needle valve, NV60VS06-T)",
-  "Working pressure (psi or bar) and temperature",
-  "Tube size and connection (e.g. 9/16\" cone and thread, 1/4\" NPT)",
-  "Media and application (e.g. hydrogen gas, hydraulic oil, process water)",
-  "Quantity and delivery location",
-  "Documentation you need (e.g. material certificates)",
-];
-
-
-const CONTENT_WIDTH = "1280px";
-const h2Sx = { fontSize: { xs: "1.3rem", md: "1.5rem" }, fontWeight: 800, color: "text.primary", mb: 0.75 } as const;
-const cardSx = {
-  bgcolor: "#fff",
-  border: "1px solid rgba(15,40,70,0.08)",
-  borderRadius: "14px",
-  p: { xs: 3, md: 4 },
-  boxShadow: "0 1px 2px rgba(15,40,70,0.04)",
-} as const;
-
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ part?: string | string[] }> }) {
   const { part } = await searchParams;
   return (
@@ -58,87 +40,34 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         })}
       />
 
-      {/* Hero: same banner as the product pages (width, sizes, gradient) */}
-      <Box
-        component="section"
-        sx={{
-          color: "#fff",
-          background: BLUE_BG,
-          px: { xs: 2, md: 4 },
-          py: { xs: 4, md: 5.5 },
-        }}
-      >
-        <Box sx={{ maxWidth: CONTENT_WIDTH, mx: "auto" }}>
-          <PageBreadcrumbs items={[{ label: "Contact Us" }]} />
-          <Typography
-            sx={{
-              color: "rgba(255,255,255,0.75)",
-              letterSpacing: "0.2em",
-              fontSize: "0.72rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              mb: 1,
-            }}
-          >
-            Contact Hiflux UK
-          </Typography>
-          <Typography
-            component="h1"
-            sx={{ fontSize: { xs: "1.8rem", md: "2.6rem" }, fontWeight: 800, lineHeight: 1.1, maxWidth: 820 }}
-          >
-            High-pressure valve quotes and technical help
-          </Typography>
-          <Typography
-            sx={{ color: "rgba(255,255,255,0.8)", fontSize: "1rem", lineHeight: 1.7, mt: 1.5, maxWidth: 760, textTransform: "none" }}
-          >
-            Send us your requirements and we&apos;ll come back with the right HIFLUX part numbers, documentation
-            and a price. Hiflux UK is an authorised UK &amp; EU distributor for HIFLUX Co., Ltd. of Korea.
-          </Typography>
-        </Box>
+      <ContactHero />
+
+      {/* Enquiry: the form on the left, contact details and what to include on the right */}
+      <Box component="section" aria-labelledby="enquiry-heading" sx={{ bgcolor: GREY_BG, py: { xs: 6, md: 8 } }}>
+        <Wide>
+          <SectionHeader
+            id="enquiry-heading"
+            eyebrow="Enquiry"
+            title="Send Your Enquiry"
+            sub="Tell us what you need and we'll come back with HIFLUX part numbers, documentation and a price, usually within one working day."
+          />
+          <Box sx={{ display: "grid", gap: { xs: 3, md: 4 }, gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) 420px" }, alignItems: "stretch" }}>
+            <ContactForm initialPart={typeof part === "string" ? part : undefined} />
+            <ContactPanel />
+          </Box>
+        </Wide>
       </Box>
 
-      <Box sx={{ bgcolor: "#f3f6fa", px: { xs: 2, md: 4 }, py: { xs: 4, md: 6 } }}>
-        <Box sx={{ maxWidth: CONTENT_WIDTH, mx: "auto", display: "grid", gap: { xs: 3, md: 4 } }}>
-          {/* What to include: first, so people gather the details before writing */}
-          <Box sx={cardSx}>
-            <Typography component="h2" sx={h2Sx}>
-              What to include in your enquiry
-            </Typography>
-            <Typography sx={{ color: "text.secondary", mb: 2.5, textTransform: "none" }}>
-              The more of these you can share, the faster we can quote.
-            </Typography>
-            <Box
-              component="ul"
-              sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.5, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, 1fr)" } }}
-            >
-              {ENQUIRY_CHECKLIST.map((item) => (
-                <Box
-                  component="li"
-                  key={item}
-                  sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", p: 1.75, borderRadius: "10px", bgcolor: "#f3f6fa", color: "text.primary", fontSize: "0.95rem", lineHeight: 1.5 }}
-                >
-                  <Box sx={{ width: 22, height: 22, flexShrink: 0, borderRadius: "50%", bgcolor: "primary.main", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.8rem", fontWeight: 800, mt: "1px" }}>
-                    ✓
-                  </Box>
-                  {item}
-                </Box>
-              ))}
-            </Box>
-          </Box>
-
-          <ContactForm initialPart={typeof part === "string" ? part : undefined} />
-
-          {/* Contact details live in the form's side panel; this row is only next steps. */}
-          <Box sx={cardSx}>
-            <Typography component="h2" sx={h2Sx}>
-              Before you enquire
-            </Typography>
-            <Typography sx={{ color: "text.secondary", mb: 2.5, textTransform: "none" }}>
-              Most questions are answered in the catalogue and our guides.
-            </Typography>
-            <ResourceTiles />
-          </Box>
-        </Box>
+      {/* Next steps: guides and the catalogue */}
+      <Box component="section" sx={{ bgcolor: "#fff", py: { xs: 6, md: 8 } }}>
+        <Wide>
+          <SectionHeader
+            eyebrow="Resources"
+            title="Before You Enquire"
+            sub="Most questions are answered in the catalogue and our guides."
+          />
+          <ResourceTiles />
+        </Wide>
       </Box>
     </Box>
   );

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Box, Typography } from "@mui/material";
-import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
-import { BLUE_BG } from "@/theme/brand";
+import { GREY_BG, LINE, RADIUS } from "@/app/Common/ui";
+import SectionHeader from "@/app/products/components/shared/SectionHeader";
+import Wide from "@/app/products/components/shared/Wide";
 import CertificationsGallery from "./CertificationsGallery";
+import CertificationsHero from "./CertificationsHero";
 
 const TITLE = "HIFLUX Certifications: ISO 9001, KS, PED & ATEX | Hiflux UK";
 const DESCRIPTION =
@@ -17,33 +19,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-const CONTENT_WIDTH = "1280px";
-
 export default function CertificationsPage() {
   return (
     <Box sx={{ bgcolor: "background.default" }}>
-      <Box component="section" sx={{ color: "#fff", background: BLUE_BG, px: { xs: 2, md: 4 }, py: { xs: 4, md: 5.5 } }}>
-        <Box sx={{ maxWidth: CONTENT_WIDTH, mx: "auto" }}>
-          <PageBreadcrumbs items={[{ label: "Certifications" }]} />
-          <Typography
-            sx={{ color: "rgba(255,255,255,0.75)", letterSpacing: "0.2em", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", mb: 1 }}
-          >
-            HIFLUX Co., Ltd.
-          </Typography>
-          <Typography component="h1" sx={{ fontSize: { xs: "1.8rem", md: "2.6rem" }, fontWeight: 800, lineHeight: 1.1, maxWidth: 820 }}>
-            Certifications
-          </Typography>
-          <Typography
-            sx={{ color: "rgba(255,255,255,0.8)", fontSize: "1rem", lineHeight: 1.7, mt: 1.5, maxWidth: 760, textTransform: "none" }}
-          >
-            Management system, product and hydrogen certificates held by the manufacturer, HIFLUX Co., Ltd. of Daejeon,
-            Korea. Select a certificate to open the full PDF.
-          </Typography>
-        </Box>
-      </Box>
+      <CertificationsHero />
 
-      <Box sx={{ bgcolor: "#f3f6fa", px: { xs: 2, md: 4 }, py: { xs: 4, md: 6 } }}>
-        <Box sx={{ maxWidth: CONTENT_WIDTH, mx: "auto" }}>
+      <Box component="section" sx={{ bgcolor: GREY_BG, py: { xs: 6, md: 8 } }}>
+        <Wide>
+          <SectionHeader
+            eyebrow="Quality"
+            title="Certified By The Manufacturer"
+            sub="Every certificate is issued to HIFLUX Co., Ltd. Select one to see its details and open the PDF."
+          />
           <CertificationsGallery />
 
           <Box
@@ -51,13 +38,13 @@ export default function CertificationsPage() {
               mt: { xs: 4, md: 5 },
               p: { xs: 2.5, md: 3 },
               bgcolor: "#fff",
-              border: "1px solid rgba(15,40,70,0.08)",
+              border: `1px solid ${LINE}`,
               borderLeft: "4px solid",
               borderLeftColor: "primary.main",
-              borderRadius: "12px",
+              borderRadius: RADIUS,
             }}
           >
-            <Typography component="h2" sx={{ fontWeight: 800, fontSize: "1.05rem", color: "text.primary", mb: 0.75, textTransform: "none" }}>
+            <Typography component="h2" sx={{ fontWeight: 700, fontSize: "1.05rem", color: "text.primary", mb: 0.75 }}>
               Check the scope before you rely on a certificate
             </Typography>
             <Typography sx={{ color: "text.secondary", fontSize: "0.92rem", lineHeight: 1.7, textTransform: "none" }}>
@@ -67,9 +54,8 @@ export default function CertificationsPage() {
               request.
             </Typography>
           </Box>
-        </Box>
+        </Wide>
       </Box>
-
     </Box>
   );
 }

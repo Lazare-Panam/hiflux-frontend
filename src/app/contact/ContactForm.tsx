@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * The enquiry card on /contact: ContactPanel (blue, left) and the form
- * (right). This file holds the form's state and sending; the rules are in
- * enquiry.ts and each input is a FormField.
+ * The enquiry form card on /contact (the section heading and the contact
+ * details panel are in page.tsx). This file holds the form's state and
+ * sending; the rules are in enquiry.ts and each input is a FormField.
  */
 import { useState } from "react";
 import { Box, Typography, Button, Alert, CircularProgress } from "@mui/material";
@@ -14,9 +14,11 @@ import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
 import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
 import axiosClient from "@/api/axiosClient";
 import { CONTACT_ENDPOINT, EMAIL, EMPTY, MAX, describeError, validate, type Fields } from "./enquiry";
-import ContactPanel from "./ContactPanel";
+import { BLUE, BLUE_DARK, LINE, PANEL_BLUE, RADIUS } from "@/app/Common/ui";
+import { FRAME_SX } from "./frame";
 import EnquirySent from "./EnquirySent";
 import FormField from "./FormField";
 
@@ -62,37 +64,29 @@ export default function ContactForm({ initialPart }: { initialPart?: string }) {
   const sending = status === "sending";
 
   return (
-    <Box
-      component="section"
-      aria-labelledby="enquiry-heading"
-      sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "380px 1fr" },
-        bgcolor: "#fff",
-        borderRadius: "16px",
-        overflow: "hidden",
-        border: "1px solid rgba(15,40,70,0.08)",
-        boxShadow: "0 2px 4px rgba(15,40,70,0.04), 0 24px 56px rgba(15,40,70,0.10)",
-        position: "relative",
-        "& .MuiTypography-root": { textTransform: "none" },
-      }}
-    >
-      <ContactPanel />
-
-      {/* Right: form */}
-      <Box sx={{ p: { xs: 3, md: 5 } }}>
-        <Typography id="enquiry-heading" component="h2" sx={{ fontSize: { xs: "1.45rem", md: "1.7rem" }, fontWeight: 800, color: "text.primary" }}>
-          Send your enquiry
-        </Typography>
-        <Typography sx={{ color: "text.secondary", mt: 0.75, mb: 3.5, fontSize: "0.98rem" }}>
-          Fill in your details and requirements. Fields marked <Box component="span" sx={{ color: "primary.main", fontWeight: 700 }}>*</Box> are required.
-        </Typography>
+    // Fills the height of the right-hand column: the message box grows so both sides end level.
+    <Box sx={{ ...FRAME_SX, p: 0, position: "relative", height: "100%", display: "flex", flexDirection: "column" }}>
+      {/* Light blue header strip */}
+      <Box sx={{ display: "flex", alignItems: "center", gap: 2, px: { xs: 3, md: 4 }, py: 2.5, bgcolor: PANEL_BLUE, borderBottom: `1px solid ${LINE}` }}>
+        <Box sx={{ width: 44, height: 44, flexShrink: 0, borderRadius: RADIUS, bgcolor: BLUE, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <RequestQuoteOutlinedIcon />
+        </Box>
+        <Box>
+          <Typography component="h3" sx={{ fontWeight: 700, fontSize: "1.2rem", color: "text.primary", lineHeight: 1.25 }}>
+            Request A Quote
+          </Typography>
+          <Typography sx={{ color: "text.secondary", fontSize: "0.9rem" }}>
+            Fill in your details and requirements. Fields marked <Box component="span" sx={{ color: "primary.main", fontWeight: 700 }}>*</Box> are required.
+          </Typography>
+        </Box>
+      </Box>
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column", p: { xs: 3, md: 4 } }}>
 
         {status === "sent" ? (
           <EnquirySent onReset={() => setStatus("idle")} />
         ) : (
-          <Box component="form" noValidate onSubmit={onSubmit}>
-            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, columnGap: 2.5, rowGap: 2.25 }}>
+          <Box component="form" noValidate onSubmit={onSubmit} sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
+            <Box sx={{ flex: 1, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gridTemplateRows: { sm: "auto auto auto 1fr" }, columnGap: 2.5, rowGap: 2.25 }}>
               <FormField label="Name" required icon={<PersonOutlineIcon />} placeholder="Jane Smith" autoComplete="name"
                 value={fields.name} onChange={set("name")} max={MAX.name} error={errors.name} />
               <FormField label="Email" required icon={<EmailOutlinedIcon />} placeholder="jane@company.com" type="email" autoComplete="email"
@@ -104,7 +98,7 @@ export default function ContactForm({ initialPart }: { initialPart?: string }) {
               <FormField label="Product or part number" hint="Optional" icon={<Inventory2OutlinedIcon />} placeholder="e.g. NV60VS06-T"
                 value={fields.productOrPartNumber} onChange={set("productOrPartNumber")} max={MAX.productOrPartNumber} wide />
               <FormField label="Message" required multiline placeholder="Pressure, tube size, media, quantity and anything else that helps us quote."
-                value={fields.message} onChange={set("message")} max={MAX.message} error={errors.message} wide
+                value={fields.message} onChange={set("message")} max={MAX.message} error={errors.message} wide grow
                 counter={`${fields.message.length} / ${MAX.message}`} />
             </Box>
 
@@ -117,7 +111,7 @@ export default function ContactForm({ initialPart }: { initialPart?: string }) {
             </Box>
 
             {status === "failed" && (
-              <Alert severity="error" sx={{ mt: 2.5, borderRadius: "10px" }}>
+              <Alert severity="error" sx={{ mt: 2.5, borderRadius: RADIUS }}>
                 Your enquiry couldn&apos;t be sent. {failure}
                 {!failure.includes(EMAIL) && (
                   <>
@@ -143,13 +137,11 @@ export default function ContactForm({ initialPart }: { initialPart?: string }) {
                   px: 3.5,
                   fontSize: "1rem",
                   fontWeight: 700,
-                  textTransform: "none",
-                  borderRadius: "10px",
-                  background: "linear-gradient(135deg, #0a84d6 0%, #0072BC 50%, #00539B 100%)",
-                  boxShadow: "0 8px 20px rgba(0,114,188,0.28)",
-                  transition: "transform 0.15s ease, box-shadow 0.15s ease",
-                  "&:hover": { transform: "translateY(-1px)", boxShadow: "0 12px 26px rgba(0,114,188,0.36)" },
-                  "&.Mui-disabled": { color: "#fff", opacity: 0.8 },
+                  borderRadius: RADIUS,
+                  bgcolor: BLUE,
+                  transition: "background-color 0.2s ease",
+                  "&:hover": { bgcolor: BLUE_DARK },
+                  "&.Mui-disabled": { color: "#fff", bgcolor: BLUE, opacity: 0.8 },
                 }}
               >
                 {sending ? "Sending…" : "Submit Enquiry"}

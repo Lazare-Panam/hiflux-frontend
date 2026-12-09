@@ -6,6 +6,7 @@
  * counter) below.
  */
 import { Box, Typography, TextField, InputAdornment } from "@mui/material";
+import { BLUE, RADIUS } from "@/app/Common/ui";
 
 export default function FormField({
   label,
@@ -15,6 +16,7 @@ export default function FormField({
   error,
   max,
   wide,
+  grow,
   multiline,
   counter,
   ...input
@@ -26,6 +28,8 @@ export default function FormField({
   error?: string;
   max: number;
   wide?: boolean;
+  /** Stretch to fill the space left in the form (the message box). */
+  grow?: boolean;
   multiline?: boolean;
   counter?: string;
   placeholder?: string;
@@ -36,7 +40,7 @@ export default function FormField({
 }) {
   const id = `enquiry-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   return (
-    <Box sx={{ gridColumn: wide ? { sm: "1 / -1" } : undefined }}>
+    <Box sx={{ gridColumn: wide ? { sm: "1 / -1" } : undefined, ...(grow && { display: "flex", flexDirection: "column" }) }}>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", mb: 0.75 }}>
         <Box component="label" htmlFor={id} sx={{ fontSize: "0.86rem", fontWeight: 700, color: "text.primary" }}>
           {label}
@@ -55,15 +59,17 @@ export default function FormField({
         slotProps={{
           htmlInput: { maxLength: max, "aria-required": required || undefined },
           input: icon
-            ? { startAdornment: <InputAdornment position="start" sx={{ color: error ? "error.main" : "#94a3b8" }}>{icon}</InputAdornment> }
+            ? { startAdornment: <InputAdornment position="start" sx={{ color: error ? "error.main" : BLUE }}>{icon}</InputAdornment> }
             : undefined,
         }}
         sx={{
+          ...(grow && { flex: 1 }),
           "& .MuiOutlinedInput-root": {
-            borderRadius: "10px",
-            bgcolor: "#f6f8fb",
+            ...(grow && { height: "100%", alignItems: "flex-start" }),
+            borderRadius: RADIUS,
+            bgcolor: "#F7FAFD",
             transition: "background-color 0.15s ease, box-shadow 0.15s ease",
-            "& fieldset": { borderColor: "transparent" },
+            "& fieldset": { borderColor: "rgba(0,114,188,0.18)" },
             "&:hover fieldset": { borderColor: "rgba(0,114,188,0.35)" },
             "&.Mui-focused": { bgcolor: "#fff", boxShadow: "0 0 0 4px rgba(0,114,188,0.12)" },
             "&.Mui-focused fieldset": { borderColor: "primary.main", borderWidth: "1.5px" },
