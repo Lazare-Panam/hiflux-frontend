@@ -366,12 +366,18 @@ Categories don't get their own folders: a category's wording lives in
 are in `configuratorLogic.ts` next to it.
 
 **Series detail tabs** (beside the configurator) are in `3-series/details/`.
-The product area is two columns. Left: title, the photo with the key figures in
-one line under it, then the configurator and price, followed by the trust tiles.
-Right: `DetailPanel.tsx`, a full-height tab panel with the datasheet pinned at its
-foot (`DocLinks.tsx`); the Specification tab also holds "About This Range"
-(`OverviewAndFeatures.tsx`). It stays in view on desktop while
-the left column scrolls (phones see it after the left column). `detailTabs.tsx`
+The product area is one white panel with two columns and no cards between them,
+so it reads as one piece. Left: the photo with the key figures under it, the
+configurator and price. Right: the detail tabs, then the datasheet
+(`DocLinks.tsx`); the Specification tab also holds "About This Range"
+(`OverviewAndFeatures.tsx`) and the trust tiles. The tab panel (`DetailPanel.tsx`) scrolls with the page (no scroll box of its own)
+and its tab row stays pinned under the header. Choices are made only in the
+configurator: the Dimensions and Inside The Valve tabs show the configured model,
+with a "Showing: Straight · 20,000 Psi" line (`ShowingFor.tsx`) linking back to it.
+The photo opens large on click (no hover zoom). Both columns use `useStickyColumn`: whichever is
+shorter (it changes with the open tab) scrolls until its bottom meets the
+window's bottom, then holds while the other carries on, so neither column ever
+shows an empty gap. `detailTabs.tsx`
 sets the tabs and their order (Dimensions, Inside The Valve, Specification,
 Part Numbers) and skips tabs without data; hidden tabs stay
 in the page for search engines. Each tab is wrapped in `DetailSection.tsx`

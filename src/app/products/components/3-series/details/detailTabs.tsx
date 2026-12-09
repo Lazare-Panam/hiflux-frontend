@@ -19,8 +19,6 @@ type Args = {
   selection: Record<string, string>;
   /** Shown under the specification table ("About This Range": overview and key features). */
   about?: React.ReactNode;
-  /** Picks a value in the configurator without scrolling (tabs). */
-  onSelect?: (option: string, value: string) => void;
   /** Picks a whole model in the configurator and scrolls to it (dimension table rows). */
   onPickModel?: (choices: Record<string, string>) => void;
 };
@@ -29,11 +27,11 @@ type Args = {
  * The tabs of the detail panel beside the configurator, in reading order: sizes, how the valve is built, the full specification and how to read
  * a part number. Tabs without data are skipped.
  */
-export function detailTabs({ details, attributes, about, selection, onSelect, onPickModel }: Args): PanelTab[] {
+export function detailTabs({ details, attributes, about, selection, onPickModel }: Args): PanelTab[] {
   const tabs: PanelTab[] = [];
   const add = (id: string, label: string, icon: SvgIconComponent, content: React.ReactNode) => tabs.push({ id, label, icon, content });
-  if (details?.dimensions) add("dimensions", details.dimensions.title, StraightenIcon, <DimensionsTable dims={details.dimensions} selection={selection} onSelect={onSelect} onPickModel={onPickModel} />);
-  if (details?.structure) add("inside", details.structure.title, BuildOutlinedIcon, <InsideTheValve structure={details.structure} selection={selection} onSelect={onSelect} />);
+  if (details?.dimensions) add("dimensions", details.dimensions.title, StraightenIcon, <DimensionsTable dims={details.dimensions} selection={selection} onPickModel={onPickModel} />);
+  if (details?.structure) add("inside", details.structure.title, BuildOutlinedIcon, <InsideTheValve structure={details.structure} selection={selection} start={details.dimensions?.start?.[details.structure.tabOption]} />);
   if (attributes.length > 0) add("specification", "Specification", ListAltOutlinedIcon, <><TechnicalAttributes rows={attributes} />{about}</>);
   if (details?.partNumber) add("part-number", "Part Numbers", TagIcon, <PartNumberGuide guide={details.partNumber} images={typeImagesByCode(details.types)} />);
   return tabs;

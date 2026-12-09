@@ -113,7 +113,7 @@ export const NEEDLE_VALVE: SeriesDetails = {
   },
   dimensions: {
     title: "Dimensions",
-    sub: "Drawing and sizes for the body type and pressure you pick; they follow the configurator above.",
+    sub: "Drawing and sizes for the model you configure.",
     tabOption: "Body Type",
     tabs: [
       { value: "Straight", label: "Straight" },

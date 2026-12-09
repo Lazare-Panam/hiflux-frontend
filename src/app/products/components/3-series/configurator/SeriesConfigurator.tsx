@@ -22,7 +22,7 @@ import { categorySlug } from "@/api/catalogSlug";
 import { seriesHeading } from "./seriesSeo";
 import { seriesPhoto } from "../../../data/seriesPhotos";
 import { CATEGORIES } from "../../../data/categories";
-import { BRAND, LINE, cardSx } from "./styles";
+import { BRAND, LINE, innerCardSx } from "./styles";
 import { HEADER_HEIGHT } from "@/app/Common/Navbar/constants";
 import { PANEL_BLUE } from "@/app/Common/ui";
 import Wide from "@/app/products/components/shared/Wide";
@@ -44,6 +44,8 @@ import UrlSelection from "./UrlSelection";
 import { LoadingState, Message } from "./LoadingState";
 import Breadcrumb from "./Breadcrumb";
 import ZoomImage from "./ZoomImage";
+import { useStickyColumn } from "./useStickyColumn";
+import { STUDIO_ORDER, StudioBackdrop } from "@/app/Common/studio";
 import ZoomDialog from "./ZoomDialog";
 import SpecStrip from "./SpecStrip";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
@@ -111,14 +113,16 @@ export default function SeriesConfigurator({
   const cfgLoading = !config && (cfgFetching || !urlRead);
 
   const toggle = (optionName: string, value: string) => setSelection((prev) => toggleChoice(prev, optionName, value));
-  // The Dimensions and Inside The Valve tabs pick a value without scrolling.
-  const selectOption = (optionName: string, value: string) => setSelection((prev) => ({ ...prev, [optionName]: value }));
   const scrollToConfigure = () => document.getElementById("configure")?.scrollIntoView({ behavior: "smooth", block: "start" });
   // A row in the Dimensions table picks that exact model.
   const pickModel = (choices: Selection) => {
     setSelection(choices);
     scrollToConfigure();
   };
+
+  // Before the early returns below: hooks must run on every render.
+  const [leftColRef, leftColSx] = useStickyColumn<HTMLDivElement>();
+  const [rightColRef, rightColSx] = useStickyColumn<HTMLDivElement>();
 
   if (!bridge) return <Message>Series not found.</Message>;
   if (catLoading || cfgLoading) return <LoadingState seriesId={seriesId} />;
@@ -143,12 +147,13 @@ export default function SeriesConfigurator({
   // Backdrop colour follows the body type (or the first option when the series has no body types).
   const typeOption = details?.types?.option ?? options[0]?.name ?? "";
   const typeOrder = details?.types?.items.map((t) => t.value) ?? options[0]?.values.map((v) => v.value) ?? [];
+  const palette = photoPalette(typeOrder, shown[typeOption] ?? details?.dimensions?.start?.[typeOption]);
   const imageAlt = resolvedSku ? `${name} — ${resolvedSku}` : name;
   const catalogId = categorySlug(bridge.catalog);
   const familyLabel = CATEGORIES.find((c) => c.id === catalogId)?.label ?? "High Pressure Products";
   const heading = seriesHeading(seriesId) ?? name;
   const quote = quoteHref(heading, resolvedSku, shown);
-  const tabs = detailTabs({ details, attributes: technicalAttributes(category, options), about: <OverviewAndFeatures category={category} />, selection: shown, onSelect: selectOption, onPickModel: pickModel });
+  const tabs = detailTabs({ details, attributes: technicalAttributes(category, options), about: <OverviewAndFeatures category={category} />, selection: shown, onPickModel: pickModel });
   const variantsHref = `/products/${catalogId}/${seriesId}/variants`;
 
   const onAddToCart = () => {
@@ -169,57 +174,87 @@ export default function SeriesConfigurator({
       <Suspense fallback={null}>
         <UrlSelection onChange={readUrl} />
       </Suspense>
-      {/* Product area: clean white. The title runs across the page above a thin blue rule; photo + configurator left, detail panel right */}
+      {/* Product area. The title sits on a studio band in the body type's colour (the same as the photo's);
+          under it one white panel runs the full width of the page: photo and configurator left, detail tabs right */}
       <Box sx={{ borderBottom: `1px solid ${LINE}` }}>
-        <Breadcrumb category={familyLabel} categoryHref={`/products/${catalogId}`} name={heading} />
-        <Wide sx={{ pt: { xs: 2.5, md: 3 }, pb: { xs: 6, md: 8 } }}>
-          <Typography sx={{ color: BRAND, letterSpacing: "0.16em", fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", mb: 1 }}>
-            Hiflux {familyLabel}
-          </Typography>
-          <Typography component="h1" sx={{ fontSize: { xs: "1.9rem", sm: "2.3rem", md: "2.7rem" }, fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.01em" }}>
-            {heading}
-          </Typography>
-          {category.design && (
-            <Typography sx={{ color: "text.secondary", fontSize: { xs: "0.98rem", md: "1.08rem" }, mt: 1.25, lineHeight: 1.6 }}>{category.design}</Typography>
-          )}
-          {/* Thin rule: a short brand-blue lead on a hairline */}
-          <Box aria-hidden sx={{ position: "relative", height: "1px", bgcolor: LINE, mt: { xs: 2.5, md: 3 }, mb: { xs: 3, md: 4 }, "&::before": { content: '""', position: "absolute", left: 0, top: -1, width: 72, height: 3, bgcolor: BRAND } }} />
-
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 4fr) minmax(0, 7fr)" }, gap: { xs: 4, md: 5 }, alignItems: "start" }}>
-            {/* Left: photo with the key specs under it, then the configurator */}
-            <Box>
-              {/* Photo and key specs as one card */}
-              <Box sx={cardSx}>
-                {image && <ZoomImage src={image} alt={imageAlt} palette={photoPalette(typeOrder, shown[typeOption] ?? details?.dimensions?.start?.[typeOption])} onOpen={() => setZoomOpen(true)} />}
-                <SpecStrip stats={specStats(category, options)} />
+        <Box sx={{ position: "relative" }}>
+          <Box aria-hidden sx={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+            {STUDIO_ORDER.map((p) => (
+              <Box key={p} sx={{ position: "absolute", inset: 0, opacity: p === palette ? 1 : 0, transition: "opacity 0.5s ease" }}>
+                <StudioBackdrop palette={p} horizon={66} />
               </Box>
-              {photoNote && (
-                <Typography sx={{ mt: 1, fontSize: "0.8rem", color: "text.secondary", display: "flex", alignItems: "center", gap: 0.75 }}>
-                  <InfoOutlinedIcon sx={{ fontSize: 16, color: BRAND }} /> {photoNote}
-                </Typography>
-              )}
-
-              <Box id="configure" sx={{ ...cardSx, mt: 3, p: { xs: 2.5, md: 3 }, scrollMarginTop: HEADER_HEIGHT + 22, borderTop: `3px solid ${BRAND}` }}>
-                <OptionPicker noun={CONFIGURE_NOUN[catalogId] ?? "product"} options={options} selection={shown} picked={selection} onToggle={toggle} notes={notes} />
-                <ResultPanel
-                  config={config}
-                  loading={isFetching}
-                  selectedCount={Object.keys(selection).length}
-                  justAdded={justAdded}
-                  onAddToCart={onAddToCart}
-                  variantsHref={variantsHref}
-                  quoteHref={quote}
-                />
-              </Box>
-              <TrustTiles />
-            </Box>
-
-            {/* Right: the detail tabs, kept in view while the left column scrolls */}
-            <Box sx={{ alignSelf: { md: "stretch" } }}>
-              <DetailPanel tabs={tabs} footer={hasDocs(category) ? <DocLinks category={category} /> : undefined} />
-            </Box>
+            ))}
           </Box>
-        </Wide>
+          <Box sx={{ position: "relative" }}>
+            <Breadcrumb category={familyLabel} categoryHref={`/products/${catalogId}`} name={heading} />
+          </Box>
+          <Wide sx={{ position: "relative", pt: { xs: 2.5, md: 3 }, pb: { xs: 4, md: 5 } }}>
+            <Typography sx={{ color: BRAND, letterSpacing: "0.16em", fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", mb: 1 }}>
+              Hiflux {familyLabel}
+            </Typography>
+            <Typography component="h1" sx={{ fontSize: { xs: "1.9rem", sm: "2.3rem", md: "2.7rem" }, fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.01em" }}>
+              {heading}
+            </Typography>
+            {category.design && (
+              <Typography sx={{ color: "text.secondary", fontSize: { xs: "0.98rem", md: "1.08rem" }, mt: 1.25, lineHeight: 1.6 }}>{category.design}</Typography>
+            )}
+            {/* Short brand-blue bar under the title */}
+            <Box aria-hidden sx={{ width: 72, height: 3, bgcolor: BRAND, mt: { xs: 2.5, md: 3 } }} />
+          </Wide>
+        </Box>
+
+        {/* The panel: white, edge to edge, with a soft shadow along its top edge */}
+        <Box sx={{ bgcolor: "#fff", borderTop: `1px solid ${LINE}`, boxShadow: "0 -10px 24px -18px rgba(0,40,90,0.25)" }}>
+          <Wide sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 6, md: 8 } }}>
+            {/* Photo and configurator on the left, the detail tabs on the right, with no cards between them */}
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 5fr) minmax(0, 7fr)" },
+                gap: { xs: 4, md: 5 },
+                alignItems: "start",
+              }}
+            >
+              {/* Each column sticks so the shorter one never leaves an empty gap (useStickyColumn) */}
+              <Box ref={leftColRef} sx={leftColSx}>
+                {/* Photo and key specs */}
+                <Box sx={innerCardSx}>
+                  {image && <ZoomImage src={image} alt={imageAlt} palette={palette} onOpen={() => setZoomOpen(true)} />}
+                  <SpecStrip stats={specStats(category, options)} />
+                </Box>
+                {photoNote && (
+                  <Typography sx={{ mt: 1, fontSize: "0.8rem", color: "text.secondary", display: "flex", alignItems: "center", gap: 0.75 }}>
+                    <InfoOutlinedIcon sx={{ fontSize: 16, color: BRAND }} /> {photoNote}
+                  </Typography>
+                )}
+
+                <Box id="configure" sx={{ mt: { xs: 3, md: 4 }, scrollMarginTop: HEADER_HEIGHT + 22 }}>
+                  <OptionPicker noun={CONFIGURE_NOUN[catalogId] ?? "product"} options={options} selection={shown} picked={selection} onToggle={toggle} notes={notes} />
+                  <ResultPanel
+                    config={config}
+                    loading={isFetching}
+                    selectedCount={Object.keys(selection).length}
+                    justAdded={justAdded}
+                    onAddToCart={onAddToCart}
+                    variantsHref={variantsHref}
+                    quoteHref={quote}
+                  />
+                </Box>
+              </Box>
+
+              {/* Right: the detail tabs, then the datasheet and trust tiles */}
+              <Box ref={rightColRef} sx={{ ...rightColSx, minWidth: 0 }}>
+                <DetailPanel tabs={tabs} />
+                {hasDocs(category) && (
+                  <Box sx={{ mt: 4 }}>
+                    <DocLinks category={category} />
+                  </Box>
+                )}
+                <TrustTiles />
+              </Box>
+            </Box>
+          </Wide>
+        </Box>
       </Box>
 
       {details?.faq && (

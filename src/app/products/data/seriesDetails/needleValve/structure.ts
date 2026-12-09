@@ -28,7 +28,7 @@ const drawing = (value: string, label: string, file: string) => ({
 
 export const NEEDLE_VALVE_STRUCTURE: Structure = {
   title: "Inside The Valve",
-  sub: "What each part does. Follows the body type you pick above.",
+  sub: "What each part does, for the body type you configure.",
   tabOption: "Body Type",
   drawings: [
     drawing("Straight", "Straight", "structure-straight.png"),

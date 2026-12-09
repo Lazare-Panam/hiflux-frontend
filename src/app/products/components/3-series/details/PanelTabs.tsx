@@ -11,7 +11,7 @@ export type PanelTabItem = { value: string; label: string; icon?: SvgIconCompone
  */
 export default function PanelTabs({ label, items, value, onChange }: { label: string; items: PanelTabItem[]; value: string | undefined; onChange: (value: string) => void }) {
   return (
-    <Box sx={{ mx: { xs: -2, md: 0 }, px: { xs: 2, md: 1.5 }, py: { xs: 1, md: 1.5 }, bgcolor: "#fff", borderBottom: `1px solid ${LINE}`, boxShadow: { xs: "0 6px 12px -10px rgba(0,40,90,0.25)", md: "none" } }}>
+    <Box sx={{ mx: { xs: -2, md: 0 }, px: { xs: 2, md: 0 }, py: { xs: 1, md: 1.5 }, bgcolor: "#fff", borderBottom: `1px solid ${LINE}`, boxShadow: { xs: "0 6px 12px -10px rgba(0,40,90,0.25)", md: "none" } }}>
       <Box role="tablist" aria-label={label} sx={{ display: { xs: "grid", sm: "flex" }, gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 0.5, p: 0.5, bgcolor: TINT, border: `1px solid ${LINE}`, borderRadius: "10px" }}>
         {items.map(({ value: v, label: text, icon: Icon }) => {
           const on = v === value;

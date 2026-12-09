@@ -5,6 +5,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import type { ConfiguratorOption } from "@/api/useSeriesCatalog";
 import { sortOptionValues } from "./optionSort";
 import type { OptionNotes, Selection } from "./configuratorLogic";
+import { valueLabel } from "../details/dimensionsLogic";
 import { BRAND, CONTROL_RADIUS, LINE, MONO, TINT } from "./styles";
 
 /**
@@ -61,7 +62,7 @@ export default function OptionPicker({
             {o.name}
             {selection[o.name] && (
               <Box component="span" sx={{ color: "text.secondary", fontWeight: 500 }}>
-                {" "}· {selection[o.name]}
+                {" "}· {valueLabel(selection[o.name])}
                 {auto && " (the only one for your other choices)"}
               </Box>
             )}
@@ -96,7 +97,7 @@ export default function OptionPicker({
                     "&:hover": available ? { borderColor: BRAND } : {},
                   }}
                 >
-                  {v.value}
+                  {valueLabel(v.value)}
                   {code && (
                     <Box component="span" className="no-caps" sx={{ ml: 1, fontFamily: MONO, fontSize: "0.78rem", fontWeight: 700, opacity: selected ? 0.85 : 0.6 }}>
                       {code}
