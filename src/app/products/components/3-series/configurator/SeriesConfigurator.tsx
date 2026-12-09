@@ -266,7 +266,7 @@ export default function SeriesConfigurator({
         </>
       )}
 
-      <ZoomDialog open={zoomOpen} onClose={() => setZoomOpen(false)} image={image} alt={imageAlt} />
+      <ZoomDialog open={zoomOpen} onClose={() => setZoomOpen(false)} image={image} alt={imageAlt} palette={palette} />
     </Box>
   );
 }
