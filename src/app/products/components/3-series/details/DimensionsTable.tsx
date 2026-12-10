@@ -13,7 +13,9 @@ import ShowingFor from "./ShowingFor";
 // Every drawing gets the same height, so single drawings and the wider
 // "normal + panel" pairs come out the same scale (HIFLUX's GIFs are small,
 // so this height is about as far as they enlarge before blurring).
-const imageSx = { display: "block", mx: "auto", height: { xs: 220, md: 290 }, width: "auto", maxWidth: "100%", objectFit: "contain" } as const;
+// Fills the width up to 560 px but never taller than 220/290 px, so a tall drawing keeps
+// its height and a wide, low one (check valves) isn't blown up to that height.
+const imageSx = { display: "block", mx: "auto", width: "100%", maxWidth: 560, height: "auto", maxHeight: { xs: 220, md: 290 }, objectFit: "contain" } as const;
 
 type Props = {
   /** The family's dimension data. */
@@ -80,7 +82,7 @@ export default function DimensionsTable({ dims, selection, onPickModel }: Props)
               </Box>
             )}
 
-            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} />
+            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} />
           </Box>
         )}
 
@@ -112,7 +114,18 @@ export default function DimensionsTable({ dims, selection, onPickModel }: Props)
             );
           })}
         </Box>
-        <Box sx={{ mt: 1.75, pt: 1.5, borderTop: `1px dashed ${LINE}`, color: "text.secondary", fontSize: "0.78rem" }}>{dims.notes.join(" ")}</Box>
+        <Box sx={{ mt: 1.75, pt: 1.5, borderTop: `1px dashed ${LINE}`, color: "text.secondary", fontSize: "0.78rem" }}>
+          {dims.notes.join(" ")}
+          {dims.portDrawings && (
+            <>
+              {" "}Port, gland, collar and nipple drawings for each port code:{" "}
+              <Box component="a" href={dims.portDrawings} target="_blank" rel="noopener noreferrer" sx={{ color: BRAND, fontWeight: 700 }}>
+                see the Port Type pages of the datasheet
+              </Box>
+              .
+            </>
+          )}
+        </Box>
       </Box>
     </DetailSection>
   );

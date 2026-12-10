@@ -110,7 +110,7 @@ export default function PartNumberGuide({ guide, images = {} }: { guide: Guide; 
                   const inExample = o.code === s.code;
                   return (
                     <Box key={o.code} sx={{ display: "flex", gap: 1, px: 1.25, py: 1, fontSize: "0.86rem", borderTop: `1px solid ${LINE}`, bgcolor: inExample ? TINT : "#fff", fontWeight: inExample ? 700 : 400 }}>
-                      <Box component="span" className="no-caps" sx={{ fontFamily: MONO, fontWeight: 700, color: BRAND, minWidth: 26 }}>
+                      <Box component="span" className="no-caps" sx={{ fontFamily: MONO, fontWeight: 700, color: BRAND, minWidth: 26, flexShrink: 0 }}>
                         {bare(o.code)}
                       </Box>
                       <Box component="span" sx={{ display: "grid", gap: 0.75 }}>

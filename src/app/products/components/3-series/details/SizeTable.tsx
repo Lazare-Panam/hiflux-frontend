@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import type { DimensionRow } from "@/app/products/data/seriesDetails";
+import type { DimensionRow, PortType } from "@/app/products/data/seriesDetails";
 import { BRAND, CARD_RADIUS, LINE, MONO, TINT } from "../configurator/styles";
 import type { DimensionGroup } from "./dimensionsLogic";
 
@@ -12,14 +12,30 @@ type Props = {
   /** Whether clicking this row can pick its model in the configurator. */
   canPick: (r: DimensionRow) => boolean;
   onPickModel?: (choices: Record<string, string>) => void;
+  /** What each port code means, shown under the code. */
+  ports?: Record<string, PortType>;
 };
+
+/** The port code, with its thread under it and the rest on hover. */
+function PortCell({ code, port }: { code: string; port?: PortType }) {
+  if (!port) return <td>{code}</td>;
+  const hint = [port.connection, port.thread, port.glandHex && `gland ${port.glandHex} mm hex`].filter(Boolean).join(", ");
+  return (
+    <td title={hint}>
+      {code}
+      <Box component="span" className="no-caps" sx={{ display: "block", fontSize: "0.7rem", color: "text.secondary", lineHeight: 1.3 }}>
+        {port.thread}
+      </Box>
+    </td>
+  );
+}
 
 /**
  * The size table for one drawing (part of DimensionsTable): part number,
  * size, port, Cv, orifice, then the drawing's letters under a grouped
- * "Dimensions (mm)" heading. Clicking a row picks that model above.
+ * "Dimensions (mm)" heading, and the block thickness. Cv and block only when the models have them. Clicking a row picks that model above.
  */
-export default function SizeTable({ group, sizeOption, isPicked, canPick, onPickModel }: Props) {
+export default function SizeTable({ group, sizeOption, isPicked, canPick, onPickModel, ports }: Props) {
   return (
     <>
       {group.rows.some(canPick) && (
@@ -29,7 +45,7 @@ export default function SizeTable({ group, sizeOption, isPicked, canPick, onPick
         <Box component="table" sx={{ borderCollapse: "collapse", width: "100%", fontSize: "0.82rem", whiteSpace: "nowrap", "& th, & td": { px: 1.1, py: 1, textAlign: "center", borderBottom: `1px solid ${LINE}` }, "& th": { bgcolor: TINT, fontWeight: 700, color: BRAND, fontSize: "0.76rem" } }}>
           <thead>
             <tr>
-              {["Part No.", sizeOption, "Port", ...(group.hasCv ? ["Cv"] : []), "Orifice"].map((c) => (
+              {["Part No.", sizeOption, ports ? "Port / Thread" : "Port", ...(group.hasCv ? ["Cv"] : []), "Orifice"].map((c) => (
                 <th key={c} scope="col" rowSpan={2}>
                   {c}
                 </th>
@@ -37,9 +53,11 @@ export default function SizeTable({ group, sizeOption, isPicked, canPick, onPick
               <Box component="th" scope="colgroup" colSpan={group.letters.length} className="no-caps" sx={{ color: `${BRAND} !important`, borderLeft: `1px solid ${LINE}`, borderRight: `1px solid ${LINE}` }}>
                 Dimensions (mm)
               </Box>
-              <th scope="col" rowSpan={2}>
-                Block
-              </th>
+              {group.hasBlock && (
+                <th scope="col" rowSpan={2}>
+                  Block
+                </th>
+              )}
             </tr>
             <tr>
               {group.letters.map((l) => (
@@ -83,13 +101,13 @@ export default function SizeTable({ group, sizeOption, isPicked, canPick, onPick
                     )}
                   </Box>
                   <td>{r.match[sizeOption]}</td>
-                  <td>{s.port}</td>
+                  <PortCell code={s.port} port={ports?.[s.port]} />
                   {group.hasCv && <td>{s.cv ?? "–"}</td>}
                   <td>{s.orifice}</td>
                   {group.letters.map((l) => (
                     <td key={l}>{s.dims[l] ?? "–"}</td>
                   ))}
-                  <td>{s.block}</td>
+                  {group.hasBlock && <td>{s.block ?? "–"}</td>}
                 </Box>
               );
             })}

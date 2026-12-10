@@ -4,7 +4,7 @@ import { dimensionsView, isPickedRow, valueLabel } from "@/app/products/componen
 
 // Every series with a part number guide: the example must be made of its
 // segments' codes, and each segment's code must be one of its options.
-const SERIES = ["ndl-ultra-100k"];
+const SERIES = ["ndl-ultra-100k", "chk-ultra-100k"];
 
 describe("series details: part number guide", () => {
   for (const id of SERIES) {
@@ -34,9 +34,9 @@ describe("series details: type cards", () => {
   });
 });
 
-describe("series details: dimensions", () => {
-  const d = seriesDetailsFor("ndl-ultra-100k")?.dimensions;
-  it("ndl-ultra-100k has dimensions", () => expect(d).toBeDefined());
+describe.each(SERIES)("series details: %s dimensions", (id) => {
+  const d = seriesDetailsFor(id)?.dimensions;
+  it("has dimensions", () => expect(d).toBeDefined());
   if (!d) return;
   it("every model is listed once", () => {
     const ids = d.rows.map((r) => r.partNumber);
@@ -56,9 +56,35 @@ describe("series details: dimensions", () => {
       expect(r.match[d.sizeOption]).toBeTruthy();
     }
   });
-  it("each part number's body code matches its body type", () => {
+  it("every photo a row uses exists", () => {
+    for (const r of d.rows) if (r.photo) expect(d.photos?.[r.photo], r.partNumber).toBeDefined();
+  });
+});
+
+describe("series details: part numbers match their type", () => {
+  it("ndl-ultra-100k: each part number's body code matches its body type", () => {
+    const d = seriesDetailsFor("ndl-ultra-100k")!.dimensions!;
     const codeOf = Object.fromEntries((seriesDetailsFor("ndl-ultra-100k")?.types?.items ?? []).map((t) => [t.value, t.code]));
     for (const r of d.rows) expect(r.partNumber.endsWith(codeOf[r.match[d.tabOption]])).toBe(true);
+  });
+  it("chk-ultra-100k: each part number's sealing code (O or B) matches its sealing type", () => {
+    const d = seriesDetailsFor("chk-ultra-100k")!.dimensions!;
+    const codeOf = Object.fromEntries((seriesDetailsFor("chk-ultra-100k")?.types?.items ?? []).map((t) => [t.value, t.code]));
+    for (const r of d.rows) expect(r.partNumber, r.partNumber).toMatch(new RegExp(`^CV(\\d+|N)${codeOf[r.match[d.tabOption]]}S\\d{2}$`));
+  });
+  it("chk-ultra-100k: 100,000 psi is ball type only, as HIFLUX makes it", () => {
+    const d = seriesDetailsFor("chk-ultra-100k")!.dimensions!;
+    const at100k = d.rows.filter((r) => r.match["Pressure Rating"] === "100,000 psi");
+    expect(at100k.length).toBeGreaterThan(0);
+    expect(at100k.every((r) => r.match["Sealing Type"] === "Ball")).toBe(true);
+  });
+});
+
+describe("series details: port types", () => {
+  it("chk-ultra-100k: every port code in the size table has its thread listed", () => {
+    const d = seriesDetailsFor("chk-ultra-100k")!.dimensions!;
+    const missing = d.rows.filter((r) => r.size && !d.ports?.[r.size.port]).map((r) => r.size!.port);
+    expect(missing).toEqual([]);
   });
 });
 
@@ -129,8 +155,8 @@ describe("series details: which dimensions are shown", () => {
 });
 
 
-describe("series details: inside the valve", () => {
-  const details = seriesDetailsFor("ndl-ultra-100k")!;
+describe.each(SERIES)("series details: %s inside the valve", (id) => {
+  const details = seriesDetailsFor(id)!;
   const s = details.structure!;
 
   it("has one drawing per body type, using the configurator's values", () => {
@@ -148,8 +174,8 @@ describe("series details: inside the valve", () => {
   });
 });
 
-describe("series details: faq", () => {
-  const faq = seriesDetailsFor("ndl-ultra-100k")!.faq!;
+describe.each(SERIES)("series details: %s faq", (id) => {
+  const faq = seriesDetailsFor(id)!.faq!;
 
   it("has unique questions, each answered", () => {
     const qs = faq.items.map((f) => f.q);

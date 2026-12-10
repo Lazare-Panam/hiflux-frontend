@@ -407,11 +407,16 @@ the configurator's choices) are plain functions in `dimensionsLogic.ts` (the
 size table itself is `SizeTable.tsx`), unit tested in
 `tests/unit/series-details.test.ts`. Their data is per product family, not per
 series, in `products/data/seriesDetails/`: one folder per family
-(`needleValve/`, its dimensions split by body type in `needleValve/dimensions/`),
-`index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
+(`needleValve/`, its dimensions split by body type in `needleValve/dimensions/`;
+`checkValve/`), `index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
 the only function the page calls. The data is shaped like a future API
 response (`types.ts`), so moving it to the backend means changing that one
-function to fetch it.
+function to fetch it. `ports.ts` is shared by every family: what each HIFLUX
+port code means (thread, connection, gland hex), shown under the code in the
+size table's "Port / Thread" column; each family's `dimensions.portDrawings`
+links the catalogue's Port Type pages until we have our own. Optional table
+columns (Block, Cv) only appear when a family's rows have them, and a drawing
+marked `wide` in "Inside The Valve" gets the full width.
 
 **Data held for the backend:** everything the website keeps in its own files
 until the backend has it (and every fix over wrong API data) is listed in

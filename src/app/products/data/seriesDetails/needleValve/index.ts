@@ -2,6 +2,7 @@ import type { SeriesDetails } from "../types";
 import { NEEDLE_VALVE_DIMENSIONS } from "./dimensions";
 import { NEEDLE_VALVE_STRUCTURE } from "./structure";
 import { NEEDLE_VALVE_FAQ } from "./faq";
+import { PORT_TYPES } from "../ports";
 
 const IMG = "https://pblol2.blob.core.windows.net/hiflux";
 const PHOTO = `${IMG}/Needle-valve`;
@@ -147,6 +148,8 @@ export const NEEDLE_VALVE: SeriesDetails = {
       "2stem_nv_size": { src: `${DRAW}/2stem_nv_size.jpg`, alt: "3-way, 2 stem needle valve dimension drawing" },
     },
     photos: Object.fromEntries(SPEC_PHOTOS.map((k) => [k, `${SPEC_PHOTO}/${k}.jpg`])),
+    ports: PORT_TYPES,
+    portDrawings: "https://hiflux.net/pdf/needlevalve_en.pdf#page=13",
     // The configurator has no NPT female models yet (BACKEND-HANDOVER.md A7):
     // their rows can't pick a model there. Drop this when the API has them.
     rows: NEEDLE_VALVE_DIMENSIONS.map((r) => (r.partNumber.startsWith("NVN") ? { ...r, configurable: false } : r)),

@@ -60,10 +60,20 @@ export type DimensionSize = {
   port: string;
   cv?: string;
   orifice: string;
-  /** Block thickness. */
-  block: string;
+  /** Block thickness (needle valves; check valves have none). */
+  block?: string;
   /** Letter on the drawing -> size, e.g. { A: "50", H: "118.2" }. */
   dims: Record<string, string>;
+};
+
+/** What a port code means (HIFLUX's "Port Type" pages). */
+export type PortType = {
+  /** Gland thread into the body, e.g. '9/16"-18 UNF'. */
+  thread: string;
+  /** How the tube is held, e.g. "Cone and thread". */
+  connection: string;
+  /** Gland hex size in mm, when there is a gland. */
+  glandHex?: string;
 };
 
 /** One model in the dimensions table. */
@@ -112,6 +122,14 @@ export type Dimensions = {
   legend: string[];
   notes: string[];
   drawings: Record<string, DimensionDrawing>;
+  /** Port code -> its thread and connection, shown under the code in the size table. */
+  ports?: Record<string, PortType>;
+  /**
+   * Where to see the port, gland, collar and nipple drawings for each port code.
+   * HIFLUX's catalogue "Port Type" pages for now; point it at our own page once
+   * we have one.
+   */
+  portDrawings?: string;
   /** Photo key -> image URL: the page's main photo for the model the Dimensions tab is on. */
   photos?: Record<string, string>;
   rows: DimensionRow[];
@@ -132,6 +150,8 @@ export type StructureDrawing = {
   src: string;
   alt: string;
   parts: StructurePart[];
+  /** A wide, short drawing: shown full width above the parts instead of beside them. */
+  wide?: boolean;
 };
 
 /** "Inside The Valve": labelled cutaway per body type. */

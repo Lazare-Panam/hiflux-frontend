@@ -1,11 +1,13 @@
 import type { SeriesDetails } from "./types";
 import { NEEDLE_VALVE } from "./needleValve";
+import { CHECK_VALVE } from "./checkValve";
 
-export type { SeriesDetails, PartNumberGuide, PartNumberSegment, CodeOption, TypeCards, TypeCard, Dimensions, DimensionRow, DimensionSize, DimensionDrawing, Structure, StructureDrawing, StructurePart, SeriesFaq, FaqEntry, FaqIcon } from "./types";
+export type { PortType, SeriesDetails, PartNumberGuide, PartNumberSegment, CodeOption, TypeCards, TypeCard, Dimensions, DimensionRow, DimensionSize, DimensionDrawing, Structure, StructureDrawing, StructurePart, SeriesFaq, FaqEntry, FaqIcon } from "./types";
 
 /** Product families that have detail sections. Add one file per family. */
 const FAMILIES = {
   "needle-valve": NEEDLE_VALVE,
+  "check-valve": CHECK_VALVE,
 } satisfies Record<string, SeriesDetails>;
 
 type Family = keyof typeof FAMILIES;
@@ -13,6 +15,7 @@ type Family = keyof typeof FAMILIES;
 /** Which family each series belongs to (series id -> family). */
 const SERIES_FAMILY: Record<string, Family> = {
   "ndl-ultra-100k": "needle-valve",
+  "chk-ultra-100k": "check-valve",
 };
 
 /**

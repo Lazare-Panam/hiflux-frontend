@@ -28,9 +28,10 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
   return (
     <DetailSection eyebrow="Construction" title={structure.title} sub={structure.sub}>
       <ShowingFor values={[shown.label]} />
-      <Box sx={{ display: "grid", gap: { xs: 3, md: 5 }, alignItems: "start", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1fr)" } }}>
-        {/* The drawings are small (350 px), so they are not stretched past about 1.3x. */}
-        <Box component="img" src={shown.src} alt={shown.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: 460, height: "auto" }} />
+      {/* A wide, short drawing (check valve cutaways) goes full width above the list; a tall one beside it. */}
+      <Box sx={{ display: "grid", gap: { xs: 3, md: 5 }, alignItems: "start", gridTemplateColumns: { xs: "1fr", md: shown.wide ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)" } }}>
+        {/* The drawings are small, so they are not stretched past about 1.3x. */}
+        <Box component="img" src={shown.src} alt={shown.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: shown.wide ? 680 : 460, height: "auto" }} />
 
         <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.75 }}>
           {shown.parts.map((part, i) => (

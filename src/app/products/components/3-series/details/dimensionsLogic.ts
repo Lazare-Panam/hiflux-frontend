@@ -18,6 +18,7 @@ export type DimensionGroup = {
   /** Drawing letters used by these models, in table order. */
   letters: string[];
   hasCv: boolean;
+  hasBlock: boolean;
 };
 
 export type DimensionsView = {
@@ -71,6 +72,7 @@ export function dimensionsView(dims: Dimensions, selection: Selection, local: Lo
       rows: gRows,
       letters: unique(gRows.flatMap((r) => Object.keys(r.size?.dims ?? {}))),
       hasCv: gRows.some((r) => r.size?.cv),
+      hasBlock: gRows.some((r) => r.size?.block),
     };
   });
 
