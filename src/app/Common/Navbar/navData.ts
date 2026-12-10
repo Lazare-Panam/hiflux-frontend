@@ -1,15 +1,20 @@
+import { TYPE_CATALOGUES } from "@/app/products/data/downloads";
+
 export type NavSubItem = {
   label: string;
   href: string;
 };
 
+export type NavLink = NavSubItem & { external?: boolean };
+
 export type MegaMenuItem = {
   label: string;
   href: string;
   subItems?: NavSubItem[];
+  // This type's own guides and catalogue, shown above the category-wide ones
+  // in the menu's "Guides & Downloads" while the type is hovered.
+  resources?: NavLink[];
 };
-
-export type NavLink = NavSubItem & { external?: boolean };
 
 export type NavLinkGroup = { heading: string; links: NavLink[] };
 
@@ -27,11 +32,18 @@ export type MegaMenuColumn = {
   resources?: NavLinkGroup[];
 };
 
+/** A type's own HIFLUX catalogue (from TYPE_CATALOGUES) as a menu link. */
+const typeCatalogue = (type: string, label = type): NavLink => ({
+  label: `${label} Catalogue (PDF)`,
+  href: TYPE_CATALOGUES[type].href,
+  external: true,
+});
+
 const CATALOGUE: NavLinkGroup = {
   heading: "Catalogue",
   links: [
     {
-      label: "Download E-Catalogue (PDF)",
+      label: "Full E-Catalogue (PDF)",
       href: "https://pblol2.blob.core.windows.net/hiflux/catalogs/hiflux_catalog_en.pdf",
       external: true,
     },
@@ -72,25 +84,31 @@ export const LEFT_NAV: NavItem[] = [
         pressureByType: true,
         resources: [
           { heading: "View All", links: [{ label: "View All High Pressure Valves", href: "/products/high-pressure-valves" }] },
-          { heading: "Guides", links: [{ label: "Check Valves Guide", href: "/news/high-pressure-check-valves-reverse-flow-prevention" }] },
           CATALOGUE,
         ],
         items: [
           {
             label: "Needle Valve",
             href: "/products/high-pressure-valves/ndl-ultra-100k",
+            resources: [typeCatalogue("Needle Valve")],
           },
           {
             label: "Check Valve",
             href: "/products/high-pressure-valves/chk-ultra-100k",
+            resources: [
+              { label: "Check Valves Guide", href: "/news/high-pressure-check-valves-reverse-flow-prevention" },
+              typeCatalogue("Check Valve"),
+            ],
           },
           {
             label: "Ball Valve",
             href: "/products/high-pressure-valves/ball-med-20k",
+            resources: [typeCatalogue("Ball Valve")],
           },
           {
             label: "Air Operated Valve",
             href: "/products/high-pressure-valves/aov-nc-60k",
+            resources: [typeCatalogue("Air Operated Valve")],
           },
           {
             // Relief valves, safety heads and rupture discs sit in three series;
@@ -98,10 +116,12 @@ export const LEFT_NAV: NavItem[] = [
             // valves page at the safety valve cards.
             label: "Safety Valve",
             href: "/products/high-pressure-valves#safety-valve",
+            resources: [typeCatalogue("Relief Valve"), typeCatalogue("Safety Head & Rupture Disc", "Safety Head")],
           },
           {
             label: "Special Valve",
             href: "/products/high-pressure-valves/spc-ctrl-75k",
+            resources: [typeCatalogue("Special Valve")],
           },
         ],
       },

@@ -49,10 +49,11 @@ export default function ShopByPanel({ column, onNavigate }: Props) {
   // "View" rather than "Configure".
   const single = !!entry && !isLoading && !groups.length;
 
-  // The "View All" link goes in the bottom bar; every other resource
-  // (guides, PDF catalogue) goes in the right-hand column.
+  // The "View All" link goes in the bottom bar; every other resource goes in the
+  // right-hand column: the hovered type's own guides and catalogue first, then
+  // the category-wide ones (guides, full e-catalogue).
   const viewAll = column.resources?.find((g) => g.heading === "View All")?.links[0];
-  const resources = (column.resources ?? []).filter((g) => g.heading !== "View All").flatMap((g) => g.links);
+  const resources = [...(item.resources ?? []), ...(column.resources ?? []).filter((g) => g.heading !== "View All").flatMap((g) => g.links)];
 
   return (
     <Box sx={{ animation: `${contentFade} 0.15s ease-out` }}>
