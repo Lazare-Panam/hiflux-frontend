@@ -1,0 +1,192 @@
+import type { DimensionRow } from "../types";
+
+const CAD = "https://pblol2.blob.core.windows.net/hiflux/ball-valve/cad";
+
+/**
+ * Ball valve dimensions (mm), one row per model we sell (the 22 in the product
+ * API). Values are HIFLUX's spec tables (catalogue ballvalve_en.pdf pp. 20-21,
+ * the same as hiflux.net bv*_2way_newsub.html, Dec 2026), "for reference only".
+ * Our "-S" models are HIFLUX's 2-way "-2-90", our "-180" models its 3-way
+ * switching "-3-180" (docs/BACKEND-HANDOVER.md); `cad` holds HIFLUX's CAD files
+ * under those names. One body size (orifice 4.8 or 8 mm) shares C-J, block and
+ * panel sizes; A, B, port and minimum orifice vary by model.
+ * Generated from the API models: edit values only to match HIFLUX's tables.
+ */
+export const BALL_VALVE_DIMENSIONS: DimensionRow[] = [
+  {
+    partNumber: "BV2003S04-S",
+    match: { "Pressure Rating": "20,000 psi", "Tube Size": "1/4\"", "Orifice Size": "4.8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way",
+    size: { port: "H2004", orifice: "2.8", dims: { "A": "128", "B": "10", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { pdf: `${CAD}/BV2003S04-2-90.pdf`, step: `${CAD}/BV2003S04-2-90.zip` },
+  },
+  {
+    partNumber: "BV2003S06-S",
+    match: { "Pressure Rating": "20,000 psi", "Tube Size": "3/8\"", "Orifice Size": "4.8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way",
+    size: { port: "H2006", orifice: "4.8", dims: { "A": "128", "B": "10", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { pdf: `${CAD}/BV2003S06-2-90.pdf`, step: `${CAD}/BV2003S06-2-90.zip` },
+  },
+  {
+    partNumber: "BV2003S09-S",
+    match: { "Pressure Rating": "20,000 psi", "Tube Size": "9/16\"", "Orifice Size": "4.8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way",
+    size: { port: "H2009", orifice: "4.8", dims: { "A": "138", "B": "10", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { pdf: `${CAD}/BV2003S09-2-90.pdf`, step: `${CAD}/BV2003S09-2-90.zip` },
+  },
+  {
+    partNumber: "BVN03S04-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/4\"", "Orifice Size": "4.8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way_npt",
+    size: { port: "HFN04", orifice: "4.8", dims: { "A": "128", "B": "10", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { pdf: `${CAD}/BVN03S04-2-90.pdf`, step: `${CAD}/BVN03S04-2-90.zip` },
+  },
+  {
+    partNumber: "BVN03S06-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "3/8\"", "Orifice Size": "4.8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way_npt",
+    size: { port: "HFN06", orifice: "4.8", dims: { "A": "128", "B": "10", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { pdf: `${CAD}/BVN03S06-2-90.pdf`, step: `${CAD}/BVN03S06-2-90.zip` },
+  },
+  {
+    partNumber: "BV2005S04-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/4\"", "Orifice Size": "8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way",
+    size: { port: "H2004", orifice: "2.8", dims: { "A": "147", "B": "15", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2005S04-2-90.zip` },
+  },
+  {
+    partNumber: "BV2005S06-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "3/8\"", "Orifice Size": "8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way",
+    size: { port: "H2006", orifice: "5.2", dims: { "A": "147", "B": "15", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2005S06-2-90.zip` },
+  },
+  {
+    partNumber: "BV2005S09-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "9/16\"", "Orifice Size": "8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way",
+    size: { port: "H2009", orifice: "7.9", dims: { "A": "147", "B": "15", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2005S09-2-90.zip` },
+  },
+  {
+    partNumber: "BVN05S04-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/4\"", "Orifice Size": "8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way_npt",
+    size: { port: "HFN04", orifice: "4.8", dims: { "A": "147", "B": "15", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN05S04-2-90.zip` },
+  },
+  {
+    partNumber: "BVN05S06-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "3/8\"", "Orifice Size": "8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way_npt",
+    size: { port: "HFN06", orifice: "7.1", dims: { "A": "147", "B": "15", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN05S06-2-90.zip` },
+  },
+  {
+    partNumber: "BVN05S08-S",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/2\"", "Orifice Size": "8 mm", "Finish": "Standard" },
+    photo: "2-way",
+    drawing: "bv_2way_npt",
+    size: { port: "HFN08", orifice: "7.9", dims: { "A": "147", "B": "15", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN05S08-2-90.zip` },
+  },
+  {
+    partNumber: "BV2003S04-180",
+    match: { "Pressure Rating": "20,000 psi", "Tube Size": "1/4\"", "Orifice Size": "4.8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way",
+    size: { port: "H2004", orifice: "2.8", dims: { "A": "128", "B": "17", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2003S04-3-180.zip` },
+  },
+  {
+    partNumber: "BV2003S06-180",
+    match: { "Pressure Rating": "20,000 psi", "Tube Size": "3/8\"", "Orifice Size": "4.8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way",
+    size: { port: "H2006", orifice: "4.8", dims: { "A": "128", "B": "21", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2003S06-3-180.zip` },
+  },
+  {
+    partNumber: "BV2003S09-180",
+    match: { "Pressure Rating": "20,000 psi", "Tube Size": "9/16\"", "Orifice Size": "4.8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way",
+    size: { port: "H2009", orifice: "4.8", dims: { "A": "138", "B": "25", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2003S09-3-180.zip` },
+  },
+  {
+    partNumber: "BVN03S04-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/4\"", "Orifice Size": "4.8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way_npt",
+    size: { port: "HFN04", orifice: "4.8", dims: { "A": "128", "B": "21", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN03S04-3-180.zip` },
+  },
+  {
+    partNumber: "BVN03S06-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "3/8\"", "Orifice Size": "4.8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way_npt",
+    size: { port: "HFN06", orifice: "4.8", dims: { "A": "128", "B": "21", "C": "66.5", "D": "54", "E": "20.5", "F": "100", "G": "14.2", "H": "6.5", "I": "7", "J": "120", "Block": "38", "Panel Ø": "25.4", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN03S06-3-180.zip` },
+  },
+  {
+    partNumber: "BV2005S04-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/4\"", "Orifice Size": "8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way",
+    size: { port: "H2004", orifice: "2.8", dims: { "A": "147", "B": "23", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2005S04-3-180.zip` },
+  },
+  {
+    partNumber: "BV2005S06-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "3/8\"", "Orifice Size": "8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way",
+    size: { port: "H2006", orifice: "5.2", dims: { "A": "147", "B": "23", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2005S06-3-180.zip` },
+  },
+  {
+    partNumber: "BV2005S09-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "9/16\"", "Orifice Size": "8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way",
+    size: { port: "H2009", orifice: "7.9", dims: { "A": "147", "B": "23", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BV2005S09-3-180.zip` },
+  },
+  {
+    partNumber: "BVN05S04-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/4\"", "Orifice Size": "8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way_npt",
+    size: { port: "HFN04", orifice: "4.8", dims: { "A": "147", "B": "23", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN05S04-3-180.zip` },
+  },
+  {
+    partNumber: "BVN05S06-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "3/8\"", "Orifice Size": "8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way_npt",
+    size: { port: "HFN06", orifice: "7.1", dims: { "A": "147", "B": "23", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN05S06-3-180.zip` },
+  },
+  {
+    partNumber: "BVN05S08-180",
+    match: { "Pressure Rating": "15,000 psi", "Tube Size": "1/2\"", "Orifice Size": "8 mm", "Finish": "180" },
+    photo: "3-way",
+    drawing: "bv_3way_npt",
+    size: { port: "HFN08", orifice: "7.9", dims: { "A": "147", "B": "23", "C": "85", "D": "65", "E": "30", "F": "110", "G": "17.1", "H": "10.3", "I": "7", "J": "120", "Block": "35", "Panel Ø": "32", "Panel Max": "6.4" } },
+    cad: { step: `${CAD}/BVN05S08-3-180.zip` },
+  },
+];

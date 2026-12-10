@@ -11,6 +11,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import CtaBanner from "@/app/Common/CtaBanner";
 import { Box, Typography, Grid, Divider } from "@mui/material";
 import { getProductVariants } from "@/api/useProductVariants";
+import { withSpecLabels } from "@/api/seriesCategoryFixes";
 import { categorySlug } from "@/api/catalogSlug";
 import { categoryLabel } from "@/app/products/data/categories";
 import PageBreadcrumbs from "@/app/Common/PageBreadcrumbs";
@@ -35,6 +36,9 @@ import SpecTable from "../../../../components/5-one-model/SpecTable";
 import BuyButtons from "../../../../components/5-one-model/BuyButtons";
 import RequiredAccessories from "../../../../components/5-one-model/RequiredAccessories";
 import RelatedModels from "../../../../components/5-one-model/RelatedModels";
+import ModelDimensions from "../../../../components/5-one-model/ModelDimensions";
+import { seriesDetailsFor } from "@/app/products/data/seriesDetails";
+import { modelSizes } from "../../../../components/3-series/details/dimensionsLogic";
 
 // Cache the rendered page (ISR): built on the first visit, then served from
 // cache and regenerated in the background at most once an hour. Without this
@@ -58,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const variant = data && findVariant(data.variants, sku);
   if (!data || !variant) return { title: "Model Not Found | Hiflux UK" };
 
-  const { title, description } = buildVariantSeo(productId, sku, data.name, variant.specs);
+  const { title, description } = buildVariantSeo(productId, sku, data.name, withSpecLabels(productId, variant.specs));
   const url = `https://www.hiflux.uk.com/products/${categorySlug(id)}/${productId}/variants/${sku}`;
   // Self-canonical. The site-wide seoplatform injector (layout.tsx) also adds a
   // self-referencing canonical to SKU pages; pointing this one at the parent
@@ -89,11 +93,15 @@ export default async function VariantDetail({ params }: Props) {
   }
   if (!data || !variant) notFound();
 
-  const seo = buildVariantSeo(productId, sku, data.name, variant.specs);
+  const seo = buildVariantSeo(productId, sku, data.name, withSpecLabels(productId, variant.specs));
   const price = variant.specs["Price"];
   const parsedPrice = parsePrice(price);
-  const specs = displaySpecs(variant.specs);
+  const specs = displaySpecs(withSpecLabels(productId, variant.specs));
   const { related, heading: relatedHeading } = relatedModels(data.variants, variant, data.name);
+  // HIFLUX's photo, drawing, sizes and CAD files for this exact model, where the family data has them.
+  const dims = seriesDetailsFor(productId)?.dimensions;
+  const own = modelSizes(dims, sku);
+  const image = own?.photo ?? data.thumbnailImage;
 
   const rating = variant.specs["Pressure Rating"];
   const tube = variant.specs["Tube Size"];
@@ -110,7 +118,7 @@ export default async function VariantDetail({ params }: Props) {
   const productSchema = variantProductLd({
     name: `${data.name} ${sku}`,
     sku,
-    image: data.thumbnailImage,
+    image,
     specs,
     skuUrl,
     seriesUrl,
@@ -138,7 +146,7 @@ export default async function VariantDetail({ params }: Props) {
 
         <Grid container spacing={6}>
           <Grid size={{ xs: 12, md: 5 }}>
-            <VariantImage src={data.thumbnailImage} alt={`HIFLUX ${sku} ${seo.productType}`} />
+            <VariantImage src={image} alt={`HIFLUX ${sku} ${seo.productType}`} />
           </Grid>
 
           <Grid size={{ xs: 12, md: 7 }}>
@@ -168,9 +176,11 @@ export default async function VariantDetail({ params }: Props) {
 
             <SpecTable specs={specs} />
 
-            <BuyButtons productId={productId} sku={sku} name={data.name} thumbnailImage={data.thumbnailImage} price={parsedPrice} />
+            <BuyButtons productId={productId} sku={sku} name={data.name} thumbnailImage={image} price={parsedPrice} />
           </Grid>
         </Grid>
+
+        {dims && own && <ModelDimensions dims={dims} row={own.row} group={own.group} seriesHref={`/products/${family}/${productId}`} />}
 
         <RequiredAccessories sku={sku} rating={rating} tube={tube} accessories={accessories} />
 

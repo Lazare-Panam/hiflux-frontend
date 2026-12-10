@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { unitCaps } from "./dimensionsLogic";
 import { Box, Typography } from "@mui/material";
 import type { PartNumberGuide as Guide } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
@@ -46,7 +47,13 @@ export default function PartNumberGuide({ guide, images = {} }: { guide: Guide; 
       <Box component="span" className="no-caps" sx={{ fontFamily: MONO, fontWeight: 700, color: "text.primary" }}>
         {example}
       </Box>{" "}
-      reads: {segments.map(meaningOf).join(", ")}.
+      reads:{" "}
+      {segments.map((s, i) => (
+        <span key={s.label} className={unitCaps(meaningOf(s))}>
+          {meaningOf(s)}
+          {i < segments.length - 1 ? ", " : "."}
+        </span>
+      ))}
     </>
   );
 
@@ -114,7 +121,7 @@ export default function PartNumberGuide({ guide, images = {} }: { guide: Guide; 
                         {bare(o.code)}
                       </Box>
                       <Box component="span" sx={{ display: "grid", gap: 0.75 }}>
-                        {o.meaning}
+                        <span className={unitCaps(o.meaning)}>{o.meaning}</span>
                         {images[o.code] && (
                           <Box component="img" src={images[o.code]} alt={`${o.meaning} flow pattern`} loading="lazy" sx={{ width: 44, height: 44, objectFit: "contain", bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: "4px", p: 0.25 }} />
                         )}

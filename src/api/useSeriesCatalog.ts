@@ -33,11 +33,15 @@ export interface SeriesCategory {
 export interface ConfiguratorValue {
   value: string;
   available: boolean;
+  /** What to show instead of `value` (frontend only, see seriesCategoryFixes.ts). */
+  label?: string;
 }
 
 export interface ConfiguratorOption {
   filterId: number;
   name: string;
+  /** What to show instead of `name` (frontend only, see seriesCategoryFixes.ts). */
+  label?: string;
   sortOrder: number;
   values: ConfiguratorValue[];
 }

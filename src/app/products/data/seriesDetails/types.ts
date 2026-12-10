@@ -43,6 +43,8 @@ export type TypeCard = {
   image: string;
   /** The pressure stamped on the valve in `image`, as a configurator value (e.g. "60000psi"). */
   imageRating?: string;
+  /** The model in `image`, when the maker has one photo for several models, e.g. "BV2003S04, tube ports". */
+  imageModel?: string;
   /** Flow-pattern drawing, shown with the picked type's note and in the part-number guide. */
   flowImage?: string;
 };
@@ -52,6 +54,12 @@ export type TypeCards = {
   /** The configurator option the cards pick, e.g. "Body Type". */
   option: string;
   items: TypeCard[];
+  /**
+   * Set when the photos aren't per pressure (ball valves: one photo per type),
+   * so the "Photo shows…" note compares this option with `imageRating`.
+   * Otherwise the Dimensions filter is used, and only when no pressure photo is found.
+   */
+  photoNoteOption?: string;
 };
 
 /** Sizes of one model, as printed in the maker's table (mm). */
@@ -86,6 +94,8 @@ export type DimensionRow = {
   /** Key into Dimensions.photos: the maker's photo for this model's group. */
   photo?: string;
   size?: DimensionSize;
+  /** HIFLUX's CAD files for this model: 2D drawing (PDF) and 3D model (STEP, zipped). */
+  cad?: { pdf?: string; step?: string };
   /**
    * false when the configurator can't build this model yet, so its row isn't
    * clickable (needle valve NPT female models: docs/BACKEND-HANDOVER.md A7).
@@ -122,6 +132,8 @@ export type Dimensions = {
   legend: string[];
   notes: string[];
   drawings: Record<string, DimensionDrawing>;
+  /** Heading of the orifice column, when "Orifice" alone would be unclear (default "Orifice"). */
+  orificeLabel?: string;
   /** Port code -> its thread and connection, shown under the code in the size table. */
   ports?: Record<string, PortType>;
   /**
@@ -152,6 +164,8 @@ export type StructureDrawing = {
   parts: StructurePart[];
   /** A wide, short drawing: shown full width above the parts instead of beside them. */
   wide?: boolean;
+  /** How to work it: the maker's handle positions (open / closed), shown under the parts. */
+  handle?: { src: string; alt: string; text: string };
 };
 
 /** "Inside The Valve": labelled cutaway per body type. */

@@ -50,6 +50,7 @@ import ZoomDialog from "./ZoomDialog";
 import SpecStrip from "./SpecStrip";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import OptionPicker from "./OptionPicker";
+import { withOptionLabels } from "@/api/seriesCategoryFixes";
 import { modelPhoto } from "../details/dimensionsLogic";
 import ResultPanel from "./ResultPanel";
 import DocLinks, { hasDocs } from "./DocLinks";
@@ -130,20 +131,25 @@ export default function SeriesConfigurator({
   if (!config) return <Message>Failed to load this series.</Message>;
 
   const name = category.name ?? `Series ${seriesId}`;
-  const options = config.options;
+  // The API's option names, with display labels where they mean nothing to a buyer.
+  const options = withOptionLabels(config.options, category.name);
   // Picks plus values the picks leave no alternative to.
   const shown = shownSelection(options, selection);
   const resolved = config.resolved;
   const resolvedSku = resolved?.partNumber ?? null;
   const details = seriesDetailsFor(seriesId);
-  // Our own sharper photo where the API's is a small one (data/seriesPhotos),
-  // else HIFLUX's photo of the picked body type at the picked pressure, else
+  // HIFLUX's photo of the picked body type at the picked pressure, else our
+  // own sharper photo where the API's is a small one (data/seriesPhotos), else
   // the body type's photo, else the API's.
-  const ownPhoto = seriesPhoto(seriesId, selection) || modelPhoto(details?.dimensions, shown);
+  const ownPhoto = modelPhoto(details?.dimensions, shown) || seriesPhoto(seriesId, selection);
   const image = ownPhoto || typePhoto(details?.types, shown) || resolved?.imageUrl || config.imageUrl || undefined;
   const notes = typeNotes(details?.types);
   // When the body type's photo stands in for a rating HIFLUX has no photo of, say so.
-  const photoNote = !ownPhoto && details?.dimensions ? typePhotoNote(details.types, shown, details.dimensions.filterOption) : undefined;
+  const noteOption = details?.types?.photoNoteOption;
+  // With one photo per type, the photo before a type is picked is the starting model's.
+  const typeOpt = details?.types?.option;
+  const noteChoices = noteOption && typeOpt && !shown[typeOpt] ? { ...shown, [typeOpt]: details?.dimensions?.start?.[typeOpt] ?? details.types!.items[0]?.value } : shown;
+  const photoNote = details?.dimensions && (noteOption || !ownPhoto) ? typePhotoNote(details.types, noteChoices, noteOption ?? details.dimensions.filterOption) : undefined;
   // Backdrop colour follows the body type (or the first option when the series has no body types).
   const typeOption = details?.types?.option ?? options[0]?.name ?? "";
   const typeOrder = details?.types?.items.map((t) => t.value) ?? options[0]?.values.map((v) => v.value) ?? [];
@@ -152,7 +158,7 @@ export default function SeriesConfigurator({
   const catalogId = categorySlug(bridge.catalog);
   const familyLabel = CATEGORIES.find((c) => c.id === catalogId)?.label ?? "High Pressure Products";
   const heading = seriesHeading(seriesId) ?? name;
-  const quote = quoteHref(heading, resolvedSku, shown);
+  const quote = quoteHref(heading, resolvedSku, shown, options);
   const tabs = detailTabs({ details, attributes: technicalAttributes(category, options), about: <OverviewAndFeatures category={category} />, selection: shown, onPickModel: pickModel });
   const variantsHref = `/products/${catalogId}/${seriesId}/variants`;
 
@@ -240,6 +246,7 @@ export default function SeriesConfigurator({
                     onAddToCart={onAddToCart}
                     variantsHref={variantsHref}
                     quoteHref={quote}
+                    options={options}
                   />
                 </Box>
               </Box>

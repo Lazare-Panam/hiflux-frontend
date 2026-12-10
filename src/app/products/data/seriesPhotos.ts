@@ -29,6 +29,9 @@ export const SERIES_PHOTOS: Record<string, SeriesPhotos> = {
       },
     },
   },
+  // The API's ball valve photo (trunion-ball-valve.png) is the air-actuated
+  // version, which we don't sell; this is HIFLUX's shot of BV2003S04 (2-way).
+  "ball-med-20k": { photo: `${IMG}/ball-valve/photos/2-way.jpg` },
   // Unions & adapters: HIFLUX e-catalogue shots (matched by eye to each series).
   "unn-ff-60k": { photo: `${HP}/adapter-4.webp` },
   "adp-mm-60k": { photo: `${HP}/adapter-2.webp` },

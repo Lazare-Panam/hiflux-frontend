@@ -13,7 +13,7 @@ export const SERIES_SEO: Record<string, SeriesSeo> = {
   "ball-med-20k": {
     title: "Medium Pressure Ball Valves 20,000 psi Series – Hiflux",
     description:
-      "Medium pressure ball valves rated to 20,000 psi, with full-bore trunnion design for reliable quarter-turn shut-off in demanding industrial systems.",
+      "HIFLUX ball valves to 20,000 psi: trunnion ball, PEEK seats, 2-way shut-off and 3-way switching, for 1/4\" to 9/16\" tube or NPT female, 316 stainless.",
     h1: "Medium Pressure Ball Valves – 20,000 psi",
   },
   "chk-ultra-100k": {

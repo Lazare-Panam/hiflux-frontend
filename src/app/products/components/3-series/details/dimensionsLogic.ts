@@ -5,7 +5,17 @@ import type { DimensionDrawing, DimensionRow, Dimensions } from "@/app/products/
 import type { Selection } from "../configurator/configuratorLogic";
 
 /** The visitor's own picks inside the section (used when the configurator has none). */
-export type LocalPicks = { tab?: string; filter?: string; group?: string };
+export type LocalPicks = {
+  tab?: string;
+  filter?: string;
+  group?: string;
+  /** The configurator choices `group` was clicked under (see selectionKey); a later change of choice drops it. */
+  groupFor?: string;
+};
+
+/** A stable key for the configurator's choices. */
+export const selectionKey = (selection: Selection) =>
+  JSON.stringify(Object.entries(selection).sort(([a], [b]) => a.localeCompare(b)));
 
 /** Models sharing one drawing: shown as the drawing + size table. */
 export type DimensionGroup = {
@@ -19,6 +29,7 @@ export type DimensionGroup = {
   letters: string[];
   hasCv: boolean;
   hasBlock: boolean;
+  hasCad: boolean;
 };
 
 export type DimensionsView = {
@@ -26,7 +37,7 @@ export type DimensionsView = {
   filters: string[];
   filter: string | undefined;
   groups: DimensionGroup[];
-  /** The group on screen: the one holding the picked size, else the visitor's, else the first. */
+  /** The group on screen: see dimensionsView. */
   shown: DimensionGroup | undefined;
   /** Models with no published sizes ("Dimensions on request"). */
   onRequest: DimensionRow[];
@@ -36,6 +47,8 @@ const unique = <T,>(xs: T[]) => [...new Set(xs)];
 const num = (v: string) => Number(v.replace(/[^\d.]/g, "")) || 0;
 
 /** "15000psi" -> "15,000 psi"; anything else unchanged. */
+export { unitCaps } from "@/app/products/components/shared/unitCaps";
+
 export const valueLabel = (v: string) => (/^\d+psi$/.test(v) ? `${num(v).toLocaleString("en-GB")} psi` : v);
 
 /** A configurator choice wins; then the visitor's own pick; then the starting model's value, if offered; then the first. */
@@ -56,30 +69,73 @@ function pickTabFilter(dims: Dimensions, selection: Selection, local: LocalPicks
   return { tab, filters, filter, rows: inTab.filter((r) => r.match[filterOption] === filter) };
 }
 
+/** The drawing and size table for some models sharing one drawing. */
+function groupOf(dims: Dimensions, key: string, gRows: DimensionRow[]): DimensionGroup {
+  const drawing = dims.drawings[key];
+  const sizes = gRows.map((r) => r.match[dims.sizeOption]);
+  const range = sizes.length > 1 ? `${sizes[0]} – ${sizes[sizes.length - 1]}` : sizes[0];
+  return {
+    key,
+    label: `${drawing.label ?? "Models"}, ${range}`,
+    drawing,
+    rows: gRows,
+    letters: unique(gRows.flatMap((r) => Object.keys(r.size?.dims ?? {}))),
+    hasCv: gRows.some((r) => r.size?.cv),
+    hasBlock: gRows.some((r) => r.size?.block),
+    hasCad: gRows.some((r) => r.cad),
+  };
+}
+
+/**
+ * Whether a legend entry ("A: …", "G, H: …", "B–E: …") names a letter these
+ * sizes use, so one model's page lists only its own letters. "ØC" counts as C.
+ */
+export function legendApplies(entry: string, letters: string[], hasBlock = false): boolean {
+  const used = new Set(letters.flatMap((l) => [l, l.replace(/^Ø/, "")]));
+  return entry
+    .split(":")[0]
+    .split(/,\s*/)
+    .map((t) => t.trim())
+    .some((t) => {
+      if (t === "Block" && hasBlock) return true;
+      const range = t.match(/^([A-Z])\s*[–-]\s*([A-Z])$/);
+      if (!range) return used.has(t);
+      const [a, z] = [range[1].charCodeAt(0), range[2].charCodeAt(0)];
+      return [...used].some((u) => u.length === 1 && u.charCodeAt(0) >= a && u.charCodeAt(0) <= z);
+    });
+}
+
+/**
+ * One model's own photo, and its drawing and size row (with CAD files), for
+ * the model's page. Undefined when the family data doesn't list the model.
+ */
+export function modelSizes(dims: Dimensions | undefined, sku: string): { row: DimensionRow; group?: DimensionGroup; photo?: string } | undefined {
+  const row = dims?.rows.find((r) => r.partNumber.toLowerCase() === sku.toLowerCase());
+  if (!dims || !row) return undefined;
+  return {
+    row,
+    group: row.size && row.drawing ? groupOf(dims, row.drawing, [row]) : undefined,
+    photo: row.photo ? dims.photos?.[row.photo] : undefined,
+  };
+}
+
 export function dimensionsView(dims: Dimensions, selection: Selection, local: LocalPicks): DimensionsView {
   const { sizeOption } = dims;
   const { tab, filters, filter, rows } = pickTabFilter(dims, selection, local);
 
-  const groups: DimensionGroup[] = unique(rows.flatMap((r) => (r.size && r.drawing ? [r.drawing] : []))).map((key) => {
-    const gRows = rows.filter((r) => r.size && r.drawing === key);
-    const drawing = dims.drawings[key];
-    const sizes = gRows.map((r) => r.match[sizeOption]);
-    const range = sizes.length > 1 ? `${sizes[0]} – ${sizes[sizes.length - 1]}` : sizes[0];
-    return {
-      key,
-      label: `${drawing.label ?? "Models"}, ${range}`,
-      drawing,
-      rows: gRows,
-      letters: unique(gRows.flatMap((r) => Object.keys(r.size?.dims ?? {}))),
-      hasCv: gRows.some((r) => r.size?.cv),
-      hasBlock: gRows.some((r) => r.size?.block),
-    };
-  });
+  const groups = unique(rows.flatMap((r) => (r.size && r.drawing ? [r.drawing] : []))).map((key) =>
+    groupOf(dims, key, rows.filter((r) => r.size && r.drawing === key)),
+  );
 
+  // The visitor's own switch (until the configurator choices change), then the
+  // group holding the configured model (e.g. the NPT one for BVN03S04-S), then
+  // the one holding the picked size, then the first.
   const pickedSize = selection[sizeOption];
+  const ownPick = local.groupFor === undefined || local.groupFor === selectionKey(selection) ? local.group : undefined;
   const shown =
+    groups.find((g) => g.key === ownPick) ??
+    groups.find((g) => g.rows.some((r) => isPickedRow(dims, r, selection))) ??
     groups.find((g) => pickedSize !== undefined && g.rows.some((r) => r.match[sizeOption] === pickedSize)) ??
-    groups.find((g) => g.key === local.group) ??
     groups[0];
 
   return { tab, filters, filter, groups, shown, onRequest: rows.filter((r) => !r.size) };

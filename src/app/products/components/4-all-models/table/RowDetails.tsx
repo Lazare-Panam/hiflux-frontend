@@ -6,6 +6,7 @@ import { alpha } from "@mui/material/styles";
 import { PRODUCT_STAGE } from "@/theme/brand";
 import { BRAND, MONO } from "./tableStyles";
 import { formatPrice } from "./tableLogic";
+import { unitCaps } from "@/app/products/components/shared/unitCaps";
 
 /** The panel that opens under a row: bigger photo, every spec, and a button. */
 export default function RowDetails({
@@ -66,6 +67,7 @@ export default function RowDetails({
                 {k}
               </Typography>
               <Typography
+                className={unitCaps(v)}
                 sx={{ fontSize: "1rem", fontWeight: 700, color: "text.primary", textTransform: "none", ...(k === "SKU" && { fontFamily: MONO }) }}
               >
                 {k === "Price" && price !== null ? formatPrice(price) : v}

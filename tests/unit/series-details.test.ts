@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { seriesDetailsFor } from "@/app/products/data/seriesDetails";
-import { dimensionsView, isPickedRow, valueLabel } from "@/app/products/components/3-series/details/dimensionsLogic";
+import { dimensionsView, isPickedRow, legendApplies, modelSizes, selectionKey, valueLabel } from "@/app/products/components/3-series/details/dimensionsLogic";
 
 // Every series with a part number guide: the example must be made of its
 // segments' codes, and each segment's code must be one of its options.
-const SERIES = ["ndl-ultra-100k", "chk-ultra-100k"];
+const SERIES = ["ndl-ultra-100k", "chk-ultra-100k", "ball-med-20k"];
 
 describe("series details: part number guide", () => {
   for (const id of SERIES) {
@@ -81,10 +81,54 @@ describe("series details: part numbers match their type", () => {
 });
 
 describe("series details: port types", () => {
-  it("chk-ultra-100k: every port code in the size table has its thread listed", () => {
-    const d = seriesDetailsFor("chk-ultra-100k")!.dimensions!;
+  it.each(["chk-ultra-100k", "ball-med-20k"])("%s: every port code in the size table has its thread listed", (id) => {
+    const d = seriesDetailsFor(id)!.dimensions!;
     const missing = d.rows.filter((r) => r.size && !d.ports?.[r.size.port]).map((r) => r.size!.port);
     expect(missing).toEqual([]);
+  });
+});
+
+describe("series details: ball valve", () => {
+  const d = seriesDetailsFor("ball-med-20k")!.dimensions!;
+  it("each part number's suffix matches its valve type (-S 2-way, -180 3-way)", () => {
+    const wrong = d.rows.filter((r) => !r.partNumber.endsWith(r.match.Finish === "Standard" ? "-S" : "-180")).map((r) => r.partNumber);
+    expect(wrong).toEqual([]);
+  });
+  it("each orifice code (03, 05) matches its orifice size", () => {
+    const wrong = d.rows.filter((r) => (/^BV(?:N|\d\d)03S/.test(r.partNumber) ? "4.8 mm" : "8 mm") !== r.match["Orifice Size"]).map((r) => r.partNumber);
+    expect(wrong).toEqual([]);
+  });
+  it("every model has HIFLUX's 3D CAD file, named for HIFLUX's part number", () => {
+    for (const r of d.rows) {
+      const hiflux = r.partNumber.replace(/-S$/, "-2-90").replace(/-180$/, "-3-180");
+      expect(r.cad?.step).toMatch(new RegExp(`/${hiflux}\\.zip$`));
+    }
+  });
+
+  it("shows the NPT drawing for a configured NPT model, and the visitor's switch until the choices change", () => {
+    const sel = { "Pressure Rating": "15,000 psi", "Tube Size": '1/4"', "Orifice Size": "4.8 mm", Finish: "Standard" };
+    const v = dimensionsView(d, sel, {});
+    expect(v.shown?.rows.map((r) => r.partNumber)).toContain("BVN03S04-S");
+    const tube = v.groups.find((g) => g.rows.some((r) => r.partNumber === "BV2003S04-S"))!.key;
+    expect(dimensionsView(d, sel, { group: tube, groupFor: selectionKey(sel) }).shown?.key).toBe(tube);
+    expect(dimensionsView(d, { ...sel, "Tube Size": '3/8"' }, { group: tube, groupFor: selectionKey(sel) }).shown?.key).not.toBe(tube);
+  });
+
+  it("gives each model page its own photo, drawing row and CAD files", () => {
+    const three = modelSizes(d, "bv2003s04-180")!;
+    expect(three.photo).toMatch(/3-way\.jpg$/);
+    expect(three.group?.rows.map((r) => r.partNumber)).toEqual(["BV2003S04-180"]);
+    expect(three.row.cad?.step).toMatch(/BV2003S04-3-180\.zip$/);
+    expect(modelSizes(d, "BVN03S04-S")!.photo).toMatch(/2-way\.jpg$/);
+    expect(modelSizes(d, "NOT-A-MODEL")).toBeUndefined();
+  });
+
+  it("lists only a model's own letters in the key", () => {
+    expect(legendApplies("B–E: Body sizes", ["A", "HEX"])).toBe(false);
+    expect(legendApplies("B–E: Body sizes", ["A", "ØC"])).toBe(true);
+    expect(legendApplies("G, H: Mounting holes", ["H"])).toBe(true);
+    expect(legendApplies("Block: Body thickness", [], true)).toBe(true);
+    expect(legendApplies("Panel Ø: Panel hole", ["Panel Ø"])).toBe(true);
   });
 });
 

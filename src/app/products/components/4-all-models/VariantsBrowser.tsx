@@ -13,6 +13,7 @@ import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import { useParams } from "next/navigation";
 import type { ProductSeriesVariants } from "@/api/useProductVariants";
+import { withSpecLabels } from "@/api/seriesCategoryFixes";
 import VariantsSidebar from "./VariantsSidebar";
 import VariantsTable from "./VariantsTable";
 import VariantsActiveFilters from "./VariantsActiveFilters";
@@ -20,11 +21,13 @@ import VariantsHero from "./VariantsHero";
 import ModelsToolbar from "./ModelsToolbar";
 import { filterOptionsOf, filterVariants, specKeysOf, type ActiveFilters } from "./browserLogic";
 
-export default function VariantsBrowser({ data, category }: { data: ProductSeriesVariants; category?: string }) {
+export default function VariantsBrowser({ data: raw, category }: { data: ProductSeriesVariants; category?: string }) {
   const { category: id, series: productId } = useParams<{
     category: string;
     series: string;
   }>();
+  // Display labels for API option names that mean nothing to a buyer (the ball valve's "Finish: 180").
+  const data = useMemo(() => ({ ...raw, variants: raw.variants.map((v) => ({ ...v, specs: withSpecLabels(productId, v.specs) })) }), [raw, productId]);
   const [query, setQuery] = useState("");
   const [activeFilters, setActiveFilters] = useState<ActiveFilters>({});
 

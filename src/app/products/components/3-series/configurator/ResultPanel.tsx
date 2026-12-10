@@ -6,7 +6,8 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CheckIcon from "@mui/icons-material/Check";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCartOutlined";
 import RequestQuoteOutlinedIcon from "@mui/icons-material/RequestQuoteOutlined";
-import type { ConfiguratorState } from "@/api/useSeriesCatalog";
+import type { ConfiguratorOption, ConfiguratorState } from "@/api/useSeriesCatalog";
+import { labelOf } from "./configuratorLogic";
 import { BRAND, CARD_RADIUS, CONTROL_RADIUS, TINT } from "./styles";
 import { viewModelsLabel } from "@/app/products/components/shared/modelCount";
 
@@ -23,6 +24,7 @@ export default function ResultPanel({
   onAddToCart,
   variantsHref,
   quoteHref,
+  options = [],
 }: {
   config: ConfiguratorState;
   loading: boolean;
@@ -32,6 +34,8 @@ export default function ResultPanel({
   variantsHref: string;
   /** Enquiry form with this model filled in. */
   quoteHref: string;
+  /** The options with their display labels, so specs read "3-Way Switching", not "180". */
+  options?: ConfiguratorOption[];
 }) {
   const resolved = config.resolved;
   return (
@@ -50,7 +54,8 @@ export default function ResultPanel({
           {resolved ? (
             <>
               <Typography sx={{ fontFamily: "monospace", fontSize: { xs: "1.2rem", md: "1.45rem" }, fontWeight: 700, color: BRAND, wordBreak: "break-all" }}>{resolved.partNumber}</Typography>
-              <Typography sx={{ color: "text.secondary", fontSize: "0.82rem", mt: 0.5 }}>{resolved.specs.map((sp) => sp.value).join(" · ")}</Typography>
+              {/* Values as written ("4.8 mm", "3-Way Switching"), not title-cased. */}
+              <Typography className="no-caps" sx={{ color: "text.secondary", fontSize: "0.82rem", mt: 0.5 }}>{resolved.specs.map((sp) => labelOf(options, sp.filter, sp.value)).join(" · ")}</Typography>
               <Typography sx={{ fontWeight: 800, fontSize: "1.5rem", mt: 1.5 }}>
                 {resolved.price != null ? `£${resolved.price.toFixed(2)}` : <Box component="span" sx={{ fontSize: "0.9rem", fontWeight: 500, color: "text.secondary" }}>Price on request</Box>}
               </Typography>

@@ -26,6 +26,9 @@ const UPSCALED: Record<string, string> = Object.fromEntries(
   ].map((p) => [`${BLOB}hiflux/${p}`, HD_ROOT + p]),
 );
 UPSCALED[`${BLOB}valvenok-images/products/hiflux/needle-valve.png`] = `${HD_ROOT}images/needle%20valve.png`;
+// The ball valve series photo is the air-actuated version, which we don't sell:
+// show HIFLUX's shot of the hand-operated BV2003S04 (2-way) instead.
+UPSCALED[`${BLOB}valvenok-images/products/hiflux/trunion-ball-valve.png`] = `${BLOB}hiflux/ball-valve/photos/2-way.jpg`;
 // The pressure gauge series photo (original and upscaled) cuts off the top of
 // the gauge, so show the HIFLUX group photo of whole gauges instead.
 UPSCALED[`${BLOB}hiflux/Pressure-Temp-Flow-images/pressure-gauge.jpg`] = `${BLOB}hiflux/Products/01-hiflux-products/pressure-gauges-group-2.webp`;

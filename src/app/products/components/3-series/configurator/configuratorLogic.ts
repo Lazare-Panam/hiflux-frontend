@@ -63,7 +63,7 @@ export function technicalAttributes(category: SeriesCategory, options: Configura
     ["Seat material", category.seatMaterial],
     ["Temperature range", category.temperatureRange],
     ["Approvals", category.approvals],
-    ...options.map((o): [string, string] => [o.name, sortOptionValues(o.values).map((v) => v.value).join(", ")]),
+    ...options.map((o): [string, string] => [o.label ?? o.name, sortOptionValues(o.values).map((v) => v.label ?? v.value).join(", ")]),
   ]);
 }
 
@@ -97,8 +97,11 @@ export function specStats(category: SeriesCategory, options: ConfiguratorOption[
  * series name while it is unfinished) in the product field, and the choices
  * in the message, e.g. "/contact?part=NV10VS08-T&spec=...".
  */
-export function quoteHref(seriesName: string, partNumber: string | null, choices: Selection): string {
-  const picked = Object.entries(choices).map(([name, value]) => `${name}: ${value}`);
+export function quoteHref(seriesName: string, partNumber: string | null, choices: Selection, options: ConfiguratorOption[] = []): string {
+  const picked = Object.entries(choices).map(([name, value]) => {
+    const o = options.find((x) => x.name === name);
+    return `${o?.label ?? name}: ${o?.values.find((v) => v.value === value)?.label ?? value}`;
+  });
   const spec = [
     partNumber ? `Please quote ${partNumber} (${seriesName}).` : `Please quote ${seriesName}.`,
     picked.length > 0 ? `Specification: ${picked.join(", ")}.` : "",
@@ -134,7 +137,13 @@ export function typePhotoNote(types: TypeCards | undefined, choices: Selection, 
   const picked = types && types.items.find((t) => t.value === choices[types.option]);
   const chosen = choices[pressureOption];
   if (!picked?.imageRating || !chosen || chosen === picked.imageRating) return undefined;
-  return `Photo shows the ${valueLabel(picked.imageRating)} model; yours is ${valueLabel(chosen)}.`;
+  const shows = picked.imageModel ? `${picked.imageModel}, ${valueLabel(picked.imageRating)}` : `the ${valueLabel(picked.imageRating)} model`;
+  return `Photo shows ${shows}; yours is ${valueLabel(chosen)}.`;
+}
+
+/** An option value's display label (from SERIES_OPTION_LABELS), else the value. */
+export function labelOf(options: ConfiguratorOption[], name: string, value: string): string {
+  return options.find((o) => o.name === name)?.values.find((v) => v.value === value)?.label ?? value;
 }
 
 /** The photo of the picked type (e.g. the angle valve once "Angle" is chosen), if there is one. */

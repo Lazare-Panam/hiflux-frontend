@@ -167,6 +167,8 @@ describe("body type notes and photos", () => {
   it("notes when the type's photo is a different rating from the one chosen", () => {
     expect(typePhotoNote(types, { "Body Type": "Angle", "Pressure Rating": "10000psi" }, "Pressure Rating")).toBe("Photo shows the 60,000 psi model; yours is 10,000 psi.");
     expect(typePhotoNote(types, { "Body Type": "Angle", "Pressure Rating": "60000psi" }, "Pressure Rating")).toBeUndefined();
+    const ball = { option: "Finish", items: [{ value: "Standard", code: "-S", description: "", image: "", imageRating: "20,000 psi", imageModel: "BV2003S04, tube ports" }] };
+    expect(typePhotoNote(ball, { Finish: "Standard", "Pressure Rating": "15,000 psi" }, "Pressure Rating")).toBe("Photo shows BV2003S04, tube ports, 20,000 psi; yours is 15,000 psi.");
     expect(typePhotoNote(types, { "Body Type": "Angle" }, "Pressure Rating")).toBeUndefined();
     expect(typePhotoNote(types, { "Body Type": "Straight", "Pressure Rating": "10000psi" }, "Pressure Rating")).toBeUndefined();
   });

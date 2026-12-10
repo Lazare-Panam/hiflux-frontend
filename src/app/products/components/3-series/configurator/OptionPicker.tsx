@@ -5,7 +5,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import type { ConfiguratorOption } from "@/api/useSeriesCatalog";
 import { sortOptionValues } from "./optionSort";
 import type { OptionNotes, Selection } from "./configuratorLogic";
-import { valueLabel } from "../details/dimensionsLogic";
+import { unitCaps, valueLabel } from "../details/dimensionsLogic";
 import { BRAND, CONTROL_RADIUS, LINE, MONO, TINT } from "./styles";
 
 /**
@@ -56,13 +56,14 @@ export default function OptionPicker({
       {options.map((o) => {
         const auto = selection[o.name] !== undefined && picked[o.name] === undefined;
         const note = notes[o.name]?.[selection[o.name]];
+        const shownValue = (value: string) => o.values.find((v) => v.value === value)?.label ?? valueLabel(value);
         return (
         <Box key={o.filterId} sx={{ mb: 3 }}>
           <Typography sx={{ fontSize: "0.85rem", fontWeight: 700, mb: 1.25 }}>
-            {o.name}
+            {o.label ?? o.name}
             {selection[o.name] && (
               <Box component="span" sx={{ color: "text.secondary", fontWeight: 500 }}>
-                {" "}· {valueLabel(selection[o.name])}
+                {" "}· <span className={unitCaps(selection[o.name])}>{shownValue(selection[o.name])}</span>
                 {auto && " (the only one for your other choices)"}
               </Box>
             )}
@@ -97,7 +98,7 @@ export default function OptionPicker({
                     "&:hover": available ? { borderColor: BRAND } : {},
                   }}
                 >
-                  {valueLabel(v.value)}
+                  <span className={unitCaps(v.value)}>{v.label ?? valueLabel(v.value)}</span>
                   {code && (
                     <Box component="span" className="no-caps" sx={{ ml: 1, fontFamily: MONO, fontSize: "0.78rem", fontWeight: 700, opacity: selected ? 0.85 : 0.6 }}>
                       {code}
@@ -111,7 +112,7 @@ export default function OptionPicker({
             <Box sx={{ mt: 1.25, px: 1.75, py: 1.25, display: "flex", alignItems: "center", gap: 1.75, bgcolor: TINT, borderLeft: `3px solid ${BRAND}`, borderRadius: CONTROL_RADIUS, fontSize: "0.88rem", lineHeight: 1.55, color: "text.secondary" }}>
               {/* The type's flow pattern, so the description has a picture */}
               {note.image && (
-                <Box component="img" src={note.image} alt={`${selection[o.name]} flow pattern`} loading="lazy" sx={{ flexShrink: 0, width: 56, height: 56, objectFit: "contain", bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: CONTROL_RADIUS, p: 0.5 }} />
+                <Box component="img" src={note.image} alt={`${shownValue(selection[o.name])} flow pattern`} loading="lazy" sx={{ flexShrink: 0, width: 56, height: 56, objectFit: "contain", bgcolor: "#fff", border: `1px solid ${LINE}`, borderRadius: CONTROL_RADIUS, p: 0.5 }} />
               )}
               <span>{note.text}</span>
             </Box>

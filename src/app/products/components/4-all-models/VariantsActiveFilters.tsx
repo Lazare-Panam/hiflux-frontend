@@ -1,6 +1,7 @@
 'use client';
 
 import { Box, Chip, Typography } from '@mui/material';
+import { unitCaps } from "@/app/products/components/shared/unitCaps";
 
 const BRAND = '#0072BC';
 
@@ -31,6 +32,7 @@ export default function VariantsActiveFilters({ activeFilters, setActiveFilters 
         <Chip
           key={i}
           label={c.label}
+          className={unitCaps(c.label)}
           size="small"
           variant="outlined"
           onDelete={c.onDelete}

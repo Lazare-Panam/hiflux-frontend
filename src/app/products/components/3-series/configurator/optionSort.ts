@@ -2,7 +2,8 @@ import type { ConfiguratorValue } from "@/api/useSeriesCatalog";
 
 // Order of an option's values on the series configurator: by size or rating
 // when the values are numbers (1/8" before 1/4", 10,000 before 15,000 psi),
-// otherwise alphabetical. Shared with the mega menu, so its "By ..." links
+// otherwise alphabetical. A value's display label (seriesCategoryFixes.ts)
+// counts over its API value, so "2-Way" comes before "3-Way Switching". Shared with the mega menu, so its "By ..." links
 // pick the value the configurator shows first.
 
 function magnitude(s: string): number {
@@ -18,9 +19,11 @@ function magnitude(s: string): number {
 
 export function sortOptionValues(values: ConfiguratorValue[]): ConfiguratorValue[] {
   return [...values].sort((a, b) => {
-    const ma = magnitude(a.value);
-    const mb = magnitude(b.value);
+    const ta = a.label ?? a.value;
+    const tb = b.label ?? b.value;
+    const ma = magnitude(ta);
+    const mb = magnitude(tb);
     if (!Number.isNaN(ma) && !Number.isNaN(mb)) return ma - mb;
-    return a.value.localeCompare(b.value);
+    return ta.localeCompare(tb);
   });
 }

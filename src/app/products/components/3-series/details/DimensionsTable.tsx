@@ -5,9 +5,10 @@ import Link from "next/link";
 import { Box, Typography } from "@mui/material";
 import type { Dimensions } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
-import { BRAND, CARD_RADIUS, CONTROL_RADIUS, LINE, MONO, TINT } from "../configurator/styles";
-import { dimensionsView, isPickedRow, valueLabel, type LocalPicks } from "./dimensionsLogic";
+import { BRAND, CARD_RADIUS, LINE, MONO, TINT } from "../configurator/styles";
+import { dimensionsView, isPickedRow, selectionKey, valueLabel, type LocalPicks } from "./dimensionsLogic";
 import SizeTable from "./SizeTable";
+import DimensionsKey from "./DimensionsKey";
 import ShowingFor from "./ShowingFor";
 
 // Every drawing gets the same height, so single drawings and the wider
@@ -59,7 +60,7 @@ export default function DimensionsTable({ dims, selection, onPickModel }: Props)
                 type="button"
                 role="tab"
                 aria-selected={on}
-                onClick={() => setLocal((l) => ({ ...l, group: g.key }))}
+                onClick={() => setLocal((l) => ({ ...l, group: g.key, groupFor: selectionKey(selection) }))}
                 sx={{ border: 0, borderRadius: "4px", px: 1.75, py: 0.9, cursor: "pointer", fontFamily: "inherit", fontWeight: 700, fontSize: "0.86rem", textAlign: "left", bgcolor: on ? "#fff" : "transparent", color: on ? BRAND : "text.secondary", boxShadow: on ? "0 2px 8px rgba(0,0,0,0.08)" : "none" }}
               >
                 {g.label}
@@ -82,7 +83,7 @@ export default function DimensionsTable({ dims, selection, onPickModel }: Props)
               </Box>
             )}
 
-            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} />
+            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} orificeLabel={dims.orificeLabel} />
           </Box>
         )}
 
@@ -101,32 +102,8 @@ export default function DimensionsTable({ dims, selection, onPickModel }: Props)
         )}
       </Box>
 
-      {/* What the letters mean, once for every drawing: a tinted key so it reads as part of the drawing. */}
-      <Box sx={{ mt: 3, p: { xs: 2, md: 2.5 }, bgcolor: TINT, border: `1px solid ${LINE}`, borderLeft: `3px solid ${BRAND}`, borderRadius: CONTROL_RADIUS, fontSize: "0.82rem", lineHeight: 1.6 }}>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(auto-fit, minmax(220px, 1fr))" }, gap: 1.25 }}>
-          {dims.legend.map((n) => {
-            const [key, ...rest] = n.split(":");
-            return (
-              <Box key={n} sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
-                <Box component="span" sx={{ flexShrink: 0, minWidth: 30, textAlign: "center", px: 0.75, py: 0.1, bgcolor: BRAND, color: "#fff", fontFamily: MONO, fontWeight: 700, fontSize: "0.75rem", borderRadius: CONTROL_RADIUS }}>{key.trim()}</Box>
-                <Box component="span" sx={{ color: "text.primary" }}>{rest.join(":").trim()}</Box>
-              </Box>
-            );
-          })}
-        </Box>
-        <Box sx={{ mt: 1.75, pt: 1.5, borderTop: `1px dashed ${LINE}`, color: "text.secondary", fontSize: "0.78rem" }}>
-          {dims.notes.join(" ")}
-          {dims.portDrawings && (
-            <>
-              {" "}Port, gland, collar and nipple drawings for each port code:{" "}
-              <Box component="a" href={dims.portDrawings} target="_blank" rel="noopener noreferrer" sx={{ color: BRAND, fontWeight: 700 }}>
-                see the Port Type pages of the datasheet
-              </Box>
-              .
-            </>
-          )}
-        </Box>
-      </Box>
+      {/* What the letters mean, once for every drawing. */}
+      <DimensionsKey dims={dims} />
     </DetailSection>
   );
 }

@@ -3,7 +3,7 @@
 import { Box, Typography } from "@mui/material";
 import type { Structure } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
-import { BRAND } from "../configurator/styles";
+import { BRAND, LINE } from "../configurator/styles";
 import ShowingFor from "./ShowingFor";
 
 type Props = {
@@ -24,18 +24,20 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
   const { tabOption, drawings } = structure;
   const shown = drawings.find((d) => d.value === (selection[tabOption] ?? start)) ?? drawings[0];
   if (!shown) return null;
+  // A long list under a full-width drawing reads down two columns (ball valve: 17 parts).
+  const twoColumns = shown.wide && shown.parts.length > 6;
 
   return (
     <DetailSection eyebrow="Construction" title={structure.title} sub={structure.sub}>
       <ShowingFor values={[shown.label]} />
-      {/* A wide, short drawing (check valve cutaways) goes full width above the list; a tall one beside it. */}
+      {/* A wide drawing (check valve cutaways, ball valve sections) goes full width above the list; a tall one beside it. */}
       <Box sx={{ display: "grid", gap: { xs: 3, md: 5 }, alignItems: "start", gridTemplateColumns: { xs: "1fr", md: shown.wide ? "1fr" : "minmax(0, 1fr) minmax(0, 1fr)" } }}>
         {/* The drawings are small, so they are not stretched past about 1.3x. */}
         <Box component="img" src={shown.src} alt={shown.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: shown.wide ? 680 : 460, height: "auto" }} />
 
-        <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.75 }}>
+        <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, ...(twoColumns ? { columnCount: { xs: 1, md: 2 }, columnGap: 5 } : { display: "grid", gap: 1.75 }) }}>
           {shown.parts.map((part, i) => (
-            <Box component="li" key={part.name} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
+            <Box component="li" key={part.name} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", ...(twoColumns && { breakInside: "avoid", mb: 1.75 }) }}>
               <Box sx={{ flexShrink: 0, width: 26, height: 26, borderRadius: "50%", bgcolor: BRAND, color: "#fff", fontWeight: 800, fontSize: "0.78rem", display: "grid", placeItems: "center", mt: 0.1 }}>{i + 1}</Box>
               <Box>
                 <Typography sx={{ fontWeight: 800, fontSize: "0.95rem" }}>{part.name}</Typography>
@@ -45,6 +47,14 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
           ))}
         </Box>
       </Box>
+
+      {shown.handle && (
+        <Box sx={{ mt: { xs: 4, md: 5 }, pt: { xs: 3, md: 4 }, borderTop: `1px solid ${LINE}` }}>
+          <Typography sx={{ fontWeight: 800, fontSize: "1.05rem" }}>Handle Positions</Typography>
+          <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6, mt: 0.5, mb: 2.5 }}>{shown.handle.text}</Typography>
+          <Box component="img" src={shown.handle.src} alt={shown.handle.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: 680, height: "auto" }} />
+        </Box>
+      )}
     </DetailSection>
   );
 }

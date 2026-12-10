@@ -408,7 +408,7 @@ size table itself is `SizeTable.tsx`), unit tested in
 `tests/unit/series-details.test.ts`. Their data is per product family, not per
 series, in `products/data/seriesDetails/`: one folder per family
 (`needleValve/`, its dimensions split by body type in `needleValve/dimensions/`;
-`checkValve/`), `index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
+`checkValve/`, `ballValve/`), `index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
 the only function the page calls. The data is shaped like a future API
 response (`types.ts`), so moving it to the backend means changing that one
 function to fetch it. `ports.ts` is shared by every family: what each HIFLUX
@@ -416,7 +416,26 @@ port code means (thread, connection, gland hex), shown under the code in the
 size table's "Port / Thread" column; each family's `dimensions.portDrawings`
 links the catalogue's Port Type pages until we have our own. Optional table
 columns (Block, Cv) only appear when a family's rows have them, and a drawing
-marked `wide` in "Inside The Valve" gets the full width.
+marked `wide` in "Inside The Valve" gets the full width. Rows with `cad`
+get a CAD column (HIFLUX's 2D PDF and 3D STEP files), and `orificeLabel`
+renames the orifice column. Values with "mm" use `unitCaps()` so the
+site-wide capitalisation doesn't turn them into "Mm".
+
+**Option labels:** when an API option name means nothing to a buyer (the ball
+valve's "Finish: Standard / 180"), `SERIES_OPTION_LABELS` in
+`src/api/seriesCategoryFixes.ts` gives it a display label ("Valve Type:
+2-Way / 3-Way Switching"). `withOptionLabels()` adds `label` to the options;
+the configurator, Specification tab and quote request show it, while the API
+names stay in use for filtering and in the family data. `withSpecLabels()` does the same for a model's specs on
+the All Models list and the model page. Values with "mm" use `unitCaps()`
+(`components/shared/unitCaps.ts`) wherever they are shown.
+
+**Model pages** (`/variants/<SKU>`): when the family data lists the model,
+`modelSizes()` gives the page HIFLUX's photo of that model (e.g. the 3-way
+photo for a `-180` ball valve) and a "Dimensions & CAD" section
+(`5-one-model/ModelDimensions.tsx`): CAD download buttons, its drawing, its
+row of the size table and only the letters it uses (`DimensionsKey`,
+shared with the series page).
 
 **Data held for the backend:** everything the website keeps in its own files
 until the backend has it (and every fix over wrong API data) is listed in

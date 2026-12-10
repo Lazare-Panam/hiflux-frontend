@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Chip, TableCell } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { BRAND, MONO, cellSx } from "./tableStyles";
+import { unitCaps } from "@/app/products/components/shared/unitCaps";
 
 /**
  * One spec value in a row. "End Connection" shows as a small chip; an empty
@@ -33,7 +34,7 @@ export default function SpecCell({
       sx={{ fontSize: "0.72rem", fontWeight: 700, bgcolor: alpha(BRAND, 0.08), color: BRAND, borderRadius: "3px" }}
     />
   ) : (
-    value
+    <span className={unitCaps(value)}>{value}</span>
   );
 
   return (

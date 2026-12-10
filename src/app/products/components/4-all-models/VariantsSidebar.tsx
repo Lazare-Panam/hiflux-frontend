@@ -14,6 +14,7 @@ import {
 import { alpha } from "@mui/material/styles";
 import { compareSpec } from "./specSort";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { unitCaps } from "@/app/products/components/shared/unitCaps";
 
 const BRAND = "#0072BC";
 const NON_FILTERABLE_KEYS = ["SKU", "Price"];
@@ -152,7 +153,7 @@ export default function VariantsSidebar({
                         />
                       }
                       label={
-                        <Typography sx={{ fontSize: "0.98rem", color: "text.primary", textTransform: "none" }}>
+                        <Typography className={unitCaps(opt)} sx={{ fontSize: "0.98rem", color: "text.primary", textTransform: "none" }}>
                           {opt}
                         </Typography>
                       }

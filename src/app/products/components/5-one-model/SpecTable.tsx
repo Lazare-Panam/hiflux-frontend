@@ -1,6 +1,7 @@
 import { Table, TableBody, TableCell, TableRow, Typography } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { BRAND } from "./styles";
+import { unitCaps } from "@/app/products/components/shared/unitCaps";
 
 /** "Specifications" heading and a striped two-column table. */
 export default function SpecTable({ specs }: { specs: [string, string][] }) {
@@ -45,7 +46,7 @@ export default function SpecTable({ specs }: { specs: [string, string][] }) {
               >
                 {label}
               </TableCell>
-              <TableCell sx={{ fontSize: "0.9rem", fontWeight: 600 }}>{value}</TableCell>
+              <TableCell className={unitCaps(value)} sx={{ fontSize: "0.9rem", fontWeight: 600 }}>{value}</TableCell>
             </TableRow>
           ))}
         </TableBody>
