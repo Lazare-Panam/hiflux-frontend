@@ -5,6 +5,7 @@ import { BALL_VALVE } from "./ballValve";
 import { AIR_OPERATED_VALVE } from "./airOperatedValve";
 import { RELIEF_VALVE_FACTORY_SET, RELIEF_VALVE_FIELD_ADJUSTABLE, RELIEF_VALVE_PROPORTIONAL } from "./reliefValve";
 import { RUPTURE_DISC, SAFETY_HEAD } from "./safetyHead";
+import { BLEED_VALVE, CONTROL_VALVE, DBB_VALVE, GAUGE_VALVE, HIGH_TEMP_VALVE } from "./specialValve";
 
 export type { PortType, SeriesDetails, PartNumberGuide, PartNumberSegment, CodeOption, TypeCards, TypeCard, Dimensions, DimensionRow, DimensionSize, DimensionDrawing, Structure, StructureDrawing, StructurePart, SeriesFaq, FaqEntry, FaqIcon } from "./types";
 
@@ -19,6 +20,11 @@ const FAMILIES = {
   "relief-valve-proportional": RELIEF_VALVE_PROPORTIONAL,
   "safety-head": SAFETY_HEAD,
   "rupture-disc": RUPTURE_DISC,
+  "gauge-valve": GAUGE_VALVE,
+  "bleed-valve": BLEED_VALVE,
+  "dbb-valve": DBB_VALVE,
+  "high-temperature-valve": HIGH_TEMP_VALVE,
+  "control-valve": CONTROL_VALVE,
 } satisfies Record<string, SeriesDetails>;
 
 type Family = keyof typeof FAMILIES;
@@ -34,8 +40,8 @@ const SERIES_FAMILY: Record<string, Family> = {
 
 /**
  * Series that hold several families, told apart by one option: the special
- * valves series (spc-ctrl-75k) also holds the field adjustable and
- * proportional relief valves (docs/BACKEND-HANDOVER.md A27), the fitting
+ * valves series (spc-ctrl-75k) holds five special valve types and the field
+ * adjustable and proportional relief valves (docs/BACKEND-HANDOVER.md A27, A37), the fitting
  * accessories series (acc-ultra-150k) the safety head and rupture disc (A32).
  */
 const FAMILY_BY_OPTION: Record<string, { option: string; values: Record<string, Family> }> = {
@@ -44,6 +50,12 @@ const FAMILY_BY_OPTION: Record<string, { option: string; values: Record<string, 
     values: {
       "Relief Valve - Field Adjustable": "relief-valve-field-adjustable",
       "Relief Valve - Proportional": "relief-valve-proportional",
+      // The special valves themselves (specialValve/, A37).
+      "Wellhead Gauge Valve": "gauge-valve",
+      "Bleed Valve": "bleed-valve",
+      "Double Block and Bleed Valve": "dbb-valve",
+      "High Temperature Valve": "high-temperature-valve",
+      "Control Valve": "control-valve",
     },
   },
   // The safety head and rupture disc are Type values of the fitting accessories series (A32).

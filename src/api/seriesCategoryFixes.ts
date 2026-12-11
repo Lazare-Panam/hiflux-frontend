@@ -7,6 +7,14 @@ import type { ConfiguratorOption, SeriesCategory } from "./useSeriesCatalog";
 import { SERIES_BRIDGE } from "./seriesBridge";
 
 export const SERIES_CATEGORY_FIXES: Record<string, Partial<SeriesCategory>> = {
+  // The API has no datasheet for the special valves (HIFLUX's is specialvalve_en.pdf)
+  // and gives the whole series -20 to 150°C, which HIFLUX publishes for none of
+  // them (the high temperature valve is rated to 500°C, the relief valves have
+  // their own ranges). The temperature is left out until the series is split (A37).
+  "High Pressure Special Valves": {
+    datasheetUrl: "https://hiflux.net/pdf/specialvalve_en.pdf",
+    temperatureRange: null,
+  },
   // The API links the hydrogen (HRS) valve catalogue; this series is the
   // ultra high pressure needle valve, whose catalogue is needlevalve_en.pdf.
   "High Pressure Needle Valve - Ultra High Pressure": {

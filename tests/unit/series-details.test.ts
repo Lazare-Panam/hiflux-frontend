@@ -11,10 +11,13 @@ const RELIEF: Record<string, () => ReturnType<typeof seriesDetailsFor>> = {
   "relief-field-adjustable": () => seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Relief Valve - Field Adjustable" }),
   "relief-proportional": () => seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Relief Valve - Proportional" }),
 };
+// The special valves are Valve Types of the special valves series (series-details-special.test.ts).
+const SPECIAL_TYPES = ["Wellhead Gauge Valve", "Bleed Valve", "Double Block and Bleed Valve", "High Temperature Valve", "Control Valve"];
 // The safety head is a Type of the fitting accessories series (the rupture disc too; it has no sizes or guide, tested below).
 const BY_TYPE: Record<string, () => ReturnType<typeof seriesDetailsFor>> = {
   ...RELIEF,
   "safety-head": () => seriesDetailsFor("acc-ultra-150k", { Type: "Safety Head" }),
+  ...Object.fromEntries(SPECIAL_TYPES.map((t) => [t, () => seriesDetailsFor("spc-ctrl-75k", { "Valve Type": t })])),
 };
 const detailsOf = (id: string) => (BY_TYPE[id] ? BY_TYPE[id]() : seriesDetailsFor(id));
 const SERIES = ["ndl-ultra-100k", "chk-ultra-100k", "ball-med-20k", "aov-nc-60k", ...Object.keys(BY_TYPE)];
@@ -244,8 +247,9 @@ describe.each(SERIES)("series details: %s faq", (id) => {
 
   it("follows the copy rules: no unconfirmed temperatures, certificates on request, no regulating stem", () => {
     const text = faq.items.map((f) => `${f.q} ${f.a}`).join(" ");
-    // HIFLUX publishes the relief valves' temperatures (catalogue pp. 22–26); the others have none.
-    if (!RELIEF[id]) expect(text).not.toMatch(/°C|°F|temperature/i);
+    // HIFLUX publishes the relief valves' temperatures (catalogue pp. 22–26) and the
+    // high temperature valve's 500°C (special valves p. 35); the others have none.
+    if (!RELIEF[id] && id !== "High Temperature Valve") expect(text).not.toMatch(/°C|°F|temperature/i);
     expect(text).not.toMatch(/regulating/i);
     expect(text).not.toMatch(/certificates? (are )?(included|supplied) with/i);
     expect(faq.items.find((f) => f.icon === "certificate")!.a).toMatch(/on request/i);

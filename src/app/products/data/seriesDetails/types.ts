@@ -67,7 +67,8 @@ export type DimensionSize = {
   /** Port type code, e.g. "H1504". */
   port: string;
   cv?: string;
-  orifice: string;
+  /** Orifice in mm; left out when the maker gives none (bleed valves), and the column is dropped when no model has one. */
+  orifice?: string;
   /** Block thickness (needle valves; check valves have none). */
   block?: string;
   /** Set pressure range in psi, e.g. "3,000 – 11,000" (relief valves). */
@@ -140,6 +141,8 @@ export type Dimensions = {
   orificeLabel?: string;
   /** Heading of the port column, e.g. "Inlet" when the models also list an outlet (default "Port"). */
   portLabel?: string;
+  /** Heading of the outlet column (default "Outlet"), e.g. "Vent Port" on the double block and bleed valve. */
+  outletLabel?: string;
   /** Show values every model in a table shares once, above it, instead of in every row (relief valves). */
   collapseShared?: boolean;
   /** Port code -> its thread and connection, shown under the code in the size table. */

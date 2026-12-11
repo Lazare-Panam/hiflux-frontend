@@ -18,6 +18,8 @@ type Props = {
   ports?: Record<string, PortType>;
   /** Heading of the orifice column. */
   orificeLabel?: string;
+  /** Heading of the outlet column (default "Outlet"). */
+  outletLabel?: string;
   /** Heading of the port column (default "Port"). */
   portLabel?: string;
   /** A model's own page: part numbers the configurator can't pick link there instead. */
@@ -75,15 +77,15 @@ type Col = { key: string; head: string; letter?: boolean; value: (r: DimensionRo
  * line above it, so a wide table of near-identical models (relief valves)
  * fits the panel with only the columns that differ.
  */
-export default function SizeTable({ group, sizeOption, isPicked, canPick, onPickModel, ports, orificeLabel = "Orifice", portLabel = "Port", modelHref, collapseShared = false }: Props) {
+export default function SizeTable({ group, sizeOption, isPicked, canPick, onPickModel, ports, orificeLabel = "Orifice", portLabel = "Port", outletLabel = "Outlet", modelHref, collapseShared = false }: Props) {
   const size = (r: DimensionRow) => r.size!;
   const all: Col[] = [
     { key: "size", head: sizeOption, value: (r) => r.match[sizeOption] ?? "" },
     { key: "port", head: ports ? `${portLabel} / Thread` : portLabel, value: (r) => size(r).port, cell: (r) => <PortCell code={size(r).port} port={ports?.[size(r).port]} /> },
-    ...(group.hasOutlet ? [{ key: "outlet", head: "Outlet", value: (r: DimensionRow) => size(r).outlet ?? "–" }] : []),
+    ...(group.hasOutlet ? [{ key: "outlet", head: outletLabel, value: (r: DimensionRow) => size(r).outlet ?? "–" }] : []),
     ...(group.hasRange ? [{ key: "range", head: "Set Range (psi)", value: (r: DimensionRow) => size(r).range ?? "–" }] : []),
     ...(group.hasCv ? [{ key: "cv", head: "Cv", value: (r: DimensionRow) => size(r).cv ?? "–" }] : []),
-    { key: "orifice", head: orificeLabel, value: (r) => size(r).orifice },
+    ...(group.hasOrifice ? [{ key: "orifice", head: orificeLabel, value: (r: DimensionRow) => size(r).orifice ?? "–" }] : []),
     ...group.letters.map((l) => ({ key: `dim-${l}`, head: l, letter: true, value: (r: DimensionRow) => size(r).dims[l] ?? "–" })),
     ...(group.hasBlock ? [{ key: "block", head: "Block", value: (r: DimensionRow) => size(r).block ?? "–" }] : []),
   ];
@@ -115,7 +117,7 @@ export default function SizeTable({ group, sizeOption, isPicked, canPick, onPick
         </Box>
       )}
       <Box sx={{ overflowX: "auto", border: `1px solid ${LINE}`, borderRadius: CARD_RADIUS }}>
-        <Box component="table" sx={{ borderCollapse: "collapse", width: "100%", fontSize: "0.82rem", whiteSpace: "nowrap", "& th, & td": { px: letters.length > 10 ? 0.8 : 1.1, py: 1, textAlign: "center", borderBottom: `1px solid ${LINE}` }, "& th": { bgcolor: TINT, fontWeight: 700, color: BRAND, fontSize: "0.76rem" } }}>
+        <Box component="table" sx={{ borderCollapse: "collapse", width: "100%", fontSize: letters.length > 15 ? "0.78rem" : "0.82rem", whiteSpace: "nowrap", "& th, & td": { px: letters.length > 15 ? 0.45 : letters.length > 10 ? 0.8 : 1.1, py: 1, textAlign: "center", borderBottom: `1px solid ${LINE}` }, "& th": { bgcolor: TINT, fontWeight: 700, color: BRAND, fontSize: "0.76rem" } }}>
           <thead>
             <tr>
               {[{ key: "part", head: "Part No." }, ...before].map((c) => (

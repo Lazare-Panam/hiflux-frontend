@@ -85,7 +85,7 @@ export default function DimensionsTable({ dims, selection, onPickModel, modelHre
               </Box>
             )}
 
-            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} orificeLabel={dims.orificeLabel} portLabel={dims.portLabel} modelHref={modelHref} collapseShared={dims.collapseShared} />
+            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} orificeLabel={dims.orificeLabel} portLabel={dims.portLabel} outletLabel={dims.outletLabel} modelHref={modelHref} collapseShared={dims.collapseShared} />
           </Box>
         )}
 

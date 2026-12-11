@@ -12,9 +12,8 @@ describe("series details: relief valves", () => {
   const fa = seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Relief Valve - Field Adjustable" })!.dimensions!;
   const pp = seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Relief Valve - Proportional" })!.dimensions!;
 
-  it("special valves of other types, or none picked, have no details yet", () => {
+  it("special valves with no valve type picked have no details", () => {
     expect(seriesDetailsFor("spc-ctrl-75k")).toBeUndefined();
-    expect(seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Bleed Valve" })).toBeUndefined();
   });
 
   it("has HIFLUX's 11 models, each with its set range, outlet and CAD files", () => {
