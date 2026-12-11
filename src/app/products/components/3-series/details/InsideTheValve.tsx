@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
+import { withUnits } from "../../shared/withUnits";
 import type { Structure } from "@/app/products/data/seriesDetails";
 import DetailSection from "./DetailSection";
 import { BRAND, LINE } from "../configurator/styles";
@@ -41,7 +42,7 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
               <Box sx={{ flexShrink: 0, width: 26, height: 26, borderRadius: "50%", bgcolor: BRAND, color: "#fff", fontWeight: 800, fontSize: "0.78rem", display: "grid", placeItems: "center", mt: 0.1 }}>{i + 1}</Box>
               <Box>
                 <Typography sx={{ fontWeight: 800, fontSize: "0.95rem" }}>{part.name}</Typography>
-                <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6 }}>{part.text}</Typography>
+                <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6 }}>{withUnits(part.text)}</Typography>
               </Box>
             </Box>
           ))}
@@ -52,7 +53,7 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
       {(Array.isArray(shown.handle) ? shown.handle : shown.handle ? [shown.handle] : []).map((how) => (
         <Box key={how.src} sx={{ mt: { xs: 4, md: 5 }, pt: { xs: 3, md: 4 }, borderTop: `1px solid ${LINE}` }}>
           <Typography sx={{ fontWeight: 800, fontSize: "1.05rem" }}>{how.title ?? "Handle Positions"}</Typography>
-          <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6, mt: 0.5, mb: 2.5 }}>{how.text}</Typography>
+          <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6, mt: 0.5, mb: 2.5 }}>{withUnits(how.text)}</Typography>
           {/* With steps, the photo sits beside the numbered steps; without, it is shown alone. */}
           <Box sx={{ display: "grid", gap: { xs: 3, md: 5 }, alignItems: "center", gridTemplateColumns: { xs: "1fr", md: how.steps ? "minmax(0, 1fr) minmax(0, 1fr)" : "1fr" } }}>
             <Box component="img" src={how.src} alt={how.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: how.maxWidth ?? 680, height: "auto" }} />
@@ -61,7 +62,7 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
                 {how.steps.map((step, i) => (
                   <Box component="li" key={step} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
                     <Box sx={{ flexShrink: 0, width: 24, height: 24, borderRadius: "50%", border: `1.5px solid ${BRAND}`, color: BRAND, fontWeight: 800, fontSize: "0.75rem", display: "grid", placeItems: "center" }}>{i + 1}</Box>
-                    <Typography sx={{ fontSize: "0.9rem", lineHeight: 1.6 }}>{step}</Typography>
+                    <Typography sx={{ fontSize: "0.9rem", lineHeight: 1.6 }}>{withUnits(step)}</Typography>
                   </Box>
                 ))}
               </Box>

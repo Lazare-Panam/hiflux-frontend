@@ -50,6 +50,14 @@ function scrollToSection(el: HTMLElement) {
 
 export default function DetailPanel({ tabs }: { tabs: PanelTab[] }) {
   const [active, setActive] = useState(tabs[0]?.id);
+  // A new set of tabs (e.g. a special valve's type picked, bringing its own
+  // Dimensions and Inside The Valve) opens on the first again.
+  const ids = tabs.map((t) => t.id).join(",");
+  const [shownIds, setShownIds] = useState(ids);
+  if (ids !== shownIds) {
+    setShownIds(ids);
+    setActive(tabs[0]?.id);
+  }
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Phones: the section whose top has passed the pinned bar is the one being read.

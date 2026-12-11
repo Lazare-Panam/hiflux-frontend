@@ -99,7 +99,7 @@ export default async function VariantDetail({ params }: Props) {
   const specs = displaySpecs(withSpecLabels(productId, variant.specs));
   const { related, heading: relatedHeading } = relatedModels(data.variants, variant, data.name);
   // HIFLUX's photo, drawing, sizes and CAD files for this exact model, where the family data has them.
-  const dims = seriesDetailsFor(productId)?.dimensions;
+  const dims = seriesDetailsFor(productId, variant.specs)?.dimensions;
   const own = modelSizes(dims, sku);
   const image = own?.photo ?? data.thumbnailImage;
 

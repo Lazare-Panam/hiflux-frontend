@@ -10,7 +10,8 @@ const IMG = "https://pblol2.blob.core.windows.net/hiflux";
 const HP = `${IMG}/Products/01-hiflux-products`;
 const NET = `${IMG}/hiflux-net/products/high-pressure-tube`;
 
-type SeriesPhotos = { photo: string; byOption?: { option: string; photos: Record<string, string> } };
+/** `photo` is left out when only some option values have one (the API's photo stays for the rest). */
+type SeriesPhotos = { photo?: string; byOption?: { option: string; photos: Record<string, string> } };
 
 export const SERIES_PHOTOS: Record<string, SeriesPhotos> = {
   "tube-ultra-100k": { photo: `${HP}/high-pressure-tube.webp` },
@@ -31,6 +32,17 @@ export const SERIES_PHOTOS: Record<string, SeriesPhotos> = {
   },
   // The API's ball valve photo (trunion-ball-valve.png) is the air-actuated
   // version, which we don't sell; this is HIFLUX's shot of BV2003S04 (2-way).
+  // Fitting accessories: the safety head (HIFLUX's catalogue shot, p. 18) and
+  // rupture disc (hiflux.net) get their own photo; the other types keep the API's.
+  "acc-ultra-150k": {
+    byOption: {
+      option: "Type",
+      photos: {
+        "Safety Head": `${HP}/safety-head-rupture-disc.webp`,
+        "Rupture Disc": `${IMG}/safety-head/photos/rupture-disc.jpg`,
+      },
+    },
+  },
   "ball-med-20k": { photo: `${IMG}/ball-valve/photos/2-way.jpg` },
   // The API's AOV photo is a small 15,000 psi shot; HIFLUX's large one of AOV60CS04-S.
   "aov-nc-60k": { photo: `${HP}/air-operated-valve-normally-closed.webp` },

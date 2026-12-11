@@ -39,8 +39,8 @@ export const SERIES_SEO: Record<string, SeriesSeo> = {
   "saf-rel-factory-60k": {
     title: "HIFLUX Factory Set Relief Valves to 60,000 psi | Hiflux UK",
     description:
-      "HIFLUX relief valves set at the factory to your pressure, from 11,000 to 60,000 psi, then sealed with a pressure tag. 316 stainless steel, UK supply.",
-    h1: "Factory Set Relief Valves – 11,000 To 60,000 psi",
+      "HIFLUX relief valves set at the factory to your pressure, from 3,000 to 60,000 psi, then sealed with a pressure tag. 316 stainless steel, UK supply.",
+    h1: "Factory Set Relief Valves – 3,000 To 60,000 psi",
   },
   "spc-ctrl-75k": {
     title: "HIFLUX Special Valves: DBB, Control & Relief | Hiflux UK",

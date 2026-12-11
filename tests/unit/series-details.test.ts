@@ -4,11 +4,24 @@ import { dimensionsView, isPickedRow, legendApplies, modelSizes, selectionKey, v
 
 // Every series with a part number guide: the example must be made of its
 // segments' codes, and each segment's code must be one of its options.
-const SERIES = ["ndl-ultra-100k", "chk-ultra-100k", "ball-med-20k", "aov-nc-60k"];
+// The relief valves: the factory set is its own series; the field adjustable
+// and proportional are in the special valves series, picked by valve type.
+const RELIEF: Record<string, () => ReturnType<typeof seriesDetailsFor>> = {
+  "relief-factory-set": () => seriesDetailsFor("saf-rel-factory-60k"),
+  "relief-field-adjustable": () => seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Relief Valve - Field Adjustable" }),
+  "relief-proportional": () => seriesDetailsFor("spc-ctrl-75k", { "Valve Type": "Relief Valve - Proportional" }),
+};
+// The safety head is a Type of the fitting accessories series (the rupture disc too; it has no sizes or guide, tested below).
+const BY_TYPE: Record<string, () => ReturnType<typeof seriesDetailsFor>> = {
+  ...RELIEF,
+  "safety-head": () => seriesDetailsFor("acc-ultra-150k", { Type: "Safety Head" }),
+};
+const detailsOf = (id: string) => (BY_TYPE[id] ? BY_TYPE[id]() : seriesDetailsFor(id));
+const SERIES = ["ndl-ultra-100k", "chk-ultra-100k", "ball-med-20k", "aov-nc-60k", ...Object.keys(BY_TYPE)];
 
 describe("series details: part number guide", () => {
   for (const id of SERIES) {
-    const guide = seriesDetailsFor(id)?.partNumber;
+    const guide = detailsOf(id)?.partNumber;
     it(`${id} has a guide`, () => expect(guide).toBeDefined());
     if (!guide) continue;
     it(`${id}: example is the segments' codes joined`, () => {
@@ -35,7 +48,7 @@ describe("series details: type cards", () => {
 });
 
 describe.each(SERIES)("series details: %s dimensions", (id) => {
-  const d = seriesDetailsFor(id)?.dimensions;
+  const d = detailsOf(id)?.dimensions;
   it("has dimensions", () => expect(d).toBeDefined());
   if (!d) return;
   it("every model is listed once", () => {
@@ -200,12 +213,13 @@ describe("series details: which dimensions are shown", () => {
 
 
 describe.each(SERIES)("series details: %s inside the valve", (id) => {
-  const details = seriesDetailsFor(id)!;
+  const details = detailsOf(id)!;
   const s = details.structure!;
 
   it("has one drawing per body type, using the configurator's values (or one shared by all)", () => {
-    const bodies = details.types!.items.map((t) => t.value);
-    expect(s.tabOption).toBe(details.types!.option);
+    // Families without body types (relief valves) have one drawing shared by all.
+    const bodies = details.types?.items.map((t) => t.value) ?? [];
+    if (details.types) expect(s.tabOption).toBe(details.types.option);
     const values = s.drawings.map((d) => d.value);
     expect(values.length === 1 && values[0] === "" ? [] : values).toEqual(values[0] === "" ? [] : bodies);
   });
@@ -220,7 +234,7 @@ describe.each(SERIES)("series details: %s inside the valve", (id) => {
 });
 
 describe.each(SERIES)("series details: %s faq", (id) => {
-  const faq = seriesDetailsFor(id)!.faq!;
+  const faq = detailsOf(id)!.faq!;
 
   it("has unique questions, each answered", () => {
     const qs = faq.items.map((f) => f.q);
@@ -230,7 +244,8 @@ describe.each(SERIES)("series details: %s faq", (id) => {
 
   it("follows the copy rules: no unconfirmed temperatures, certificates on request, no regulating stem", () => {
     const text = faq.items.map((f) => `${f.q} ${f.a}`).join(" ");
-    expect(text).not.toMatch(/°C|°F|temperature/i);
+    // HIFLUX publishes the relief valves' temperatures (catalogue pp. 22–26); the others have none.
+    if (!RELIEF[id]) expect(text).not.toMatch(/°C|°F|temperature/i);
     expect(text).not.toMatch(/regulating/i);
     expect(text).not.toMatch(/certificates? (are )?(included|supplied) with/i);
     expect(faq.items.find((f) => f.icon === "certificate")!.a).toMatch(/on request/i);

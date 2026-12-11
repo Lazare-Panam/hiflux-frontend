@@ -70,6 +70,10 @@ export type DimensionSize = {
   orifice: string;
   /** Block thickness (needle valves; check valves have none). */
   block?: string;
+  /** Set pressure range in psi, e.g. "3,000 – 11,000" (relief valves). */
+  range?: string;
+  /** Outlet port, when it differs from the inlet (relief valves), e.g. '1/2" NPT'. */
+  outlet?: string;
   /** Letter on the drawing -> size, e.g. { A: "50", H: "118.2" }. */
   dims: Record<string, string>;
 };
@@ -134,6 +138,10 @@ export type Dimensions = {
   drawings: Record<string, DimensionDrawing>;
   /** Heading of the orifice column, when "Orifice" alone would be unclear (default "Orifice"). */
   orificeLabel?: string;
+  /** Heading of the port column, e.g. "Inlet" when the models also list an outlet (default "Port"). */
+  portLabel?: string;
+  /** Show values every model in a table shares once, above it, instead of in every row (relief valves). */
+  collapseShared?: boolean;
   /** Port code -> its thread and connection, shown under the code in the size table. */
   ports?: Record<string, PortType>;
   /**

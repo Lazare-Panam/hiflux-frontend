@@ -1,6 +1,7 @@
 "use client";
 
 import type { SvgIconComponent } from "@mui/icons-material";
+import { withUnits } from "../../shared/withUnits";
 import AltRouteOutlinedIcon from "@mui/icons-material/AltRouteOutlined";
 import LinkOutlinedIcon from "@mui/icons-material/LinkOutlined";
 import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
@@ -23,5 +24,5 @@ const ICONS: Record<FaqIcon, SvgIconComponent> = {
 
 /** The family's FAQ in the site-wide FAQ design (same as the category pages). */
 export default function SeriesFaq({ faq, bg }: { faq: Faq; bg: string }) {
-  return <FaqSection title={faq.title} bg={bg} items={faq.items.map((f) => ({ q: f.q, a: f.a, Icon: ICONS[f.icon] }))} />;
+  return <FaqSection title={faq.title} bg={bg} items={faq.items.map((f) => ({ q: f.q, a: withUnits(f.a), Icon: ICONS[f.icon] }))} />;
 }

@@ -53,6 +53,25 @@ export const SERIES_CATEGORY_FIXES: Record<string, Partial<SeriesCategory>> = {
       "Belleville spring washers for longer life and less wear",
     ],
   },
+  // The API's text says "3,000-60,000 psi" (right) but adds "fast-acting
+  // relief response" and -20 to 150°C, neither from HIFLUX (its maximum is
+  // 160°C, no minimum given), and has no datasheet. Replaced with HIFLUX's own
+  // description and features (reliefvalve_en.pdf p. 22, hiflux.net wr_id 17).
+  "High Pressure Relief Valve - Factory Set": {
+    datasheetUrl: "https://hiflux.net/pdf/reliefvalve_en.pdf",
+    description:
+      "A factory set relief valve protects your system and equipment by venting pressure when it rises above the set pressure, for example after a fault. HIFLUX sets it to the pressure you ask for before it ships and seals it with a pressure tag.",
+    temperatureRange: "Up to 160°C",
+    keyFeatures: [
+      "Set ranges from 3,000 to 60,000 psi",
+      "Set at the factory to your pressure, sealed with a pressure tag",
+      "Set pressure tolerance ±8%",
+      "Metal to metal seat",
+      'H6009 (9/16") cone and thread inlet, 1/2" NPT outlet',
+      "Other connections with an adapter",
+      "Viton O-ring on the piston, stainless steel body",
+    ],
+  },
 };
 
 export const withCategoryFixes = (c: SeriesCategory): SeriesCategory => ({ ...c, ...SERIES_CATEGORY_FIXES[c.name] });
@@ -72,6 +91,20 @@ export const SERIES_OPTION_LABELS: Record<string, Record<string, OptionLabels>> 
     Finish: { label: "Valve Type", values: { Standard: "2-Way", "180": "3-Way Switching" } },
   },
   // HIFLUX's short names for the 3-way bodies, written as on the needle valves.
+  // The model code and the API's pressure are the top of the set range;
+  // HIFLUX sells each model by its whole range (RV11FSS09: 3,000 – 11,000 psi).
+  "High Pressure Relief Valve - Factory Set": {
+    "Pressure Rating": {
+      label: "Set Pressure Range",
+      values: {
+        "11,000 psi": "3,000 – 11,000 psi",
+        "21,000 psi": "11,000 – 21,000 psi",
+        "30,000 psi": "21,000 – 30,000 psi",
+        "45,000 psi": "30,000 – 45,000 psi",
+        "60,000 psi": "45,000 – 60,000 psi",
+      },
+    },
+  },
   "Air Operated Valve - Normal Close": {
     "Body Type": { label: "Body Type", values: { "3Way/1on": "3-Way 1 on Pressure", "3Way/2on": "3-Way 2 on Pressure" } },
   },

@@ -65,6 +65,9 @@ describe("tidyPsi", () => {
     expect(tidyPsi("10000psi – 150000psi")).toBe("10,000 – 150,000 psi");
     expect(tidyPsi("60,000 psi")).toBe("60,000 psi");
   });
+  it("spans set ranges from the lowest to the highest", () => {
+    expect(tidyPsi("3,000 – 11,000 psi – 45,000 – 60,000 psi")).toBe("3,000 – 60,000 psi");
+  });
   it("leaves other text and null alone", () => {
     expect(tidyPsi('1/8" – 1"')).toBe('1/8" – 1"');
     expect(tidyPsi(null)).toBeNull();

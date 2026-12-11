@@ -67,19 +67,23 @@ export function technicalAttributes(category: SeriesCategory, options: Configura
   ]);
 }
 
-/** "1/4\" – 1\"" for an option (or its one value); null when the series hasn't got it. */
+/** "1/4\" – 1\"" for an option (or its one value), by display label; null when the series hasn't got it. */
 export function optionRange(options: ConfiguratorOption[], optionName: string): string | null {
   const o = options.find((x) => x.name.toLowerCase() === optionName.toLowerCase());
   if (!o || o.values.length === 0) return null;
-  const v = sortOptionValues(o.values).map((x) => x.value);
+  const v = sortOptionValues(o.values).map((x) => x.label ?? x.value);
   return v.length === 1 ? v[0] : `${v[0]} – ${v[v.length - 1]}`;
 }
 
-/** "10000psi – 150000psi" -> "10,000 – 150,000 psi"; anything else unchanged. */
+/**
+ * "10000psi – 150000psi" -> "10,000 – 150,000 psi"; set ranges ("3,000 – 11,000 psi
+ * – 45,000 – 60,000 psi") -> "3,000 – 60,000 psi"; anything without psi unchanged.
+ */
 export function tidyPsi(range: string | null): string | null {
-  if (!range) return range;
-  const nums = [...range.matchAll(/(\d[\d,]*)\s*psi/gi)].map((m) => Number(m[1].replace(/,/g, "")).toLocaleString("en-GB"));
-  return nums.length > 0 ? `${nums.join(" – ")} psi` : range;
+  if (!range || !/psi/i.test(range)) return range;
+  const nums = [...range.matchAll(/\d[\d,]*/g)].map((m) => Number(m[0].replace(/,/g, "")).toLocaleString("en-GB"));
+  if (nums.length === 0) return range;
+  return nums.length === 1 ? `${nums[0]} psi` : `${nums[0]} – ${nums[nums.length - 1]} psi`;
 }
 
 /** The four boxes under the title: pressure, tube size, body and seat. */

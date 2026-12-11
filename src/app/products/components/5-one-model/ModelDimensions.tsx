@@ -57,7 +57,7 @@ export default function ModelDimensions({ dims, row, group, seriesHref }: Props)
         <Box sx={{ display: "grid", gap: 2.5, mt: 3 }}>
           <Box component="img" src={group.drawing.src} alt={group.drawing.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: 560, height: "auto", maxHeight: 300, objectFit: "contain" }} />
           {/* The CAD files are the buttons above, so no CAD column here. */}
-          <SizeTable group={{ ...group, hasCad: false }} sizeOption={dims.sizeOption} isPicked={none} canPick={none} ports={dims.ports} orificeLabel={dims.orificeLabel} />
+          <SizeTable group={{ ...group, hasCad: false }} sizeOption={dims.sizeOption} isPicked={none} canPick={none} ports={dims.ports} orificeLabel={dims.orificeLabel} portLabel={dims.portLabel} />
           <DimensionsKey dims={dims} only={group} />
         </Box>
       )}

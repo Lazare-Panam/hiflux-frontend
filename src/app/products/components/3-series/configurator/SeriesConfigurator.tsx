@@ -116,8 +116,11 @@ export default function SeriesConfigurator({
   const toggle = (optionName: string, value: string) => setSelection((prev) => toggleChoice(prev, optionName, value));
   const scrollToConfigure = () => document.getElementById("configure")?.scrollIntoView({ behavior: "smooth", block: "start" });
   // A row in the Dimensions table picks that exact model.
+  // Only the configurator's own options: a row can also carry values for the
+  // Dimensions section alone (e.g. a relief valve's number of inlets).
   const pickModel = (choices: Selection) => {
-    setSelection(choices);
+    const names = new Set(config?.options.map((o) => o.name));
+    setSelection(Object.fromEntries(Object.entries(choices).filter(([k]) => names.has(k))));
     scrollToConfigure();
   };
 
@@ -137,7 +140,7 @@ export default function SeriesConfigurator({
   const shown = shownSelection(options, selection);
   const resolved = config.resolved;
   const resolvedSku = resolved?.partNumber ?? null;
-  const details = seriesDetailsFor(seriesId);
+  const details = seriesDetailsFor(seriesId, shown);
   // HIFLUX's photo of the picked body type at the picked pressure, else our
   // own sharper photo where the API's is a small one (data/seriesPhotos), else
   // the body type's photo, else the API's.
@@ -159,8 +162,9 @@ export default function SeriesConfigurator({
   const familyLabel = CATEGORIES.find((c) => c.id === catalogId)?.label ?? "High Pressure Products";
   const heading = seriesHeading(seriesId) ?? name;
   const quote = quoteHref(heading, resolvedSku, shown, options);
-  const tabs = detailTabs({ details, attributes: technicalAttributes(category, options), about: <OverviewAndFeatures category={category} />, selection: shown, onPickModel: pickModel });
   const variantsHref = `/products/${catalogId}/${seriesId}/variants`;
+  const modelHref = (partNumber: string) => `${variantsHref}/${partNumber.toLowerCase()}`;
+  const tabs = detailTabs({ details, attributes: technicalAttributes(category, options), about: <OverviewAndFeatures category={category} />, selection: shown, onPickModel: pickModel, modelHref });
 
   const onAddToCart = () => {
     if (!resolved || resolved.price == null) return;

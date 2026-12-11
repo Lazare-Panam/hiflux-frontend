@@ -30,6 +30,8 @@ export type DimensionGroup = {
   hasCv: boolean;
   hasBlock: boolean;
   hasCad: boolean;
+  hasRange: boolean;
+  hasOutlet: boolean;
 };
 
 export type DimensionsView = {
@@ -83,6 +85,8 @@ function groupOf(dims: Dimensions, key: string, gRows: DimensionRow[]): Dimensio
     hasCv: gRows.some((r) => r.size?.cv),
     hasBlock: gRows.some((r) => r.size?.block),
     hasCad: gRows.some((r) => r.cad),
+    hasRange: gRows.some((r) => r.size?.range),
+    hasOutlet: gRows.some((r) => r.size?.outlet),
   };
 }
 

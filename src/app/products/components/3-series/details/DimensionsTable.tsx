@@ -25,6 +25,8 @@ type Props = {
   selection: Record<string, string>;
   /** Picks a whole model in the configurator (a table row was clicked). */
   onPickModel?: (choices: Record<string, string>) => void;
+  /** A model's own page, linked from part numbers the configurator can't pick. */
+  modelHref?: (partNumber: string) => string;
 };
 
 /**
@@ -36,7 +38,7 @@ type Props = {
  * a time. Models the maker publishes no sizes for show "Dimensions on request".
  * Which drawing to show is decided in dimensionsLogic.ts.
  */
-export default function DimensionsTable({ dims, selection, onPickModel }: Props) {
+export default function DimensionsTable({ dims, selection, onPickModel, modelHref }: Props) {
   const { sizeOption } = dims;
   const [local, setLocal] = useState<LocalPicks>({});
   const { tab, filter, groups, shown, onRequest } = dimensionsView(dims, selection, local);
@@ -83,7 +85,7 @@ export default function DimensionsTable({ dims, selection, onPickModel }: Props)
               </Box>
             )}
 
-            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} orificeLabel={dims.orificeLabel} />
+            <SizeTable group={shown} sizeOption={sizeOption} isPicked={isPicked} canPick={canPick} onPickModel={onPickModel} ports={dims.ports} orificeLabel={dims.orificeLabel} portLabel={dims.portLabel} modelHref={modelHref} collapseShared={dims.collapseShared} />
           </Box>
         )}
 

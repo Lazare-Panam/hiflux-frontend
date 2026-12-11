@@ -21,16 +21,18 @@ type Args = {
   about?: React.ReactNode;
   /** Picks a whole model in the configurator and scrolls to it (dimension table rows). */
   onPickModel?: (choices: Record<string, string>) => void;
+  /** A model's own page (dimension rows the configurator can't pick link there). */
+  modelHref?: (partNumber: string) => string;
 };
 
 /**
  * The tabs of the detail panel beside the configurator, in reading order: sizes, how the valve is built, the full specification and how to read
  * a part number. Tabs without data are skipped.
  */
-export function detailTabs({ details, attributes, about, selection, onPickModel }: Args): PanelTab[] {
+export function detailTabs({ details, attributes, about, selection, onPickModel, modelHref }: Args): PanelTab[] {
   const tabs: PanelTab[] = [];
   const add = (id: string, label: string, icon: SvgIconComponent, content: React.ReactNode) => tabs.push({ id, label, icon, content });
-  if (details?.dimensions) add("dimensions", details.dimensions.title, StraightenIcon, <DimensionsTable dims={details.dimensions} selection={selection} onPickModel={onPickModel} />);
+  if (details?.dimensions) add("dimensions", details.dimensions.title, StraightenIcon, <DimensionsTable dims={details.dimensions} selection={selection} onPickModel={onPickModel} modelHref={modelHref} />);
   if (details?.structure) add("inside", details.structure.title, BuildOutlinedIcon, <InsideTheValve structure={details.structure} selection={selection} start={details.dimensions?.start?.[details.structure.tabOption]} />);
   if (attributes.length > 0) add("specification", "Specification", ListAltOutlinedIcon, <><TechnicalAttributes rows={attributes} />{about}</>);
   if (details?.partNumber) add("part-number", "Part Numbers", TagIcon, <PartNumberGuide guide={details.partNumber} images={typeImagesByCode(details.types)} />);
