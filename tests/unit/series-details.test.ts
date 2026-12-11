@@ -4,7 +4,7 @@ import { dimensionsView, isPickedRow, legendApplies, modelSizes, selectionKey, v
 
 // Every series with a part number guide: the example must be made of its
 // segments' codes, and each segment's code must be one of its options.
-const SERIES = ["ndl-ultra-100k", "chk-ultra-100k", "ball-med-20k"];
+const SERIES = ["ndl-ultra-100k", "chk-ultra-100k", "ball-med-20k", "aov-nc-60k"];
 
 describe("series details: part number guide", () => {
   for (const id of SERIES) {
@@ -203,10 +203,11 @@ describe.each(SERIES)("series details: %s inside the valve", (id) => {
   const details = seriesDetailsFor(id)!;
   const s = details.structure!;
 
-  it("has one drawing per body type, using the configurator's values", () => {
+  it("has one drawing per body type, using the configurator's values (or one shared by all)", () => {
     const bodies = details.types!.items.map((t) => t.value);
     expect(s.tabOption).toBe(details.types!.option);
-    expect(s.drawings.map((d) => d.value)).toEqual(bodies);
+    const values = s.drawings.map((d) => d.value);
+    expect(values.length === 1 && values[0] === "" ? [] : values).toEqual(values[0] === "" ? [] : bodies);
   });
 
   it("names every part once per drawing, each with an explanation", () => {
@@ -233,5 +234,43 @@ describe.each(SERIES)("series details: %s faq", (id) => {
     expect(text).not.toMatch(/regulating/i);
     expect(text).not.toMatch(/certificates? (are )?(included|supplied) with/i);
     expect(faq.items.find((f) => f.icon === "certificate")!.a).toMatch(/on request/i);
+  });
+});
+
+describe("series details: air operated valve", () => {
+  const d = seriesDetailsFor("aov-nc-60k")!.dimensions!;
+  const body: Record<string, string> = { S: "Straight", A: "Angle", O: "3Way/1on", T: "3Way/2on" };
+  it("has the 40 normally closed models, each with its own pressure, tube size and body", () => {
+    expect(d.rows).toHaveLength(40);
+    expect(new Set(d.rows.map((r) => r.partNumber)).size).toBe(40);
+    const tube: Record<string, string> = { "02": '1/8"', "04": '1/4"', "06": '3/8"', "08": '1/2"', "09": '9/16"' };
+    for (const r of d.rows) {
+      const [, psi, size, b] = r.partNumber.match(/^AOV(\d\d)CS(\d\d)-([SAOT])$/)!;
+      expect(r.match).toEqual({ "Pressure Rating": `${psi},000 psi`, "Tube Size": tube[size], "Body Type": body[b] });
+    }
+  });
+  it("matches HIFLUX's tables (spot checks) and has no C on angle or 3-way 1 on bodies", () => {
+    const row = (pn: string) => d.rows.find((r) => r.partNumber === pn)!.size!;
+    expect(row("AOV60CS09-T")).toEqual({ port: "H6009", cv: "0.14", orifice: "2", block: "38", dims: { A: "67", B: "33.5", C: "43", D: "33", E: "77", "ØF": "141", G: "66", H: "266" } });
+    expect(row("AOV15CS02-A").dims).toEqual({ A: "38", B: "19", D: "23", E: "45", "ØF": "99", G: "79.5", H: "261.8" });
+    expect(row("AOV10CS08-O").dims.H).toBe("332.3");
+  });
+  it("points every row at a drawing and a photo the page has", () => {
+    for (const r of d.rows) {
+      expect(d.drawings[r.drawing!]).toBeDefined();
+      expect(d.photos?.[r.photo!]).toBeDefined();
+    }
+    expect(modelSizes(d, "aov60cs04-s")!.photo).toMatch(/air-operated-valve-normally-closed\.webp$/);
+    expect(modelSizes(d, "AOV10CS08-S")!.photo).toMatch(/prod_nc11ss\.jpg$/);
+  });
+  it("links only the CAD files HIFLUX publishes", () => {
+    const row = (pn: string) => d.rows.find((r) => r.partNumber === pn)!;
+    expect(row("AOV60CS04-S").cad).toEqual({ pdf: expect.stringMatching(/AOV60CS04-S\.pdf$/), step: expect.stringMatching(/AOV60CS04-S\.zip$/) });
+    expect(row("AOV15CS02-S").cad).toEqual({ step: expect.stringMatching(/AOV15CS02-S\.zip$/) });
+    expect(row("AOV60CS06-T").cad).toBeUndefined();
+  });
+  it("keys the legend to the drawing's ØF", () => {
+    expect(legendApplies("ØF: Actuator diameter", Object.keys(d.rows[0].size!.dims))).toBe(true);
+    expect(legendApplies("C: Top of body to the left port centre", Object.keys(d.rows.find((r) => r.match["Body Type"] === "Angle")!.size!.dims))).toBe(false);
   });
 });

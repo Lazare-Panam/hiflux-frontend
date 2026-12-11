@@ -61,6 +61,10 @@ Not yet fixed anywhere, for the backend to look at:
 | A20 | Ball valve part number suffixes | Our `-S` and `-180` aren't HIFLUX codes. HIFLUX's are `-2-90` (2-way), `-3-180` (3-way switching) and `-3-90` (3-way diverter); hifluxshop.com sells exactly `-2-90` and `-3-180` per size, which is how ours were matched. When ordering from HIFLUX, use HIFLUX's code. **To decide:** rename our SKUs to HIFLUX's, or keep a `hifluxPartNumber` per variant. The website shows HIFLUX's code in the CAD file names only. |
 | A21 | Ball valve NPT female models | `BVN03S04/06` and `BVN05S04/06/08` are NPT female ports (code `N`) but the configurator shows them as tube sizes, as in A7/A11. When A7's "Connection" option is added, give them "NPT Female". |
 | A22 | Ball valves HIFLUX makes that we don't sell | Catalogue pp. 20–21 and hiflux.net also list: 3-way diverter (`-3-90`, every size); 15,000 psi sleeve type `BV1503S02/04/06`, `BV1505S02/04/06`, 10,000 psi `BV1005S08`; `BV6003…`/`BV6005…` (20,000 psi with 60,000 psi ports); `BV2005S12` (3/4"); `BVN03S02/08`, `BVN05S02`; PT female `BVP…`; and pneumatic actuated versions (`ABV`, 4.8 mm 2-way and 3-way diverter). **To decide** which to sell; they need prices first. The site mentions the diverter, PT and actuator "on request". |
+| A23 | Air operated valve body type values | The API's Body Type values `3Way/1on` and `3Way/2on` are HIFLUX's table headings; the needle valves (same bodies) use `3-Way 1 on Pressure` / `3-Way 2 on Pressure`. The website relabels them (`SERIES_OPTION_LABELS` in `seriesCategoryFixes.ts`). **Fix:** rename the values in the database, then delete that entry. |
+| A24 | Air operated valve temperature | The category's `temperatureRange` is "-20°C to 150°C", but HIFLUX publishes no temperature for its air operated valves (catalogue `aov_en.pdf`, hiflux.net). **To check with HIFLUX**, or clear it. The website shows the API value in Technical Attributes and puts no temperature in its own copy. |
+| A25 | Air operated valve data the API lacks | HIFLUX's tables give a Cv per model and the full sizes (A–H, block); the API has Dimension A only. The website holds them (B1). The API photo (`air-operated-valve.png`) is a small 15,000 psi shot; the website uses HIFLUX's photo per pressure and body type. |
+| A26 | Air operated valves HIFLUX makes that we don't sell | The normally open type (`AOV..OS..`, e.g. `AOV60OS04-S`: open with no air, closed by air), in the same 40 sizes and bodies (catalogue p. 30). The site mentions it "on request". **To decide** whether to sell it; it needs prices first. |
 | A13 | Check valve photo | Every check valve model returns the same generic `imageUrl` (`check-valve.png`). The website shows HIFLUX's own photo per pressure and sealing type instead (blob `hiflux/check-valve/photos/`, see B1). |
 | A14 | Check valve models in HIFLUX's catalogue that we don't sell | Catalogue `checkvalve_en.pdf` p. 12 lists these, but they are not in our price list or the API: `CV10OS08` and `CV10BS08` (10,000 psi 1/2"), `CV30BS02` (30,000 psi 1/8" ball), `CV100BS06` (100,000 psi 3/8" ball). hiflux.net also lists PT female models `CVPOS02/04/06/08/12/16` and `CVPBS02/04/06/08/12/16` (15,000 psi to 1/2", 10,000 psi for 3/4" and 1"). **To decide:** whether to sell them; they need prices first. Sizes for all of them are in the catalogue and hiflux.net (the PT 1/8", 3/4" and 1" have none). The website mentions the PT models and other materials "on request" (FAQ and part number guide), nothing else. |
 | A15 | Check valve line filter | HIFLUX makes a line filter in the same bodies (`FL15CS02` … `FL60CS09`, cup type element 2–90 µm, catalogue p. 12–13). Not in our price list or the API. The check valve FAQ mentions it "on request". If we sell it, it needs its own series. |
@@ -111,6 +115,18 @@ configurator). Next: structure/cutaway, materials & torque.
   every model; `.pdf` = 2D drawing, which HIFLUX publishes for the five 4.8 mm
   2-way tube/NPT models only). Each row's `cad` links them; the size table
   shows a CAD column. In the database: `cadStepUrl` / `cadPdfUrl` per variant.
+- `airOperatedValve/`: air operated valve (normally closed) data, the same way
+  (40 models, sizes and Cv from catalogue `aov_en.pdf` p. 31 = hiflux.net
+  `aov_nc11/20/60sub.html`, all present). `dimensions.ts` builds the rows from
+  HIFLUX's tables. Images on blob `hiflux/air-operated-valve/`: `photos/`
+  (hiflux.net `prod_nc{11,20,60}{ss,as,os,ts}.jpg`, per pressure page and body;
+  "11" is the 10,000/15,000 psi page; 60,000 psi straight uses the large
+  catalogue shot in `Products/01-hiflux-products/`), `drawings/` (one per body,
+  cut from the catalogue's vector art, p. 31), `structure/` (`cutaway.png`,
+  numbered parts 1–6, `air-control.png`, the solenoid valve diagram, p. 29, and `operation-nc.jpg`, hiflux.net's labelled operation photo shown with its 5 operating steps)
+  and `cad/`: the 17 models HIFLUX publishes CAD for (24 files, checked one by
+  one on `hiflux.net/pdf/cad/`); the rest have none. The structure has one
+  drawing for every body type (`value: ""`). Features (air inlet 1/8" PT for a 6 mm hose, non-rotating stem, metal-to-metal seat, packing, working pressure depending on the actuator and air supply) come from hiflux.net's normally closed pages (`E_product1` `wr_id` 29–31); in the database they belong in the category's key features.
 - `ports.ts`: what each port code means (gland thread, connection type,
   gland hex in mm), from the catalogue's "Port Type" pages (pp. 58–61), shown
   under the port code in every size table (needle and check valve). HIFLUX-wide
@@ -213,7 +229,7 @@ categories have no slug and ids depend on seed order.
 resolution. Two series also switch photo by option (coning tool by Type, tube
 support by Lines).
 
-**Frontend:** `src/app/products/data/seriesPhotos.ts`.
+**Frontend:** `src/app/products/data/seriesPhotos.ts`. Air operated valves (`aov-nc-60k`): HIFLUX's large shot of `AOV60CS04-S` for the category card and menu (A25); the API image is not swapped site-wide, because the same shot is already a category photo on /products.
 
 **Suggested API:** better `imageUrl` on the category, and per-value
 `imageUrl` on configurator values.

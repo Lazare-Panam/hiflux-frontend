@@ -71,6 +71,10 @@ export const SERIES_OPTION_LABELS: Record<string, Record<string, OptionLabels>> 
   "High Pressure Ball Valve - Medium Pressure": {
     Finish: { label: "Valve Type", values: { Standard: "2-Way", "180": "3-Way Switching" } },
   },
+  // HIFLUX's short names for the 3-way bodies, written as on the needle valves.
+  "Air Operated Valve - Normal Close": {
+    "Body Type": { label: "Body Type", values: { "3Way/1on": "3-Way 1 on Pressure", "3Way/2on": "3-Way 2 on Pressure" } },
+  },
 };
 
 /**

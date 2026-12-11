@@ -373,7 +373,7 @@ piece. Left: the photo with the key figures under it, the configurator and
 price. Right: the detail tabs, then the datasheet (`DocLinks.tsx`) and the trust
 tiles; the Specification tab also holds "About This Range"
 (`OverviewAndFeatures.tsx`). The tab panel (`DetailPanel.tsx`) scrolls with the page (no scroll box of its own)
-and its tab row stays pinned under the header. Choices are made only in the
+and its tab row stays pinned under the header. On phones (below `md`) there are no tabs: every section is shown one after another under its own heading, and the pinned row becomes a sideways-scrolling bar of section names that jumps to a section and underlines the one being read (`PanelTabs.tsx`). Choices are made only in the
 configurator: the Dimensions and Inside The Valve tabs show the configured model,
 with a "Showing: Straight · 20,000 Psi" line (`ShowingFor.tsx`) linking back to it.
 The photo opens large on click (no hover zoom). Both columns use `useStickyColumn`: whichever is
@@ -408,7 +408,7 @@ size table itself is `SizeTable.tsx`), unit tested in
 `tests/unit/series-details.test.ts`. Their data is per product family, not per
 series, in `products/data/seriesDetails/`: one folder per family
 (`needleValve/`, its dimensions split by body type in `needleValve/dimensions/`;
-`checkValve/`, `ballValve/`), `index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
+`checkValve/`, `ballValve/`, `airOperatedValve/`), `index.ts` maps each series to its family, and `seriesDetailsFor(seriesId)` is
 the only function the page calls. The data is shaped like a future API
 response (`types.ts`), so moving it to the backend means changing that one
 function to fetch it. `ports.ts` is shared by every family: what each HIFLUX
@@ -416,13 +416,13 @@ port code means (thread, connection, gland hex), shown under the code in the
 size table's "Port / Thread" column; each family's `dimensions.portDrawings`
 links the catalogue's Port Type pages until we have our own. Optional table
 columns (Block, Cv) only appear when a family's rows have them, and a drawing
-marked `wide` in "Inside The Valve" gets the full width. Rows with `cad`
+marked `wide` in "Inside The Valve" gets the full width. A family with one cutaway for every body type (air operated valves) gives it `value: ""`, and the block under the parts (`handle`) takes its own `title` and `maxWidth` (ball valve handle positions, air operated valve air control). Rows with `cad`
 get a CAD column (HIFLUX's 2D PDF and 3D STEP files), and `orificeLabel`
 renames the orifice column. Values with "mm" use `unitCaps()` so the
 site-wide capitalisation doesn't turn them into "Mm".
 
 **Option labels:** when an API option name means nothing to a buyer (the ball
-valve's "Finish: Standard / 180"), `SERIES_OPTION_LABELS` in
+valve's "Finish: Standard / 180"), or a value is written differently from the same thing elsewhere (the air operated valve's "3Way/1on"), `SERIES_OPTION_LABELS` in
 `src/api/seriesCategoryFixes.ts` gives it a display label ("Valve Type:
 2-Way / 3-Way Switching"). `withOptionLabels()` adds `label` to the options;
 the configurator, Specification tab and quote request show it, while the API

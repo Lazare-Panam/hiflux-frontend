@@ -48,13 +48,27 @@ export default function InsideTheValve({ structure, selection, start }: Props) {
         </Box>
       </Box>
 
-      {shown.handle && (
-        <Box sx={{ mt: { xs: 4, md: 5 }, pt: { xs: 3, md: 4 }, borderTop: `1px solid ${LINE}` }}>
-          <Typography sx={{ fontWeight: 800, fontSize: "1.05rem" }}>Handle Positions</Typography>
-          <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6, mt: 0.5, mb: 2.5 }}>{shown.handle.text}</Typography>
-          <Box component="img" src={shown.handle.src} alt={shown.handle.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: 680, height: "auto" }} />
+      {/* How to work it (ball valve handle positions; air operated valve operation and air control). */}
+      {(Array.isArray(shown.handle) ? shown.handle : shown.handle ? [shown.handle] : []).map((how) => (
+        <Box key={how.src} sx={{ mt: { xs: 4, md: 5 }, pt: { xs: 3, md: 4 }, borderTop: `1px solid ${LINE}` }}>
+          <Typography sx={{ fontWeight: 800, fontSize: "1.05rem" }}>{how.title ?? "Handle Positions"}</Typography>
+          <Typography sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.6, mt: 0.5, mb: 2.5 }}>{how.text}</Typography>
+          {/* With steps, the photo sits beside the numbered steps; without, it is shown alone. */}
+          <Box sx={{ display: "grid", gap: { xs: 3, md: 5 }, alignItems: "center", gridTemplateColumns: { xs: "1fr", md: how.steps ? "minmax(0, 1fr) minmax(0, 1fr)" : "1fr" } }}>
+            <Box component="img" src={how.src} alt={how.alt} loading="lazy" sx={{ display: "block", mx: "auto", width: "100%", maxWidth: how.maxWidth ?? 680, height: "auto" }} />
+            {how.steps && (
+              <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, display: "grid", gap: 1.5 }}>
+                {how.steps.map((step, i) => (
+                  <Box component="li" key={step} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start" }}>
+                    <Box sx={{ flexShrink: 0, width: 24, height: 24, borderRadius: "50%", border: `1.5px solid ${BRAND}`, color: BRAND, fontWeight: 800, fontSize: "0.75rem", display: "grid", placeItems: "center" }}>{i + 1}</Box>
+                    <Typography sx={{ fontSize: "0.9rem", lineHeight: 1.6 }}>{step}</Typography>
+                  </Box>
+                ))}
+              </Box>
+            )}
+          </Box>
         </Box>
-      )}
+      ))}
     </DetailSection>
   );
 }

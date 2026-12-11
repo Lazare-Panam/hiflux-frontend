@@ -164,8 +164,24 @@ export type StructureDrawing = {
   parts: StructurePart[];
   /** A wide, short drawing: shown full width above the parts instead of beside them. */
   wide?: boolean;
-  /** How to work it: the maker's handle positions (open / closed), shown under the parts. */
-  handle?: { src: string; alt: string; text: string };
+  /**
+   * How to work it, shown under the parts: the maker's handle positions (ball
+   * valves), or operation and air control (air operated valves: several blocks).
+   */
+  handle?: StructureHowTo | StructureHowTo[];
+};
+
+/** One "how to work it" block under the parts: a picture, a line of text and optional numbered steps. */
+export type StructureHowTo = {
+  /** Default "Handle Positions". */
+  title?: string;
+  src: string;
+  alt: string;
+  text: string;
+  /** Numbered steps, shown beside the picture. */
+  steps?: string[];
+  /** Widest the picture is shown, in px (default 680). */
+  maxWidth?: number;
 };
 
 /** "Inside The Valve": labelled cutaway per body type. */
